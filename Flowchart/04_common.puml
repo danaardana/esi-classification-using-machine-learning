@@ -1,0 +1,243 @@
+@startuml
+title Flowchart Skenario Common CC
+
+start
+
+:Parse command-line arguments;
+
+:Load dataset train.csv;
+:Load dataset test.csv;
+
+:Load baseline model
+dan metadata;
+
+:Ambil target ESI,
+label ESI 1-5,
+dan fitur baseline;
+
+:Validasi kolom target
+pada train dan test;
+
+:Filter target menjadi
+ESI valid 1-5;
+
+partition "Feature Selection Common CC" {
+
+    :Cari fitur umur
+(age / in_years);
+
+    :Cari fitur gender
+(gender / sex);
+
+    :Ambil fitur CC
+dengan prefix cc_;
+
+    :Exclude cc_other;
+
+    :Hitung frekuensi
+setiap CC pada training data;
+
+    :Hitung occurrence percentage
+setiap CC;
+
+    note right
+    P(ci) = f(ci) / N × 100
+    end note
+
+    :Hitung threshold;
+    
+    note right
+    Threshold =
+    mean seluruh
+    occurrence percentage
+    end note
+
+    :Pilih Common CC
+dengan occurrence percentage
+>= threshold;
+
+    :Gabungkan fitur dasar
+umur + gender (jika tersedia)
+dengan Common CC;
+
+    :Validasi kelengkapan fitur
+pada train dan test;
+}
+
+partition "Basic Cleaning" {
+
+    :Replace Inf/-Inf
+menjadi NaN;
+
+    :Identifikasi kolom yang
+seluruhnya NaN pada training;
+
+    if (Ada kolom all-NaN?) then (Ya)
+        :Drop kolom dari
+train dan test;
+    else (Tidak)
+    endif
+
+    :Bentuk final feature set;
+}
+
+:Simpan feature_selection.json;
+
+partition "Training & Evaluation" {
+
+    repeat
+
+        :Pilih model;
+
+        note right
+        3 model:
+        Logistic Regression
+        Random Forest
+        XGBoost
+        end note
+
+        :Load baseline model
+dan metadata;
+
+        :Extract estimator
+dari baseline model;
+
+        :Clone estimator
+dengan hyperparameter baseline;
+
+        if (Model = Logistic Regression
+atau Random Forest?) then (Ya)
+            :Terapkan CLASS_WEIGHTS
+weight_1.2;
+        else (XGBoost)
+            :Gunakan CLASS_WEIGHTS
+sebagai sample weight;
+        endif
+
+        :Build preprocessing pipeline;
+
+        partition "Preprocessing" {
+
+            :Pisahkan numeric
+dan categorical features;
+
+            :Numeric:
+median imputation
++ StandardScaler;
+
+            :Categorical:
+most-frequent imputation
++ OneHotEncoder;
+        }
+
+        :Gabungkan preprocessing
+dan estimator dalam Pipeline;
+
+        :Ambil X_train
+dengan fitur Common CC;
+
+        :Siapkan y_train;
+
+        if (Model = XGBoost?) then (Ya)
+
+            :Ubah label ESI 1-5
+menjadi internal label 0-4;
+
+            :Hitung sample weights;
+
+            :Fit Pipeline
+dengan sample weights;
+
+        else (Tidak)
+
+            :Fit Pipeline
+dengan class weights;
+
+        endif
+
+        :Ambil X_test
+dengan fitur Common CC;
+
+        :Ambil y_true;
+
+        :Model.predict(X_test);
+
+        if (Model = XGBoost?) then (Ya)
+            :Decode prediksi internal
+menjadi ESI 1-5;
+        else (Tidak)
+            :Gunakan prediksi
+ESI secara langsung;
+        endif
+
+        :Model.predict_proba(X_test);
+
+        if (Model = XGBoost?) then (Ya)
+            :Mapping probability
+ke urutan ESI 1-5;
+        else (Tidak)
+            :Mapping probability
+berdasarkan classes_;
+        endif
+
+        partition "Evaluasi" {
+
+            :Hitung Accuracy;
+
+            :Hitung Balanced Accuracy;
+
+            :Hitung Precision Macro;
+
+            :Hitung Recall Macro;
+
+            :Hitung F1 Macro;
+
+            :Hitung AUROC Macro
+One-vs-Rest;
+
+            :Hitung ROC Curve
+untuk setiap kelas ESI;
+
+            :Hitung Confusion Matrix;
+
+            :Generate Classification Report;
+
+            :Hitung Undertriage
+dan Overtriage;
+        }
+
+        :Gabungkan hasil
+training dan evaluasi;
+
+        :Simpan metrics.json;
+
+        :Simpan model.joblib;
+
+        :Simpan metadata.json;
+
+        :Tampilkan ringkasan hasil;
+
+    repeat while (Masih ada model?) is (Ya) not (Tidak)
+
+}
+
+if (Ada model yang gagal?) then (Ya)
+
+    :Tampilkan daftar model
+yang gagal;
+
+    :Raise RuntimeError;
+
+    stop
+
+else (Tidak)
+
+    :Tampilkan bahwa Common CC,
+model, metadata, feature selection,
+dan metrics berhasil tersimpan;
+
+endif
+
+stop
+
+@enduml

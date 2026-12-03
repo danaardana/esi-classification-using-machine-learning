@@ -1,0 +1,143 @@
+@startuml
+title Flowchart Evaluasi Model All CC
+
+start
+
+:Load dataset/test.csv;
+
+if (Test dataset tersedia\n& format CSV?) then (Ya)
+    :Baca test dataset;
+else (Tidak)
+    :Tampilkan error;
+    stop
+endif
+
+:Siapkan folder\noutput evaluasi;
+
+:Inisialisasi results\n& failed_models;
+
+repeat
+
+    :Pilih weight scenario;
+
+    note right
+    5 skenario:
+    balanced
+    weight 1.2
+    weight 1.5
+    weight 1.7
+    weight 2.0
+    end note
+
+    repeat
+
+        :Pilih model;
+
+        note right
+        3 model:
+        Logistic Regression
+        Random Forest
+        XGBoost
+        end note
+
+        :Load model.joblib\n& metadata.json;
+
+        :Ambil konfigurasi\nmodel dari metadata;
+
+        :Target ESI 1–5;
+        :Selected features;
+
+        if (Kolom target & fitur\ntersedia di test?) then (Ya)
+
+            :Filter data test dengan\nESI valid 1–5;
+
+            if (Data test valid\ntersedia?) then (Ya)
+
+                :Pisahkan X_test\n& y_true;
+
+                :Model.predict(X_test);
+
+                if (Model = XGBoost?) then (Ya)
+                    :Decode internal label 0–4\nmenjadi ESI 1–5;
+                else (Tidak)
+                    :Gunakan prediksi\nESI secara langsung;
+                endif
+
+                :model.predict_proba(X_test);
+
+                if (Model = XGBoost?) then (Ya)
+                    :Reorder probability\nsesuai ESI 1–5;
+                else (Tidak)
+                    :Map probability\nberdasarkan classes_;
+                endif
+
+                :Hitung metrik evaluasi;
+
+                partition "Metrik" {
+                    :Accuracy;
+                    :Balanced Accuracy;
+                    :Precision Macro;
+                    :Recall Macro;
+                    :F1-Score Macro;
+                    :AUROC Macro\nOne-vs-Rest;
+                }
+
+                :Hitung ROC Curve\nuntuk setiap kelas ESI;
+
+                :Hitung Confusion Matrix;
+
+                :Generate Classification Report;
+
+                :Gabungkan seluruh hasil\nevaluasi;
+
+                :Simpan metrics.json;
+
+                :Tampilkan hasil evaluasi;
+
+                :Tambahkan result\nke results;
+
+            else (Tidak)
+                :Catat model sebagai\nfailed_models;
+            endif
+
+        else (Tidak)
+            :Catat model sebagai\nfailed_models;
+        endif
+
+    repeat while (Masih ada model?) is (Ya) not (Tidak)
+
+repeat while (Masih ada scenario?) is (Ya) not (Tidak)
+
+if (Ada hasil evaluasi?) then (Ya)
+
+    :Buat tabel perbandingan\nseluruh hasil;
+
+    :Simpan comparison.csv;
+
+else (Tidak)
+
+    :Tampilkan tidak ada\nmodel berhasil dievaluasi;
+    stop
+
+endif
+
+if (Ada model yang gagal?) then (Ya)
+
+    :Tampilkan daftar model\nyang mengalami error;
+
+    if (Semua model gagal?) then (Ya)
+        :Raise RuntimeError;
+        stop
+    else (Tidak)
+        :Raise RuntimeError\nevaluasi selesai sebagian;
+        stop
+    endif
+
+else (Tidak)
+
+    :Tampilkan bahwa seluruh\n15 konfigurasi berhasil dievaluasi;
+
+endif
+
+stop
+@enduml

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ESI Dashboard — Evaluation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <style id="navbar-active-fix">
+        /* Keep the current page visible in the shared navigation. */
+        .navbar-custom .navbar-nav .nav-link.active,
+        .navbar-custom .navbar-nav .nav-link[aria-current="page"] {
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            position: relative !important;
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.18) !important;
+            font-weight: 700 !important;
+            border-radius: 0.375rem !important;
+            text-decoration: none !important;
+        }
+
+        .navbar-custom .navbar-nav .nav-link.active:hover,
+        .navbar-custom .navbar-nav .nav-link[aria-current="page"]:hover,
+        .navbar-custom .navbar-nav .nav-link.active:focus,
+        .navbar-custom .navbar-nav .nav-link[aria-current="page"]:focus {
+            color: #fff !important;
+            background: rgba(255, 255, 255, 0.24) !important;
+        }
+    </style>
+
+
+</head>
+
+<body class="compact page-evaluation">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">ESI Dashboard</a>
+            <button aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Dashboard</a>
+                    <a class="nav-link" href="class_weight.html">Class Weight</a>
+                    <a aria-current="page" class="nav-link active" href="evaluation.html">Evaluation</a>
+                    <a class="nav-link" href="evaluation_comparison.html">Evaluation Comparison</a>
+                    <a class="nav-link" href="roc_curve.html">ROC Curve</a>
+                    <a class="nav-link" href="chief_complaint.html">Chief Complaint</a>
+                    <a class="nav-link" href="triage_analysis.html">Triage Analysis</a>
+                    <a class="nav-link" href="documentation.html">Documentation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+            <div>
+                <h1 class="fw-bold mb-1">Model Evaluation</h1>
+                <div class="text-secondary">Perbandingan 3 representasi Chief Complaint × 3 model pada held-out test set yang sama.</div>
+            </div>
+            <div aria-label="Tampilan" class="btn-group" role="group">
+                <button class="btn btn-outline-primary view-btn active" id="compactBtn">Ringkas</button>
+                <button class="btn btn-outline-primary view-btn" id="detailBtn">Detail</button>
+            </div>
+        </div>
+        <div class="status-box bg-light text-secondary mb-4" id="evaluationStatus">Loading evaluation results...</div>
+        <section class="card section-card mb-4">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                    <div>
+                        <h5 class="fw-bold mb-1">Scenario Comparison</h5>
+                        <div class="small-note">Nilai terbaik untuk setiap metrik ditandai di seluruh 9 kombinasi skenario–model. All CC menggunakan class weight 1.2 sebagai representasi baseline seluruh ESI.</div>
+                    </div>
+                    <span class="badge badge-scenario">3 × 3 combinations</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th>Model</th>
+                                <th>Features</th>
+                                <th>Accuracy</th>
+                                <th>Precision Macro</th>
+                                <th>Recall Macro</th>
+                                <th>F1 Macro</th>
+                                <th>AUROC Macro</th>
+                            </tr>
+                        </thead>
+                        <tbody id="scenarioComparisonBody">
+                            <tr>
+                                <td colspan="9">Loading data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="best-legend mt-2"><span class="legend-swatch"></span>Nilai terbaik pada metrik yang sama. Jika ada nilai seri, semua nilai seri ditandai.</div>
+            </div>
+        </section>
+        <section class="card section-card mb-4">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Scenario Results</h5>
+                <div class="accordion" id="scenarioAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button" data-bs-target="#allCcCollapse" data-bs-toggle="collapse">
+                                <span class="scenario-index">1</span><strong>All CC (Weight 1.2)</strong>
+                            </button></h2>
+                        <div class="accordion-collapse collapse show" id="allCcCollapse">
+                            <div class="accordion-body">
+                                <div id="allCcTable"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-target="#topKCollapse" data-bs-toggle="collapse">
+                                <span class="scenario-index">2</span><strong>Top-K CC</strong>
+                            </button></h2>
+                        <div class="accordion-collapse collapse" id="topKCollapse">
+                            <div class="accordion-body">
+                                <div id="topKTable"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-target="#commonCollapse" data-bs-toggle="collapse">
+                                <span class="scenario-index">3</span><strong>Common CC</strong>
+                            </button></h2>
+                        <div class="accordion-collapse collapse" id="commonCollapse">
+                            <div class="accordion-body">
+                                <div id="commonCcTable"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="card section-card mb-4 detail-section">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Confusion Matrix by Scenario</h5>
+                <div class="small-note mb-3">Pewarnaan hanya diberikan pada nilai maksimum dalam setiap baris actual ESI. Jika maksimum seri, semua nilai seri ditandai.</div>
+                <div id="confusionMatrixContainer"></div>
+                <div class="best-legend mt-2"><span class="legend-swatch"></span>Nilai maksimum pada baris actual ESI tersebut.</div>
+            </div>
+        </section>
+        <section class="card section-card mb-4 detail-section">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Classification Report by Scenario</h5>
+                <div class="small-note mb-3">Untuk Precision, Recall, dan F1-score, nilai maksimum per kelas ESI di antara ketiga model ditandai. Support tidak dibandingkan sebagai nilai terbaik.</div>
+                <div id="classificationReportContainer"></div>
+            </div>
+        </section>
+        <section class="card section-card mb-4 detail-section">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Evaluation Method</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <tbody>
+                            <tr>
+                                <th class="moved-inline-style">Target</th>
+                                <td>ESI 1–5</td>
+                            </tr>
+                            <tr>
+                                <th>Evaluation data</th>
+                                <td>Held-out test set yang sama untuk seluruh skenario</td>
+                            </tr>
+                            <tr>
+                                <th>Accuracy</th>
+                                <td>Proporsi observasi yang diklasifikasikan dengan benar.</td>
+                            </tr>
+                            <tr>
+                                <th>Balanced Accuracy</th>
+                                <td>Rata-rata recall pada seluruh kelas ESI.</td>
+                            </tr>
+                            <tr>
+                                <th>Macro Precision</th>
+                                <td>Rata-rata precision pada seluruh kelas ESI.</td>
+                            </tr>
+                            <tr>
+                                <th>Macro Recall</th>
+                                <td>Rata-rata recall pada seluruh kelas ESI.</td>
+                            </tr>
+                            <tr>
+                                <th>Macro F1</th>
+                                <td>Rata-rata F1-score pada seluruh kelas ESI.</td>
+                            </tr>
+                            <tr>
+                                <th>Macro AUROC</th>
+                                <td>AUROC macro-averaged dengan pendekatan One-vs-Rest.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="py-3 text-center text-secondary">ESI Classification Dashboard</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const MODELS = [
+            ["logistic_regression", "Logistic Regression"],
+            ["random_forest", "Random Forest"],
+            ["xgboost", "XGBoost"]
+        ];
+        const SCENARIOS = [
+            ["all_cc", "All CC", 1],
+            ["top_k", "Top-K CC", 2],
+            ["common_cc", "Common CC", 3]
+        ];
+        const METRICS = [
+            ["accuracy", "Accuracy"],
+            ["precision_macro", "Precision Macro"],
+            ["recall_macro", "Recall Macro"],
+            ["f1_macro", "F1 Macro"],
+            ["auroc_ovr_macro", "AUROC Macro"]
+        ];
+
+        function modelLabel(model) {
+            return MODELS.find(x => x[0] === model)?.[1] || model;
+        }
+
+        function scenarioLabel(scenario) {
+            return SCENARIOS.find(x => x[0] === scenario)?.[1] || scenario;
+        }
+
+        function formatMetric(v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n.toFixed(4) : "—";
+        }
+
+        function formatNumber(v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n.toLocaleString("en-US") : "—";
+        }
+
+        function bestMap(rows, metrics = METRICS) {
+            const out = {};
+            for (const [key] of metrics) {
+                const vals = rows.map(r => Number(r.metrics?.[key])).filter(Number.isFinite);
+                out[key] = vals.length ? Math.max(...vals) : null;
+            }
+            return out;
+        }
+
+        function isBest(v, best) {
+            const n = Number(v);
+            return Number.isFinite(n) && best !== null && Math.abs(n - best) < 1e-12;
+        }
+
+        function normalizeResult(data, scenario, model) {
+            const metrics = data.metrics || data;
+            return {
+                ...data,
+                scenario,
+                model,
+                metrics,
+                features: data.features || [],
+                test_rows: data.test_rows ?? data.rows_evaluated ?? null,
+                confusion_matrix: data.confusion_matrix || metrics.confusion_matrix || null,
+                classification_report: data.classification_report || metrics.classification_report || null
+            };
+        }
+        async function fetchJson(path) {
+            const r = await fetch(path, {
+                cache: "no-store"
+            });
+            if (!r.ok) throw new Error(`HTTP ${r.status}: ${path}`);
+            return r.json();
+        }
+        async function fetchFirstJson(paths) {
+            let last;
+            for (const p of paths) {
+                try {
+                    return {
+                        data: await fetchJson(p),
+                        path: p
+                    };
+                } catch (e) {
+                    last = e;
+                }
+            }
+            throw last || new Error("JSON tidak ditemukan");
+        }
+        async function loadResults() {
+            const results = [],
+                failed = [];
+            for (const [scenario, sl] of SCENARIOS) {
+                for (const [model, ml] of MODELS) {
+                    const paths = scenario === "all_cc" ? [`../evaluation_results/weight_1.2/${model}/metrics.json`, `evaluation_results/weight_1.2/${model}/metrics.json`] : [`../analysis_results/${scenario}/${model}/metrics.json`, `analysis_results/${scenario}/${model}/metrics.json`];
+                    try {
+                        const {
+                            data
+                        } = await fetchFirstJson(paths);
+                        results.push(normalizeResult(data, scenario, model));
+                    } catch (e) {
+                        failed.push(`${sl}/${ml}`);
+                        console.warn("Gagal memuat", paths, e);
+                    }
+                }
+            }
+            return {
+                results,
+                failed
+            };
+        }
+
+        function renderComparison(results) {
+            const body = document.getElementById("scenarioComparisonBody");
+            body.innerHTML = "";
+            const best = bestMap(results);
+            for (const [scenario, sl, num] of SCENARIOS) {
+                for (const r of results.filter(x => x.scenario === scenario)) {
+                    const cells = METRICS.map(([key]) => {
+                        const v = Number(r.metrics?.[key]);
+                        return `<td class="${isBest(v,best[key])?"best-value":""}">${formatMetric(v)}</td>`;
+                    }).join("");
+                    body.innerHTML += `<tr><td><strong>${num}. ${sl}</strong></td><td>${modelLabel(r.model)}</td>
+        <td>${formatNumber(r.features.length)}</td>${cells}</tr>`;
+                }
+            }
+            if (!body.innerHTML) body.innerHTML = '<tr><td colspan="9">Tidak ada hasil evaluasi.</td></tr>';
+        }
+
+        function renderScenarioTable(targetId, scenario, results) {
+            const c = document.getElementById(targetId);
+            const rows = results.filter(r => r.scenario === scenario);
+            if (!rows.length) {
+                c.innerHTML = '<div class="alert alert-warning mb-0">Hasil belum tersedia.</div>';
+                return;
+            }
+            const best = bestMap(rows);
+            let body = "";
+            for (const r of rows) {
+                body += `<tr><td><strong>${modelLabel(r.model)}</strong></td><td>${formatNumber(r.features.length)}</td>`;
+                for (const [key] of METRICS) {
+                    const v = Number(r.metrics?.[key]);
+                    body += `<td class="${isBest(v,best[key])?"best-value":""}">${formatMetric(v)}</td>`;
+                }
+                body += "</tr>";
+            }
+            c.innerHTML = `<div class="table-responsive"><table class="table table-bordered table-hover text-center metric-table">
+    <thead><tr><th>Model</th><th>Features</th>${METRICS.map(x=>`<th>${x[1]}</th>`).join("")}</tr></thead>
+    <tbody>${body}</tbody></table></div>
+    <div class="best-legend mt-2"><span class="legend-swatch"></span>Nilai terbaik di antara model pada skenario ${scenarioLabel(scenario)}.</div>`;
+        }
+
+        function renderConfusionMatrices(results) {
+            const c = document.getElementById("confusionMatrixContainer");
+            c.innerHTML = "";
+            for (const [scenario, sl] of SCENARIOS) {
+                const rows = results.filter(r => r.scenario === scenario && Array.isArray(r.confusion_matrix));
+                if (!rows.length) continue;
+                const block = document.createElement("div");
+                block.className = "mb-4";
+                let cards = `<h6 class="fw-bold mb-2">${sl}</h6><div class="row g-3">`;
+                for (const r of rows) {
+                    const cm = r.confusion_matrix;
+                    let tr = "";
+                    for (let i = 0; i < cm.length; i++) {
+                        const row = cm[i].map(Number);
+                        const valid = row.filter(Number.isFinite);
+                        const mx = valid.length ? Math.max(...valid) : null;
+                        tr += `<tr><th class="axis">ESI ${i+1}</th>`;
+                        for (let j = 0; j < row.length; j++) {
+                            const v = row[j];
+                            const cls = isBest(v, mx) ? "matrix-best" : "";
+                            if (j === i && !cls) {} // diagonal remains plain unless it is the row maximum
+                            tr += `<td class="${cls}">${formatNumber(v)}</td>`;
+                        }
+                        tr += "</tr>";
+                    }
+                    cards += `<div class="col-xl-4 col-md-6"><div class="card border shadow-sm h-100">
+        <div class="card-body p-3"><div class="fw-bold mb-2">${modelLabel(r.model)}</div>
+        <div class="table-responsive"><table class="table table-bordered table-sm matrix-table">
+        <thead><tr><th class="axis">Actual \\ Pred.</th><th>ESI 1</th><th>ESI 2</th><th>ESI 3</th><th>ESI 4</th><th>ESI 5</th></tr></thead>
+        <tbody>${tr}</tbody></table></div></div></div></div>`;
+                }
+                cards += "</div>";
+                block.innerHTML = cards;
+                c.appendChild(block);
+            }
+            if (!c.innerHTML) c.innerHTML = '<div class="alert alert-light">Confusion matrix belum tersedia.</div>';
+        }
+
+        function renderClassificationReports(results) {
+            const c = document.getElementById("classificationReportContainer");
+            c.innerHTML = "";
+            const classes = ["1", "2", "3", "4", "5"];
+            for (const [scenario, sl] of SCENARIOS) {
+                const rows = results.filter(r => r.scenario === scenario && r.classification_report);
+                if (!rows.length) continue;
+                const block = document.createElement("div");
+                block.className = "mb-4";
+                let html = `<h6 class="fw-bold mb-2">${sl}</h6><div class="row g-3">`;
+                // One compact table per scenario, with models as columns.
+                const metrics = [
+                    ["precision", "Precision"],
+                    ["recall", "Recall"],
+                    ["f1-score", "F1-score"]
+                ];
+                for (const [key, label] of metrics) {
+                    const bestByClass = {};
+                    for (const cls of classes) {
+                        const vals = rows.map(r => Number((r.classification_report[cls] || {})[key])).filter(Number.isFinite);
+                        bestByClass[cls] = vals.length ? Math.max(...vals) : null;
+                    }
+                    html += `<div class="col-12"><div class="table-responsive"><table class="table table-bordered table-sm text-center">
+        <thead><tr><th>${label}</th>${classes.map(x=>`<th>ESI ${x}</th>`).join("")}</tr></thead><tbody>`;
+                    for (const r of rows) {
+                        html += `<tr><th class="text-start">${modelLabel(r.model)}</th>`;
+                        for (const cls of classes) {
+                            const item = r.classification_report[cls] || r.classification_report["ESI " + cls] || {};
+                            const v = Number(item[key]);
+                            html += `<td class="${isBest(v,bestByClass[cls])?"best-value":""}">${formatMetric(v)}</td>`;
+                        }
+                        html += "</tr>";
+                    }
+                    html += "</tbody></table></div></div>";
+                }
+                // Support is identical by model for the same test set; show once.
+                const supportSource = rows[0].classification_report;
+                html += `<div class="col-12"><div class="table-responsive"><table class="table table-sm table-bordered text-center">
+      <thead><tr><th>Support</th>${classes.map(x=>`<th>ESI ${x}</th>`).join("")}</tr></thead>
+      <tbody><tr><th class="text-start">Test set</th>${classes.map(cls=>`<td>${formatNumber((supportSource[cls]||supportSource["ESI "+cls]||{}).support)}</td>`).join("")}</tr></tbody>
+      </table></div></div></div>`;
+                block.innerHTML = html;
+                c.appendChild(block);
+            }
+            if (!c.innerHTML) c.innerHTML = '<div class="alert alert-light">Classification report belum tersedia.</div>';
+        }
+
+        async function loadEvaluationData() {
+            const status = document.getElementById("evaluationStatus");
+            try {
+                const {
+                    results,
+                    failed
+                } = await loadResults();
+                renderComparison(results);
+                renderScenarioTable("allCcTable", "all_cc", results);
+                renderScenarioTable("topKTable", "top_k", results);
+                renderScenarioTable("commonCcTable", "common_cc", results);
+                renderConfusionMatrices(results);
+                renderClassificationReports(results);
+                if (!results.length) {
+                    status.className = "status-box bg-danger-subtle text-danger";
+                    status.textContent = "Tidak ada hasil evaluasi yang dapat dimuat.";
+                } else if (failed.length) {
+                    status.className = "status-box bg-warning-subtle text-warning-emphasis";
+                    status.textContent = `Sebagian hasil berhasil dimuat. Belum tersedia: ${failed.join(", ")}`;
+                } else {
+                    status.className = "status-box bg-success-subtle text-success-emphasis";
+                    status.textContent = "Hasil All CC, Top-K CC, dan Common CC berhasil dimuat.";
+                }
+            } catch (e) {
+                console.error(e);
+                status.className = "status-box bg-danger-subtle text-danger";
+                status.textContent = "Gagal memuat hasil evaluasi. Jalankan 02_evaluating_model.py dan 03_analysis.py terlebih dahulu.";
+            }
+        }
+
+        function setView(compact) {
+            document.body.classList.toggle("compact", compact);
+            document.getElementById("compactBtn").classList.toggle("active", compact);
+            document.getElementById("detailBtn").classList.toggle("active", !compact);
+        }
+        document.getElementById("compactBtn").onclick = () => setView(true);
+        document.getElementById("detailBtn").onclick = () => setView(false);
+        loadEvaluationData();
+    </script>
+</body>
+
+</html>

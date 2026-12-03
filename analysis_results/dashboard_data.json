@@ -1,0 +1,5732 @@
+{
+  "generated_by": "00_dataset_demographics.py",
+  "dataset": {
+    "original_total": 560486,
+    "valid_esi_total": 558029,
+    "discarded_total": 2457,
+    "training_total": 446423,
+    "testing_total": 111606,
+    "feature_total": 972,
+    "train_test_total": 558029,
+    "train_ratio": 80.0,
+    "test_ratio": 20.0,
+    "duplicate_rows": 2
+  },
+  "missing": {
+    "esi": 2457,
+    "age": 11,
+    "total_cells": 161875061,
+    "total_cells_percentage": 29.7132,
+    "features_with_missing": 591,
+    "by_feature": [
+      {
+        "feature": "phencyclidine(pcp)screen,urine,noconf._last",
+        "count": 560486,
+        "percentage": 100.0
+      },
+      {
+        "feature": "phencyclidine(pcp)screen,urine,noconf._max",
+        "count": 560486,
+        "percentage": 100.0
+      },
+      {
+        "feature": "phencyclidine(pcp)screen,urine,noconf._median",
+        "count": 560486,
+        "percentage": 100.0
+      },
+      {
+        "feature": "phencyclidine(pcp)screen,urine,noconf._min",
+        "count": 560486,
+        "percentage": 100.0
+      },
+      {
+        "feature": "benzodiazepinesscreen,urine,noconf._last",
+        "count": 560485,
+        "percentage": 99.9998
+      },
+      {
+        "feature": "epithelialcells_last",
+        "count": 560478,
+        "percentage": 99.9986
+      },
+      {
+        "feature": "benzodiazepinesscreen,urine,noconf._max",
+        "count": 560472,
+        "percentage": 99.9975
+      },
+      {
+        "feature": "benzodiazepinesscreen,urine,noconf._median",
+        "count": 560472,
+        "percentage": 99.9975
+      },
+      {
+        "feature": "benzodiazepinesscreen,urine,noconf._min",
+        "count": 560472,
+        "percentage": 99.9975
+      },
+      {
+        "feature": "epithelialcells_max",
+        "count": 560455,
+        "percentage": 99.9945
+      },
+      {
+        "feature": "epithelialcells_median",
+        "count": 560455,
+        "percentage": 99.9945
+      },
+      {
+        "feature": "epithelialcells_min",
+        "count": 560455,
+        "percentage": 99.9945
+      },
+      {
+        "feature": "acetonebld_last",
+        "count": 560090,
+        "percentage": 99.9293
+      },
+      {
+        "feature": "poctroponini._last",
+        "count": 559561,
+        "percentage": 99.835
+      },
+      {
+        "feature": "acetonebld_max",
+        "count": 558204,
+        "percentage": 99.5929
+      },
+      {
+        "feature": "acetonebld_median",
+        "count": 558204,
+        "percentage": 99.5929
+      },
+      {
+        "feature": "acetonebld_min",
+        "count": 558204,
+        "percentage": 99.5929
+      },
+      {
+        "feature": "poctroponini._max",
+        "count": 556061,
+        "percentage": 99.2105
+      },
+      {
+        "feature": "poctroponini._median",
+        "count": 556061,
+        "percentage": 99.2105
+      },
+      {
+        "feature": "poctroponini._min",
+        "count": 556061,
+        "percentage": 99.2105
+      }
+    ]
+  },
+  "esi_distribution": {
+    "original_valid": {
+      "1": {
+        "count": 5271,
+        "percentage": 0.9446
+      },
+      "2": {
+        "count": 163534,
+        "percentage": 29.3056
+      },
+      "3": {
+        "count": 236229,
+        "percentage": 42.3327
+      },
+      "4": {
+        "count": 125003,
+        "percentage": 22.4008
+      },
+      "5": {
+        "count": 27992,
+        "percentage": 5.0162
+      }
+    },
+    "training": {
+      "1": {
+        "count": 4217,
+        "percentage": 0.9446
+      },
+      "2": {
+        "count": 130827,
+        "percentage": 29.3056
+      },
+      "3": {
+        "count": 188983,
+        "percentage": 42.3327
+      },
+      "4": {
+        "count": 100002,
+        "percentage": 22.4007
+      },
+      "5": {
+        "count": 22394,
+        "percentage": 5.0163
+      }
+    },
+    "testing": {
+      "1": {
+        "count": 1054,
+        "percentage": 0.9444
+      },
+      "2": {
+        "count": 32707,
+        "percentage": 29.3058
+      },
+      "3": {
+        "count": 47246,
+        "percentage": 42.3328
+      },
+      "4": {
+        "count": 25001,
+        "percentage": 22.4011
+      },
+      "5": {
+        "count": 5598,
+        "percentage": 5.0159
+      }
+    }
+  },
+  "class_balance": {
+    "majority_class": 3,
+    "majority_count": 236229,
+    "minority_class": 1,
+    "minority_count": 5271,
+    "majority_minority_ratio": 44.8167
+  },
+  "demographics": {
+    "age": {
+      "column": "age",
+      "count": 560475,
+      "missing": 11,
+      "mean": 49.88,
+      "median": 49.0,
+      "std": 20.42,
+      "min": 18.0,
+      "max": 108.0,
+      "q1": 32.0,
+      "q3": 64.0
+    },
+    "age_histogram": [
+      {
+        "range": "18–27",
+        "count": 94551
+      },
+      {
+        "range": "28–37",
+        "count": 93540
+      },
+      {
+        "range": "38–47",
+        "count": 80135
+      },
+      {
+        "range": "48–57",
+        "count": 97978
+      },
+      {
+        "range": "58–67",
+        "count": 74865
+      },
+      {
+        "range": "68–77",
+        "count": 52415
+      },
+      {
+        "range": "78–87",
+        "count": 41016
+      },
+      {
+        "range": "88–97",
+        "count": 24395
+      },
+      {
+        "range": "98–107",
+        "count": 1579
+      },
+      {
+        "range": "108–117",
+        "count": 1
+      }
+    ],
+    "gender_column": "gender",
+    "gender_distribution": [
+      {
+        "label": "Female",
+        "count": 309653,
+        "percentage": 55.2472
+      },
+      {
+        "label": "Male",
+        "count": 250833,
+        "percentage": 44.7528
+      }
+    ],
+    "comparisons": {
+      "original_all_rows": {
+        "rows": 560486,
+        "age": {
+          "column": "age",
+          "count": 560475,
+          "missing_or_non_numeric": 11,
+          "mean": 49.88,
+          "median": 49.0,
+          "std": 20.42,
+          "min": 18.0,
+          "max": 108.0,
+          "q1": 32.0,
+          "q3": 64.0,
+          "age_band_distribution": [
+            {
+              "range": "18–27",
+              "count": 94551,
+              "percentage": 16.8698
+            },
+            {
+              "range": "28–37",
+              "count": 93540,
+              "percentage": 16.6894
+            },
+            {
+              "range": "38–47",
+              "count": 80135,
+              "percentage": 14.2977
+            },
+            {
+              "range": "48–57",
+              "count": 97978,
+              "percentage": 17.4812
+            },
+            {
+              "range": "58–67",
+              "count": 74865,
+              "percentage": 13.3574
+            },
+            {
+              "range": "68–77",
+              "count": 52415,
+              "percentage": 9.3519
+            },
+            {
+              "range": "78–87",
+              "count": 41016,
+              "percentage": 7.3181
+            },
+            {
+              "range": "88–97",
+              "count": 24395,
+              "percentage": 4.3526
+            },
+            {
+              "range": "98–107",
+              "count": 1579,
+              "percentage": 0.2817
+            },
+            {
+              "range": "108–117",
+              "count": 1,
+              "percentage": 0.0002
+            }
+          ]
+        },
+        "gender_column": "gender",
+        "gender_distribution": [
+          {
+            "label": "Female",
+            "count": 309653,
+            "percentage": 55.2472
+          },
+          {
+            "label": "Male",
+            "count": 250833,
+            "percentage": 44.7528
+          }
+        ]
+      },
+      "original_valid_esi": {
+        "rows": 558029,
+        "age": {
+          "column": "age",
+          "count": 558018,
+          "missing_or_non_numeric": 11,
+          "mean": 49.89,
+          "median": 49.0,
+          "std": 20.42,
+          "min": 18.0,
+          "max": 108.0,
+          "q1": 32.0,
+          "q3": 64.0,
+          "age_band_distribution": [
+            {
+              "range": "18–27",
+              "count": 93977,
+              "percentage": 16.8412
+            },
+            {
+              "range": "28–37",
+              "count": 93185,
+              "percentage": 16.6993
+            },
+            {
+              "range": "38–47",
+              "count": 79846,
+              "percentage": 14.3089
+            },
+            {
+              "range": "48–57",
+              "count": 97565,
+              "percentage": 17.4842
+            },
+            {
+              "range": "58–67",
+              "count": 74478,
+              "percentage": 13.3469
+            },
+            {
+              "range": "68–77",
+              "count": 52179,
+              "percentage": 9.3508
+            },
+            {
+              "range": "78–87",
+              "count": 40878,
+              "percentage": 7.3256
+            },
+            {
+              "range": "88–97",
+              "count": 24341,
+              "percentage": 4.362
+            },
+            {
+              "range": "98–107",
+              "count": 1568,
+              "percentage": 0.281
+            },
+            {
+              "range": "108–117",
+              "count": 1,
+              "percentage": 0.0002
+            }
+          ]
+        },
+        "gender_column": "gender",
+        "gender_distribution": [
+          {
+            "label": "Female",
+            "count": 308357,
+            "percentage": 55.2582
+          },
+          {
+            "label": "Male",
+            "count": 249672,
+            "percentage": 44.7418
+          }
+        ]
+      },
+      "training": {
+        "rows": 446423,
+        "age": {
+          "column": "age",
+          "count": 446414,
+          "missing_or_non_numeric": 9,
+          "mean": 49.89,
+          "median": 49.0,
+          "std": 20.42,
+          "min": 18.0,
+          "max": 108.0,
+          "q1": 32.0,
+          "q3": 64.0,
+          "age_band_distribution": [
+            {
+              "range": "18–27",
+              "count": 75107,
+              "percentage": 16.8245
+            },
+            {
+              "range": "28–37",
+              "count": 74677,
+              "percentage": 16.7282
+            },
+            {
+              "range": "38–47",
+              "count": 63865,
+              "percentage": 14.3062
+            },
+            {
+              "range": "48–57",
+              "count": 78066,
+              "percentage": 17.4874
+            },
+            {
+              "range": "58–67",
+              "count": 59538,
+              "percentage": 13.3369
+            },
+            {
+              "range": "68–77",
+              "count": 41667,
+              "percentage": 9.3337
+            },
+            {
+              "range": "78–87",
+              "count": 32777,
+              "percentage": 7.3423
+            },
+            {
+              "range": "88–97",
+              "count": 19463,
+              "percentage": 4.3599
+            },
+            {
+              "range": "98–107",
+              "count": 1253,
+              "percentage": 0.2807
+            },
+            {
+              "range": "108–117",
+              "count": 1,
+              "percentage": 0.0002
+            }
+          ]
+        },
+        "gender_column": "gender",
+        "gender_distribution": [
+          {
+            "label": "Female",
+            "count": 246727,
+            "percentage": 55.2675
+          },
+          {
+            "label": "Male",
+            "count": 199696,
+            "percentage": 44.7325
+          }
+        ]
+      },
+      "testing": {
+        "rows": 111606,
+        "age": {
+          "column": "age",
+          "count": 111604,
+          "missing_or_non_numeric": 2,
+          "mean": 49.89,
+          "median": 49.0,
+          "std": 20.42,
+          "min": 18.0,
+          "max": 107.0,
+          "q1": 32.0,
+          "q3": 64.0,
+          "age_band_distribution": [
+            {
+              "range": "18–27",
+              "count": 18870,
+              "percentage": 16.908
+            },
+            {
+              "range": "28–37",
+              "count": 18508,
+              "percentage": 16.5836
+            },
+            {
+              "range": "38–47",
+              "count": 15981,
+              "percentage": 14.3194
+            },
+            {
+              "range": "48–57",
+              "count": 19499,
+              "percentage": 17.4716
+            },
+            {
+              "range": "58–67",
+              "count": 14940,
+              "percentage": 13.3866
+            },
+            {
+              "range": "68–77",
+              "count": 10512,
+              "percentage": 9.419
+            },
+            {
+              "range": "78–87",
+              "count": 8101,
+              "percentage": 7.2587
+            },
+            {
+              "range": "88–97",
+              "count": 4878,
+              "percentage": 4.3708
+            },
+            {
+              "range": "98–107",
+              "count": 315,
+              "percentage": 0.2822
+            },
+            {
+              "range": "108–117",
+              "count": 0,
+              "percentage": 0.0
+            }
+          ]
+        },
+        "gender_column": "gender",
+        "gender_distribution": [
+          {
+            "label": "Female",
+            "count": 61630,
+            "percentage": 55.221
+          },
+          {
+            "label": "Male",
+            "count": 49976,
+            "percentage": 44.779
+          }
+        ]
+      },
+      "by_esi": {
+        "original_valid_esi": {
+          "1": {
+            "rows": 5271,
+            "age": {
+              "column": "age",
+              "count": 5270,
+              "missing_or_non_numeric": 1,
+              "mean": 61.61,
+              "median": 63.0,
+              "std": 20.41,
+              "min": 18.0,
+              "max": 107.0,
+              "q1": 48.0,
+              "q3": 78.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 412,
+                  "percentage": 7.8178
+                },
+                {
+                  "range": "28–37",
+                  "count": 422,
+                  "percentage": 8.0076
+                },
+                {
+                  "range": "38–47",
+                  "count": 453,
+                  "percentage": 8.5958
+                },
+                {
+                  "range": "48–57",
+                  "count": 770,
+                  "percentage": 14.611
+                },
+                {
+                  "range": "58–67",
+                  "count": 967,
+                  "percentage": 18.3491
+                },
+                {
+                  "range": "68–77",
+                  "count": 905,
+                  "percentage": 17.1727
+                },
+                {
+                  "range": "78–87",
+                  "count": 807,
+                  "percentage": 15.3131
+                },
+                {
+                  "range": "88–97",
+                  "count": 494,
+                  "percentage": 9.3738
+                },
+                {
+                  "range": "98–107",
+                  "count": 40,
+                  "percentage": 0.759
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Male",
+                "count": 2951,
+                "percentage": 55.9856
+              },
+              {
+                "label": "Female",
+                "count": 2320,
+                "percentage": 44.0144
+              }
+            ]
+          },
+          "2": {
+            "rows": 163534,
+            "age": {
+              "column": "age",
+              "count": 163525,
+              "missing_or_non_numeric": 9,
+              "mean": 56.55,
+              "median": 56.0,
+              "std": 20.43,
+              "min": 18.0,
+              "max": 108.0,
+              "q1": 41.0,
+              "q3": 72.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 16071,
+                  "percentage": 9.8279
+                },
+                {
+                  "range": "28–37",
+                  "count": 18975,
+                  "percentage": 11.6037
+                },
+                {
+                  "range": "38–47",
+                  "count": 19567,
+                  "percentage": 11.9658
+                },
+                {
+                  "range": "48–57",
+                  "count": 30407,
+                  "percentage": 18.5947
+                },
+                {
+                  "range": "58–67",
+                  "count": 26816,
+                  "percentage": 16.3987
+                },
+                {
+                  "range": "68–77",
+                  "count": 21416,
+                  "percentage": 13.0965
+                },
+                {
+                  "range": "78–87",
+                  "count": 18394,
+                  "percentage": 11.2484
+                },
+                {
+                  "range": "88–97",
+                  "count": 11149,
+                  "percentage": 6.8179
+                },
+                {
+                  "range": "98–107",
+                  "count": 729,
+                  "percentage": 0.4458
+                },
+                {
+                  "range": "108–117",
+                  "count": 1,
+                  "percentage": 0.0006
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Male",
+                "count": 83765,
+                "percentage": 51.2218
+              },
+              {
+                "label": "Female",
+                "count": 79769,
+                "percentage": 48.7782
+              }
+            ]
+          },
+          "3": {
+            "rows": 236229,
+            "age": {
+              "column": "age",
+              "count": 236229,
+              "missing_or_non_numeric": 0,
+              "mean": 50.35,
+              "median": 49.0,
+              "std": 20.55,
+              "min": 18.0,
+              "max": 107.0,
+              "q1": 33.0,
+              "q3": 65.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 38119,
+                  "percentage": 16.1365
+                },
+                {
+                  "range": "28–37",
+                  "count": 39833,
+                  "percentage": 16.862
+                },
+                {
+                  "range": "38–47",
+                  "count": 34183,
+                  "percentage": 14.4703
+                },
+                {
+                  "range": "48–57",
+                  "count": 40417,
+                  "percentage": 17.1092
+                },
+                {
+                  "range": "58–67",
+                  "count": 31300,
+                  "percentage": 13.2499
+                },
+                {
+                  "range": "68–77",
+                  "count": 22334,
+                  "percentage": 9.4544
+                },
+                {
+                  "range": "78–87",
+                  "count": 18074,
+                  "percentage": 7.6511
+                },
+                {
+                  "range": "88–97",
+                  "count": 11242,
+                  "percentage": 4.7589
+                },
+                {
+                  "range": "98–107",
+                  "count": 727,
+                  "percentage": 0.3078
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 143130,
+                "percentage": 60.5895
+              },
+              {
+                "label": "Male",
+                "count": 93099,
+                "percentage": 39.4105
+              }
+            ]
+          },
+          "4": {
+            "rows": 125003,
+            "age": {
+              "column": "age",
+              "count": 125003,
+              "missing_or_non_numeric": 0,
+              "mean": 41.91,
+              "median": 39.0,
+              "std": 17.01,
+              "min": 18.0,
+              "max": 104.0,
+              "q1": 27.0,
+              "q3": 53.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 31328,
+                  "percentage": 25.0618
+                },
+                {
+                  "range": "28–37",
+                  "count": 27759,
+                  "percentage": 22.2067
+                },
+                {
+                  "range": "38–47",
+                  "count": 21184,
+                  "percentage": 16.9468
+                },
+                {
+                  "range": "48–57",
+                  "count": 21518,
+                  "percentage": 17.214
+                },
+                {
+                  "range": "58–67",
+                  "count": 12513,
+                  "percentage": 10.0102
+                },
+                {
+                  "range": "68–77",
+                  "count": 6262,
+                  "percentage": 5.0095
+                },
+                {
+                  "range": "78–87",
+                  "count": 3065,
+                  "percentage": 2.4519
+                },
+                {
+                  "range": "88–97",
+                  "count": 1310,
+                  "percentage": 1.048
+                },
+                {
+                  "range": "98–107",
+                  "count": 64,
+                  "percentage": 0.0512
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 67749,
+                "percentage": 54.1979
+              },
+              {
+                "label": "Male",
+                "count": 57254,
+                "percentage": 45.8021
+              }
+            ]
+          },
+          "5": {
+            "rows": 27992,
+            "age": {
+              "column": "age",
+              "count": 27991,
+              "missing_or_non_numeric": 1,
+              "mean": 40.44,
+              "median": 37.0,
+              "std": 16.63,
+              "min": 18.0,
+              "max": 103.0,
+              "q1": 26.0,
+              "q3": 53.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 8047,
+                  "percentage": 28.7485
+                },
+                {
+                  "range": "28–37",
+                  "count": 6196,
+                  "percentage": 22.1357
+                },
+                {
+                  "range": "38–47",
+                  "count": 4459,
+                  "percentage": 15.9301
+                },
+                {
+                  "range": "48–57",
+                  "count": 4453,
+                  "percentage": 15.9087
+                },
+                {
+                  "range": "58–67",
+                  "count": 2882,
+                  "percentage": 10.2962
+                },
+                {
+                  "range": "68–77",
+                  "count": 1262,
+                  "percentage": 4.5086
+                },
+                {
+                  "range": "78–87",
+                  "count": 538,
+                  "percentage": 1.922
+                },
+                {
+                  "range": "88–97",
+                  "count": 146,
+                  "percentage": 0.5216
+                },
+                {
+                  "range": "98–107",
+                  "count": 8,
+                  "percentage": 0.0286
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 15389,
+                "percentage": 54.9764
+              },
+              {
+                "label": "Male",
+                "count": 12603,
+                "percentage": 45.0236
+              }
+            ]
+          }
+        },
+        "training": {
+          "1": {
+            "rows": 4217,
+            "age": {
+              "column": "age",
+              "count": 4216,
+              "missing_or_non_numeric": 1,
+              "mean": 61.62,
+              "median": 63.0,
+              "std": 20.41,
+              "min": 18.0,
+              "max": 107.0,
+              "q1": 48.0,
+              "q3": 78.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 334,
+                  "percentage": 7.9222
+                },
+                {
+                  "range": "28–37",
+                  "count": 331,
+                  "percentage": 7.851
+                },
+                {
+                  "range": "38–47",
+                  "count": 365,
+                  "percentage": 8.6575
+                },
+                {
+                  "range": "48–57",
+                  "count": 624,
+                  "percentage": 14.8008
+                },
+                {
+                  "range": "58–67",
+                  "count": 765,
+                  "percentage": 18.1452
+                },
+                {
+                  "range": "68–77",
+                  "count": 716,
+                  "percentage": 16.9829
+                },
+                {
+                  "range": "78–87",
+                  "count": 655,
+                  "percentage": 15.5361
+                },
+                {
+                  "range": "88–97",
+                  "count": 393,
+                  "percentage": 9.3216
+                },
+                {
+                  "range": "98–107",
+                  "count": 33,
+                  "percentage": 0.7827
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Male",
+                "count": 2352,
+                "percentage": 55.7742
+              },
+              {
+                "label": "Female",
+                "count": 1865,
+                "percentage": 44.2258
+              }
+            ]
+          },
+          "2": {
+            "rows": 130827,
+            "age": {
+              "column": "age",
+              "count": 130820,
+              "missing_or_non_numeric": 7,
+              "mean": 56.6,
+              "median": 56.0,
+              "std": 20.43,
+              "min": 18.0,
+              "max": 108.0,
+              "q1": 41.0,
+              "q3": 72.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 12793,
+                  "percentage": 9.7791
+                },
+                {
+                  "range": "28–37",
+                  "count": 15173,
+                  "percentage": 11.5984
+                },
+                {
+                  "range": "38–47",
+                  "count": 15634,
+                  "percentage": 11.9508
+                },
+                {
+                  "range": "48–57",
+                  "count": 24327,
+                  "percentage": 18.5958
+                },
+                {
+                  "range": "58–67",
+                  "count": 21431,
+                  "percentage": 16.3821
+                },
+                {
+                  "range": "68–77",
+                  "count": 17144,
+                  "percentage": 13.105
+                },
+                {
+                  "range": "78–87",
+                  "count": 14768,
+                  "percentage": 11.2888
+                },
+                {
+                  "range": "88–97",
+                  "count": 8963,
+                  "percentage": 6.8514
+                },
+                {
+                  "range": "98–107",
+                  "count": 586,
+                  "percentage": 0.4479
+                },
+                {
+                  "range": "108–117",
+                  "count": 1,
+                  "percentage": 0.0008
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Male",
+                "count": 66984,
+                "percentage": 51.2004
+              },
+              {
+                "label": "Female",
+                "count": 63843,
+                "percentage": 48.7996
+              }
+            ]
+          },
+          "3": {
+            "rows": 188983,
+            "age": {
+              "column": "age",
+              "count": 188983,
+              "missing_or_non_numeric": 0,
+              "mean": 50.33,
+              "median": 49.0,
+              "std": 20.54,
+              "min": 18.0,
+              "max": 107.0,
+              "q1": 33.0,
+              "q3": 65.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 30427,
+                  "percentage": 16.1004
+                },
+                {
+                  "range": "28–37",
+                  "count": 32070,
+                  "percentage": 16.9698
+                },
+                {
+                  "range": "38–47",
+                  "count": 27323,
+                  "percentage": 14.4579
+                },
+                {
+                  "range": "48–57",
+                  "count": 32329,
+                  "percentage": 17.1068
+                },
+                {
+                  "range": "58–67",
+                  "count": 25019,
+                  "percentage": 13.2388
+                },
+                {
+                  "range": "68–77",
+                  "count": 17827,
+                  "percentage": 9.4331
+                },
+                {
+                  "range": "78–87",
+                  "count": 14446,
+                  "percentage": 7.6441
+                },
+                {
+                  "range": "88–97",
+                  "count": 8964,
+                  "percentage": 4.7433
+                },
+                {
+                  "range": "98–107",
+                  "count": 578,
+                  "percentage": 0.3058
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 114448,
+                "percentage": 60.5599
+              },
+              {
+                "label": "Male",
+                "count": 74535,
+                "percentage": 39.4401
+              }
+            ]
+          },
+          "4": {
+            "rows": 100002,
+            "age": {
+              "column": "age",
+              "count": 100002,
+              "missing_or_non_numeric": 0,
+              "mean": 41.89,
+              "median": 39.0,
+              "std": 17.0,
+              "min": 18.0,
+              "max": 104.0,
+              "q1": 27.0,
+              "q3": 53.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 25083,
+                  "percentage": 25.0825
+                },
+                {
+                  "range": "28–37",
+                  "count": 22184,
+                  "percentage": 22.1836
+                },
+                {
+                  "range": "38–47",
+                  "count": 16994,
+                  "percentage": 16.9937
+                },
+                {
+                  "range": "48–57",
+                  "count": 17234,
+                  "percentage": 17.2337
+                },
+                {
+                  "range": "58–67",
+                  "count": 9979,
+                  "percentage": 9.9788
+                },
+                {
+                  "range": "68–77",
+                  "count": 4969,
+                  "percentage": 4.9689
+                },
+                {
+                  "range": "78–87",
+                  "count": 2478,
+                  "percentage": 2.478
+                },
+                {
+                  "range": "88–97",
+                  "count": 1032,
+                  "percentage": 1.032
+                },
+                {
+                  "range": "98–107",
+                  "count": 49,
+                  "percentage": 0.049
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 54265,
+                "percentage": 54.2639
+              },
+              {
+                "label": "Male",
+                "count": 45737,
+                "percentage": 45.7361
+              }
+            ]
+          },
+          "5": {
+            "rows": 22394,
+            "age": {
+              "column": "age",
+              "count": 22393,
+              "missing_or_non_numeric": 1,
+              "mean": 40.45,
+              "median": 37.0,
+              "std": 16.64,
+              "min": 18.0,
+              "max": 103.0,
+              "q1": 26.0,
+              "q3": 53.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 6470,
+                  "percentage": 28.893
+                },
+                {
+                  "range": "28–37",
+                  "count": 4919,
+                  "percentage": 21.9667
+                },
+                {
+                  "range": "38–47",
+                  "count": 3549,
+                  "percentage": 15.8487
+                },
+                {
+                  "range": "48–57",
+                  "count": 3552,
+                  "percentage": 15.8621
+                },
+                {
+                  "range": "58–67",
+                  "count": 2344,
+                  "percentage": 10.4676
+                },
+                {
+                  "range": "68–77",
+                  "count": 1011,
+                  "percentage": 4.5148
+                },
+                {
+                  "range": "78–87",
+                  "count": 430,
+                  "percentage": 1.9202
+                },
+                {
+                  "range": "88–97",
+                  "count": 111,
+                  "percentage": 0.4957
+                },
+                {
+                  "range": "98–107",
+                  "count": 7,
+                  "percentage": 0.0313
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 12306,
+                "percentage": 54.9522
+              },
+              {
+                "label": "Male",
+                "count": 10088,
+                "percentage": 45.0478
+              }
+            ]
+          }
+        },
+        "testing": {
+          "1": {
+            "rows": 1054,
+            "age": {
+              "column": "age",
+              "count": 1054,
+              "missing_or_non_numeric": 0,
+              "mean": 61.57,
+              "median": 63.0,
+              "std": 20.42,
+              "min": 18.0,
+              "max": 103.0,
+              "q1": 48.0,
+              "q3": 77.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 78,
+                  "percentage": 7.4004
+                },
+                {
+                  "range": "28–37",
+                  "count": 91,
+                  "percentage": 8.6338
+                },
+                {
+                  "range": "38–47",
+                  "count": 88,
+                  "percentage": 8.3491
+                },
+                {
+                  "range": "48–57",
+                  "count": 146,
+                  "percentage": 13.852
+                },
+                {
+                  "range": "58–67",
+                  "count": 202,
+                  "percentage": 19.1651
+                },
+                {
+                  "range": "68–77",
+                  "count": 189,
+                  "percentage": 17.9317
+                },
+                {
+                  "range": "78–87",
+                  "count": 152,
+                  "percentage": 14.4213
+                },
+                {
+                  "range": "88–97",
+                  "count": 101,
+                  "percentage": 9.5825
+                },
+                {
+                  "range": "98–107",
+                  "count": 7,
+                  "percentage": 0.6641
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Male",
+                "count": 599,
+                "percentage": 56.8311
+              },
+              {
+                "label": "Female",
+                "count": 455,
+                "percentage": 43.1689
+              }
+            ]
+          },
+          "2": {
+            "rows": 32707,
+            "age": {
+              "column": "age",
+              "count": 32705,
+              "missing_or_non_numeric": 2,
+              "mean": 56.39,
+              "median": 56.0,
+              "std": 20.42,
+              "min": 18.0,
+              "max": 107.0,
+              "q1": 41.0,
+              "q3": 72.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 3278,
+                  "percentage": 10.0229
+                },
+                {
+                  "range": "28–37",
+                  "count": 3802,
+                  "percentage": 11.6251
+                },
+                {
+                  "range": "38–47",
+                  "count": 3933,
+                  "percentage": 12.0257
+                },
+                {
+                  "range": "48–57",
+                  "count": 6080,
+                  "percentage": 18.5904
+                },
+                {
+                  "range": "58–67",
+                  "count": 5385,
+                  "percentage": 16.4654
+                },
+                {
+                  "range": "68–77",
+                  "count": 4272,
+                  "percentage": 13.0622
+                },
+                {
+                  "range": "78–87",
+                  "count": 3626,
+                  "percentage": 11.087
+                },
+                {
+                  "range": "88–97",
+                  "count": 2186,
+                  "percentage": 6.684
+                },
+                {
+                  "range": "98–107",
+                  "count": 143,
+                  "percentage": 0.4372
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Male",
+                "count": 16781,
+                "percentage": 51.3071
+              },
+              {
+                "label": "Female",
+                "count": 15926,
+                "percentage": 48.6929
+              }
+            ]
+          },
+          "3": {
+            "rows": 47246,
+            "age": {
+              "column": "age",
+              "count": 47246,
+              "missing_or_non_numeric": 0,
+              "mean": 50.45,
+              "median": 49.0,
+              "std": 20.58,
+              "min": 18.0,
+              "max": 107.0,
+              "q1": 33.0,
+              "q3": 65.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 7692,
+                  "percentage": 16.2807
+                },
+                {
+                  "range": "28–37",
+                  "count": 7763,
+                  "percentage": 16.431
+                },
+                {
+                  "range": "38–47",
+                  "count": 6860,
+                  "percentage": 14.5197
+                },
+                {
+                  "range": "48–57",
+                  "count": 8088,
+                  "percentage": 17.1189
+                },
+                {
+                  "range": "58–67",
+                  "count": 6281,
+                  "percentage": 13.2942
+                },
+                {
+                  "range": "68–77",
+                  "count": 4507,
+                  "percentage": 9.5394
+                },
+                {
+                  "range": "78–87",
+                  "count": 3628,
+                  "percentage": 7.679
+                },
+                {
+                  "range": "88–97",
+                  "count": 2278,
+                  "percentage": 4.8216
+                },
+                {
+                  "range": "98–107",
+                  "count": 149,
+                  "percentage": 0.3154
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 28682,
+                "percentage": 60.7078
+              },
+              {
+                "label": "Male",
+                "count": 18564,
+                "percentage": 39.2922
+              }
+            ]
+          },
+          "4": {
+            "rows": 25001,
+            "age": {
+              "column": "age",
+              "count": 25001,
+              "missing_or_non_numeric": 0,
+              "mean": 41.98,
+              "median": 39.0,
+              "std": 17.06,
+              "min": 18.0,
+              "max": 104.0,
+              "q1": 28.0,
+              "q3": 54.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 6245,
+                  "percentage": 24.979
+                },
+                {
+                  "range": "28–37",
+                  "count": 5575,
+                  "percentage": 22.2991
+                },
+                {
+                  "range": "38–47",
+                  "count": 4190,
+                  "percentage": 16.7593
+                },
+                {
+                  "range": "48–57",
+                  "count": 4284,
+                  "percentage": 17.1353
+                },
+                {
+                  "range": "58–67",
+                  "count": 2534,
+                  "percentage": 10.1356
+                },
+                {
+                  "range": "68–77",
+                  "count": 1293,
+                  "percentage": 5.1718
+                },
+                {
+                  "range": "78–87",
+                  "count": 587,
+                  "percentage": 2.3479
+                },
+                {
+                  "range": "88–97",
+                  "count": 278,
+                  "percentage": 1.112
+                },
+                {
+                  "range": "98–107",
+                  "count": 15,
+                  "percentage": 0.06
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 13484,
+                "percentage": 53.9338
+              },
+              {
+                "label": "Male",
+                "count": 11517,
+                "percentage": 46.0662
+              }
+            ]
+          },
+          "5": {
+            "rows": 5598,
+            "age": {
+              "column": "age",
+              "count": 5598,
+              "missing_or_non_numeric": 0,
+              "mean": 40.4,
+              "median": 37.0,
+              "std": 16.59,
+              "min": 18.0,
+              "max": 99.0,
+              "q1": 26.0,
+              "q3": 52.0,
+              "age_band_distribution": [
+                {
+                  "range": "18–27",
+                  "count": 1577,
+                  "percentage": 28.1708
+                },
+                {
+                  "range": "28–37",
+                  "count": 1277,
+                  "percentage": 22.8117
+                },
+                {
+                  "range": "38–47",
+                  "count": 910,
+                  "percentage": 16.2558
+                },
+                {
+                  "range": "48–57",
+                  "count": 901,
+                  "percentage": 16.095
+                },
+                {
+                  "range": "58–67",
+                  "count": 538,
+                  "percentage": 9.6106
+                },
+                {
+                  "range": "68–77",
+                  "count": 251,
+                  "percentage": 4.4837
+                },
+                {
+                  "range": "78–87",
+                  "count": 108,
+                  "percentage": 1.9293
+                },
+                {
+                  "range": "88–97",
+                  "count": 35,
+                  "percentage": 0.6252
+                },
+                {
+                  "range": "98–107",
+                  "count": 1,
+                  "percentage": 0.0179
+                },
+                {
+                  "range": "108–117",
+                  "count": 0,
+                  "percentage": 0.0
+                }
+              ]
+            },
+            "gender_column": "gender",
+            "gender_distribution": [
+              {
+                "label": "Female",
+                "count": 3083,
+                "percentage": 55.0732
+              },
+              {
+                "label": "Male",
+                "count": 2515,
+                "percentage": 44.9268
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "quality": {
+    "numeric": 755,
+    "categorical_or_other": 217,
+    "constant": 5,
+    "constant_features": [
+      "ecodesmachinery",
+      "phencyclidine(pcp)screen,urine,noconf._last",
+      "phencyclidine(pcp)screen,urine,noconf._min",
+      "phencyclidine(pcp)screen,urine,noconf._max",
+      "phencyclidine(pcp)screen,urine,noconf._median"
+    ],
+    "duplicate_rows": 2
+  },
+  "features": {
+    "gender_or_sex": "gender",
+    "age": "age",
+    "chief_complaint_prefix": "cc_*",
+    "chief_complaint_count": 200,
+    "numeric_count": 755,
+    "categorical_or_other_count": 217,
+    "types": [
+      {
+        "feature": "dep_name",
+        "dtype": "category"
+      },
+      {
+        "feature": "esi",
+        "dtype": "category"
+      },
+      {
+        "feature": "age",
+        "dtype": "object"
+      },
+      {
+        "feature": "gender",
+        "dtype": "category"
+      },
+      {
+        "feature": "ethnicity",
+        "dtype": "category"
+      },
+      {
+        "feature": "race",
+        "dtype": "category"
+      },
+      {
+        "feature": "lang",
+        "dtype": "category"
+      },
+      {
+        "feature": "religion",
+        "dtype": "category"
+      },
+      {
+        "feature": "maritalstatus",
+        "dtype": "category"
+      },
+      {
+        "feature": "employstatus",
+        "dtype": "category"
+      },
+      {
+        "feature": "insurance_status",
+        "dtype": "category"
+      },
+      {
+        "feature": "disposition",
+        "dtype": "category"
+      },
+      {
+        "feature": "arrivalmode",
+        "dtype": "category"
+      },
+      {
+        "feature": "arrivalmonth",
+        "dtype": "category"
+      },
+      {
+        "feature": "arrivalday",
+        "dtype": "category"
+      },
+      {
+        "feature": "arrivalhour_bin",
+        "dtype": "category"
+      },
+      {
+        "feature": "previousdispo",
+        "dtype": "category"
+      },
+      {
+        "feature": "2ndarymalig",
+        "dtype": "float64"
+      },
+      {
+        "feature": "abdomhernia",
+        "dtype": "float64"
+      },
+      {
+        "feature": "abdomnlpain",
+        "dtype": "float64"
+      },
+      {
+        "feature": "abortcompl",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acqfootdef",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acrenlfail",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acutecvd",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acutemi",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acutphanm",
+        "dtype": "float64"
+      },
+      {
+        "feature": "adjustmentdisorders",
+        "dtype": "float64"
+      },
+      {
+        "feature": "adltrespfl",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alcoholrelateddisorders",
+        "dtype": "float64"
+      },
+      {
+        "feature": "allergy",
+        "dtype": "float64"
+      },
+      {
+        "feature": "amniosdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "analrectal",
+        "dtype": "float64"
+      },
+      {
+        "feature": "anemia",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aneurysm",
+        "dtype": "float64"
+      },
+      {
+        "feature": "anxietydisorders",
+        "dtype": "float64"
+      },
+      {
+        "feature": "appendicitis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "artembolism",
+        "dtype": "float64"
+      },
+      {
+        "feature": "asppneumon",
+        "dtype": "float64"
+      },
+      {
+        "feature": "asthma",
+        "dtype": "float64"
+      },
+      {
+        "feature": "attentiondeficitconductdisruptivebeha",
+        "dtype": "float64"
+      },
+      {
+        "feature": "backproblem",
+        "dtype": "float64"
+      },
+      {
+        "feature": "biliarydx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "birthasphyx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "birthtrauma",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bladdercncr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "blindness",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bnignutneo",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bonectcncr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bph",
+        "dtype": "float64"
+      },
+      {
+        "feature": "brainnscan",
+        "dtype": "float64"
+      },
+      {
+        "feature": "breastcancr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "breastdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "brnchlngca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bronchitis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "burns",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cardiaarrst",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cardiacanom",
+        "dtype": "float64"
+      },
+      {
+        "feature": "carditis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cataract",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cervixcancr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "chestpain",
+        "dtype": "float64"
+      },
+      {
+        "feature": "chfnonhp",
+        "dtype": "float64"
+      },
+      {
+        "feature": "chrkidneydisease",
+        "dtype": "float64"
+      },
+      {
+        "feature": "coaghemrdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "coloncancer",
+        "dtype": "float64"
+      },
+      {
+        "feature": "comabrndmg",
+        "dtype": "float64"
+      },
+      {
+        "feature": "complicdevi",
+        "dtype": "float64"
+      },
+      {
+        "feature": "complicproc",
+        "dtype": "float64"
+      },
+      {
+        "feature": "conduction",
+        "dtype": "float64"
+      },
+      {
+        "feature": "contraceptiv",
+        "dtype": "float64"
+      },
+      {
+        "feature": "copd",
+        "dtype": "float64"
+      },
+      {
+        "feature": "coronathero",
+        "dtype": "float64"
+      },
+      {
+        "feature": "crushinjury",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cysticfibro",
+        "dtype": "float64"
+      },
+      {
+        "feature": "deliriumdementiaamnesticothercognitiv",
+        "dtype": "float64"
+      },
+      {
+        "feature": "developmentaldisorders",
+        "dtype": "float64"
+      },
+      {
+        "feature": "diabmelnoc",
+        "dtype": "float64"
+      },
+      {
+        "feature": "diabmelwcm",
+        "dtype": "float64"
+      },
+      {
+        "feature": "disordersusuallydiagnosedininfancych",
+        "dtype": "float64"
+      },
+      {
+        "feature": "diverticulos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "dizziness",
+        "dtype": "float64"
+      },
+      {
+        "feature": "dminpreg",
+        "dtype": "float64"
+      },
+      {
+        "feature": "dysrhythmia",
+        "dtype": "float64"
+      },
+      {
+        "feature": "earlylabor",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesadverseeffectsofmedicalcare",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesadverseeffectsofmedicaldrugs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodescutpierce",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesdrowningsubmersion",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesfall",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesfirearm",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesfireburn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesmachinery",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesmotorvehicletrafficmvt",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesnaturalenvironment",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesotherspecifiedandclassifiable",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesotherspecifiednec",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodespedalcyclistnotmvt",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesplaceofoccurrence",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodespoisoning",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesstruckbyagainst",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodessuffocation",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodestransportnotmvt",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ecodesunspecified",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ectopicpreg",
+        "dtype": "float64"
+      },
+      {
+        "feature": "encephalitis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "endometrios",
+        "dtype": "float64"
+      },
+      {
+        "feature": "epilepsycnv",
+        "dtype": "float64"
+      },
+      {
+        "feature": "esophcancer",
+        "dtype": "float64"
+      },
+      {
+        "feature": "esophgealdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "exameval",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eyeinfectn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "fatigue",
+        "dtype": "float64"
+      },
+      {
+        "feature": "femgenitca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "feminfertil",
+        "dtype": "float64"
+      },
+      {
+        "feature": "fetaldistrs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "fluidelcdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "fuo",
+        "dtype": "float64"
+      },
+      {
+        "feature": "fxarm",
+        "dtype": "float64"
+      },
+      {
+        "feature": "fxhip",
+        "dtype": "float64"
+      },
+      {
+        "feature": "fxleg",
+        "dtype": "float64"
+      },
+      {
+        "feature": "fxskullfac",
+        "dtype": "float64"
+      },
+      {
+        "feature": "gangrene",
+        "dtype": "float64"
+      },
+      {
+        "feature": "gasduoulcer",
+        "dtype": "float64"
+      },
+      {
+        "feature": "gastritis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "gastroent",
+        "dtype": "float64"
+      },
+      {
+        "feature": "giconganom",
+        "dtype": "float64"
+      },
+      {
+        "feature": "gihemorrhag",
+        "dtype": "float64"
+      },
+      {
+        "feature": "giperitcan",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glaucoma",
+        "dtype": "float64"
+      },
+      {
+        "feature": "goutotcrys",
+        "dtype": "float64"
+      },
+      {
+        "feature": "guconganom",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hdnckcancr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "headachemig",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hemmorhoids",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hemorrpreg",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hepatitis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hivinfectn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hodgkinsds",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hrtvalvedx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "htn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "htncomplicn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "htninpreg",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hyperlipidem",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immunitydx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immunizscrn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "impulsecontroldisordersnec",
+        "dtype": "float64"
+      },
+      {
+        "feature": "inducabortn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "infectarth",
+        "dtype": "float64"
+      },
+      {
+        "feature": "influenza",
+        "dtype": "float64"
+      },
+      {
+        "feature": "infmalegen",
+        "dtype": "float64"
+      },
+      {
+        "feature": "intestinfct",
+        "dtype": "float64"
+      },
+      {
+        "feature": "intobstruct",
+        "dtype": "float64"
+      },
+      {
+        "feature": "intracrninj",
+        "dtype": "float64"
+      },
+      {
+        "feature": "jointinjury",
+        "dtype": "float64"
+      },
+      {
+        "feature": "kidnyrnlca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lateeffcvd",
+        "dtype": "float64"
+      },
+      {
+        "feature": "leukemias",
+        "dtype": "float64"
+      },
+      {
+        "feature": "liveborn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "liveribdca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "longpregncy",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lowbirthwt",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lungexternl",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lymphenlarg",
+        "dtype": "float64"
+      },
+      {
+        "feature": "maintchemr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "malgenitca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "maligneopls",
+        "dtype": "float64"
+      },
+      {
+        "feature": "malposition",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meningitis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "menopausldx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "menstrualdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "miscellaneousmentalhealthdisorders",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mooddisorders",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mouthdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ms",
+        "dtype": "float64"
+      },
+      {
+        "feature": "multmyeloma",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mycoses",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nauseavomit",
+        "dtype": "float64"
+      },
+      {
+        "feature": "neoplsmunsp",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nephritis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nervcongan",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nonepithca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nonhodglym",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nutritdefic",
+        "dtype": "float64"
+      },
+      {
+        "feature": "obrelatedperintrauma",
+        "dtype": "float64"
+      },
+      {
+        "feature": "opnwndextr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "opnwndhead",
+        "dtype": "float64"
+      },
+      {
+        "feature": "osteoarthros",
+        "dtype": "float64"
+      },
+      {
+        "feature": "osteoporosis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otacqdefor",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otaftercare",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otbnignneo",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otbonedx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otcirculdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otcomplbir",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otconganom",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otconntiss",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otdxbladdr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otdxkidney",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otdxstomch",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otendodsor",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otfemalgen",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othbactinf",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othcnsinfx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othematldx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othercvd",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othereardx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otheredcns",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othereyedx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othergidx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othergudx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otherinjury",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otherpregnancyanddeliveryincludingnormal",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otherscreen",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othfracture",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othheartdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othinfectns",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othliverdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othlowresp",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othmalegen",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othnervdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othskindx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "othveindx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otinflskin",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otitismedia",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otjointdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otnutritdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otperintdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otpregcomp",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otprimryca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otrespirca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otupprresp",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otuprspin",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ovariancyst",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ovarycancer",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pancreascan",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pancreasdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "paralysis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "parkinsons",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pathologfx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pelvicobstr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "perintjaund",
+        "dtype": "float64"
+      },
+      {
+        "feature": "peripathero",
+        "dtype": "float64"
+      },
+      {
+        "feature": "peritonitis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "personalitydisorders",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phlebitis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pid",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pleurisy",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pneumonia",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poisnnonmed",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poisnotmed",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poisonpsych",
+        "dtype": "float64"
+      },
+      {
+        "feature": "precereoccl",
+        "dtype": "float64"
+      },
+      {
+        "feature": "prevcsectn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "prolapse",
+        "dtype": "float64"
+      },
+      {
+        "feature": "prostatecan",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pulmhartdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rctmanusca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rehab",
+        "dtype": "float64"
+      },
+      {
+        "feature": "respdistres",
+        "dtype": "float64"
+      },
+      {
+        "feature": "retinaldx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rheumarth",
+        "dtype": "float64"
+      },
+      {
+        "feature": "schizophreniaandotherpsychoticdisorde",
+        "dtype": "float64"
+      },
+      {
+        "feature": "screeningandhistoryofmentalhealthan",
+        "dtype": "float64"
+      },
+      {
+        "feature": "septicemia",
+        "dtype": "float64"
+      },
+      {
+        "feature": "septicemiaexceptinlabor",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sexualinfxs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "shock",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sicklecell",
+        "dtype": "float64"
+      },
+      {
+        "feature": "skininfectn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "skinmelanom",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sle",
+        "dtype": "float64"
+      },
+      {
+        "feature": "socialadmin",
+        "dtype": "float64"
+      },
+      {
+        "feature": "spincorinj",
+        "dtype": "float64"
+      },
+      {
+        "feature": "spontabortn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sprain",
+        "dtype": "float64"
+      },
+      {
+        "feature": "stomchcancr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "substancerelateddisorders",
+        "dtype": "float64"
+      },
+      {
+        "feature": "suicideandintentionalselfinflictedin",
+        "dtype": "float64"
+      },
+      {
+        "feature": "superficinj",
+        "dtype": "float64"
+      },
+      {
+        "feature": "syncope",
+        "dtype": "float64"
+      },
+      {
+        "feature": "teethdx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "testiscancr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "thyroidcncr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "thyroiddsor",
+        "dtype": "float64"
+      },
+      {
+        "feature": "tia",
+        "dtype": "float64"
+      },
+      {
+        "feature": "tonsillitis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "tuberculosis",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ulceratcol",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ulcerskin",
+        "dtype": "float64"
+      },
+      {
+        "feature": "umbilcord",
+        "dtype": "float64"
+      },
+      {
+        "feature": "unclassified",
+        "dtype": "float64"
+      },
+      {
+        "feature": "urinstone",
+        "dtype": "float64"
+      },
+      {
+        "feature": "urinyorgca",
+        "dtype": "float64"
+      },
+      {
+        "feature": "uteruscancr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "uti",
+        "dtype": "float64"
+      },
+      {
+        "feature": "varicosevn",
+        "dtype": "float64"
+      },
+      {
+        "feature": "viralinfect",
+        "dtype": "float64"
+      },
+      {
+        "feature": "whtblooddx",
+        "dtype": "float64"
+      },
+      {
+        "feature": "n_edvisits",
+        "dtype": "int32"
+      },
+      {
+        "feature": "n_admissions",
+        "dtype": "int32"
+      },
+      {
+        "feature": "absolutelymphocytecount_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acetonebld_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alanineaminotransferase(alt)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "albumin_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alkphos_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "anc(absneutrophilcount)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aniongap_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aspartateaminotransferase(ast)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "b-typenatriureticpeptide,pro(probnp)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "baseexcess(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "baseexcess,venous(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "basos_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "basosabs_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "benzodiazepinesscreen,urine,noconf._last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bilirubindirect_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bilirubintotal_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bun_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bun/creatratio_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calcium_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedco2(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedhco3(poc)i_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedo2saturation(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "chloride_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cktotal_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2calculated,venous(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2,poc_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "creatinine_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "d-dimer_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr(nonafricanamerican)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr(aframer)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eos_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eosinoabs_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "epithelialcells_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "globulin_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucose_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucose,meter_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hco3calculated,venous(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hematocrit_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hemoglobin_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immaturegrans(abs)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immaturegranulocytes_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "inr_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lactate,poc_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lipase_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lymphs_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "magnesium_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mch_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mchc_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mcv_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "monocytes_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "monosabs_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mpv_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "neutrophils_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nrbc_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nrbcabsolute_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "o2satcalculated,venous(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pco2(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pco2,venous(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ph,venous(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phencyclidine(pcp)screen,urine,noconf._last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phosphorus_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "platelets_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "po2(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "po2,venous(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocbun_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poccreatinine_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocglucose_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pochematocrit_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocionizedcalcium_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocph_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocpotassium_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocsodium_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poctroponini._last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "potassium_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "proteintotal_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "prothrombintime_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ptt_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rbc_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rbc/hpf_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rdw_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sodium_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "troponini(poc)_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "troponint_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "tsh_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "wbc_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "wbc/hpf_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "absolutelymphocytecount_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acetonebld_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alanineaminotransferase(alt)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "albumin_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alkphos_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "anc(absneutrophilcount)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aniongap_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aspartateaminotransferase(ast)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "b-typenatriureticpeptide,pro(probnp)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "baseexcess(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "baseexcess,venous(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "basos_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "basosabs_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "benzodiazepinesscreen,urine,noconf._min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bilirubindirect_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bilirubintotal_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bun_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bun/creatratio_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calcium_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedco2(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedhco3(poc)i_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedo2saturation(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "chloride_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cktotal_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2calculated,venous(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2,poc_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "creatinine_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "d-dimer_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr(nonafricanamerican)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr(aframer)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eos_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eosinoabs_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "epithelialcells_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "globulin_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucose_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucose,meter_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hco3calculated,venous(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hematocrit_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hemoglobin_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immaturegrans(abs)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immaturegranulocytes_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "inr_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lactate,poc_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lipase_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lymphs_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "magnesium_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mch_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mchc_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mcv_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "monocytes_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "monosabs_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mpv_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "neutrophils_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nrbc_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nrbcabsolute_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "o2satcalculated,venous(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pco2(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pco2,venous(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ph,venous(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phencyclidine(pcp)screen,urine,noconf._min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phosphorus_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "platelets_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "po2(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "po2,venous(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocbun_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poccreatinine_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocglucose_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pochematocrit_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocionizedcalcium_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocph_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocpotassium_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocsodium_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poctroponini._min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "potassium_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "proteintotal_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "prothrombintime_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ptt_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rbc_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rbc/hpf_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rdw_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sodium_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "troponini(poc)_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "troponint_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "tsh_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "wbc_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "wbc/hpf_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "absolutelymphocytecount_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acetonebld_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alanineaminotransferase(alt)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "albumin_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alkphos_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "anc(absneutrophilcount)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aniongap_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aspartateaminotransferase(ast)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "b-typenatriureticpeptide,pro(probnp)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "baseexcess(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "baseexcess,venous(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "basos_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "basosabs_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "benzodiazepinesscreen,urine,noconf._max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bilirubindirect_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bilirubintotal_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bun_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bun/creatratio_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calcium_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedco2(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedhco3(poc)i_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedo2saturation(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "chloride_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cktotal_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2calculated,venous(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2,poc_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "creatinine_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "d-dimer_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr(nonafricanamerican)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr(aframer)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eos_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eosinoabs_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "epithelialcells_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "globulin_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucose_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucose,meter_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hco3calculated,venous(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hematocrit_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hemoglobin_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immaturegrans(abs)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immaturegranulocytes_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "inr_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lactate,poc_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lipase_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lymphs_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "magnesium_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mch_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mchc_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mcv_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "monocytes_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "monosabs_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mpv_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "neutrophils_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nrbc_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nrbcabsolute_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "o2satcalculated,venous(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pco2(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pco2,venous(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ph,venous(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phencyclidine(pcp)screen,urine,noconf._max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phosphorus_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "platelets_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "po2(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "po2,venous(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocbun_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poccreatinine_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocglucose_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pochematocrit_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocionizedcalcium_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocph_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocpotassium_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocsodium_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poctroponini._max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "potassium_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "proteintotal_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "prothrombintime_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ptt_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rbc_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rbc/hpf_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rdw_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sodium_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "troponini(poc)_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "troponint_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "tsh_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "wbc_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "wbc/hpf_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "absolutelymphocytecount_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "acetonebld_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alanineaminotransferase(alt)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "albumin_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "alkphos_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "anc(absneutrophilcount)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aniongap_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "aspartateaminotransferase(ast)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "b-typenatriureticpeptide,pro(probnp)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "baseexcess(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "baseexcess,venous(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "basos_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "basosabs_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "benzodiazepinesscreen,urine,noconf._median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bilirubindirect_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bilirubintotal_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bun_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bun/creatratio_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calcium_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedco2(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedhco3(poc)i_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "calculatedo2saturation(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "chloride_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cktotal_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2calculated,venous(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "co2,poc_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "creatinine_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "d-dimer_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr(nonafricanamerican)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "egfr(aframer)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eos_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "eosinoabs_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "epithelialcells_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "globulin_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucose_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucose,meter_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hco3calculated,venous(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hematocrit_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "hemoglobin_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immaturegrans(abs)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "immaturegranulocytes_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "inr_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lactate,poc_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lipase_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "lymphs_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "magnesium_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mch_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mchc_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mcv_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "monocytes_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "monosabs_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mpv_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "neutrophils_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nrbc_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nrbcabsolute_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "o2satcalculated,venous(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pco2(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pco2,venous(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ph,venous(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phencyclidine(pcp)screen,urine,noconf._median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "phosphorus_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "platelets_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "po2(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "po2,venous(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocbun_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poccreatinine_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocglucose_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pochematocrit_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocionizedcalcium_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocph_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocpotassium_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pocsodium_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "poctroponini._median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "potassium_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "proteintotal_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "prothrombintime_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ptt_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rbc_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rbc/hpf_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "rdw_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sodium_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "troponini(poc)_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "troponint_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "tsh_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "wbc_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "wbc/hpf_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bloodua_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucoseua_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ketonesua_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "leukocytesua_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nitriteua_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pregtestur_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "proteinua_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bloodculture,routine_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "urineculture,routine_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bloodua_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucoseua_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ketonesua_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "leukocytesua_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nitriteua_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pregtestur_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "proteinua_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bloodculture,routine_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "urineculture,routine_npos",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bloodua_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "glucoseua_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ketonesua_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "leukocytesua_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "nitriteua_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pregtestur_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "proteinua_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "bloodculture,routine_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "urineculture,routine_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "triage_vital_hr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "triage_vital_sbp",
+        "dtype": "float64"
+      },
+      {
+        "feature": "triage_vital_dbp",
+        "dtype": "float64"
+      },
+      {
+        "feature": "triage_vital_rr",
+        "dtype": "float64"
+      },
+      {
+        "feature": "triage_vital_o2",
+        "dtype": "float64"
+      },
+      {
+        "feature": "triage_vital_o2_device",
+        "dtype": "float64"
+      },
+      {
+        "feature": "triage_vital_temp",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pulse_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "resp_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "spo2_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "temp_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sbp_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "dbp_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "o2_device_last",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pulse_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "resp_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "spo2_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "temp_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sbp_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "dbp_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "o2_device_min",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pulse_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "resp_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "spo2_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "temp_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sbp_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "dbp_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "o2_device_max",
+        "dtype": "float64"
+      },
+      {
+        "feature": "pulse_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "resp_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "spo2_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "temp_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "sbp_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "dbp_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "o2_device_median",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cxr_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "echo_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "ekg_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "headct_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "mri_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otherct_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otherimg_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otherus_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "otherxr_count",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_analgesicandantihistaminecombination",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_analgesics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_anesthetics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_anti-obesitydrugs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antiallergy",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antiarthritics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antiasthmatics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antibiotics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_anticoagulants",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antidotes",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antifungals",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antihistamineanddecongestantcombination",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antihistamines",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antihyperglycemics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antiinfectives",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antiinfectives/miscellaneous",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antineoplastics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antiparkinsondrugs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antiplateletdrugs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_antivirals",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_autonomicdrugs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_biologicals",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_blood",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_cardiacdrugs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_cardiovascular",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_cnsdrugs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_colonystimulatingfactors",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_contraceptives",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_cough/coldpreparations",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_diagnostic",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_diuretics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_eentpreps",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_elect/caloric/h2o",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_gastrointestinal",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_herbals",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_hormones",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_immunosuppressants",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_investigational",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_miscellaneousmedicalsupplies,devices,non-drug",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_musclerelaxants",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_pre-natalvitamins",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_psychotherapeuticdrugs",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_sedative/hypnotics",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_skinpreps",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_smokingdeterrents",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_thyroidpreps",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_unclassifieddrugproducts",
+        "dtype": "float64"
+      },
+      {
+        "feature": "meds_vitamins",
+        "dtype": "float64"
+      },
+      {
+        "feature": "n_surgeries",
+        "dtype": "float64"
+      },
+      {
+        "feature": "cc_abdominalcramping",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_abdominaldistention",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_abdominalpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_abdominalpainpregnant",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_abnormallab",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_abscess",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_addictionproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_agitation",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_alcoholintoxication",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_alcoholproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_allergicreaction",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_alteredmentalstatus",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_animalbite",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_ankleinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_anklepain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_anxiety",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_arminjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_armpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_armswelling",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_assaultvictim",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_asthma",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_backpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_bleeding/bruising",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_blurredvision",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_bodyfluidexposure",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_breastpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_breathingdifficulty",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_breathingproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_burn",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_cardiacarrest",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_cellulitis",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_chestpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_chesttightness",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_chills",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_coldlikesymptoms",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_confusion",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_conjunctivitis",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_constipation",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_cough",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_cyst",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_decreasedbloodsugar-symptomatic",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_dehydration",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_dentalpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_depression",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_detoxevaluation",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_diarrhea",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_dizziness",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_drug/alcoholassessment",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_drugproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_dyspnea",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_dysuria",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_earpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_earproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_edema",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_elbowpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_elevatedbloodsugar-nosymptoms",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_elevatedbloodsugar-symptomatic",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_emesis",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_epigastricpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_epistaxis",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_exposuretostd",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_extremitylaceration",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_extremityweakness",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_eyeinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_eyepain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_eyeproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_eyeredness",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_facialinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_faciallaceration",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_facialpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_facialswelling",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fall",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fall>65",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fatigue",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_femaleguproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fever",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fever-75yearsorolder",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fever-9weeksto74years",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_feverimmunocompromised",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fingerinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fingerpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fingerswelling",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_flankpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_follow-upcellulitis",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_footinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_footpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_footswelling",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_foreignbodyineye",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_fulltrauma",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_generalizedbodyaches",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_gibleeding",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_giproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_groinpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_hallucinations",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_handinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_handpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_headache",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_headache-newonsetornewsymptoms",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_headache-recurrentorknowndxmigraines",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_headachere-evaluation",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_headinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_headlaceration",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_hematuria",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_hemoptysis",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_hippain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_homicidal",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_hyperglycemia",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_hypertension",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_hypotension",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_influenza",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_ingestion",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_insectbite",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_irregularheartbeat",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_jawpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_jointswelling",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_kneeinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_kneepain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_laceration",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_leginjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_legpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_legswelling",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_lethargy",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_lossofconsciousness",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_maleguproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_mass",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_medicalproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_medicalscreening",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_medicationproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_medicationrefill",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_migraine",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_modifiedtrauma",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_motorcyclecrash",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_motorvehiclecrash",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_multiplefalls",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_nasalcongestion",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_nausea",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_nearsyncope",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_neckpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_neurologicproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_numbness",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_oralswelling",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_otalgia",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_other",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_overdose-accidental",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_overdose-intentional",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_pain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_palpitations",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_panicattack",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_pelvicpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_poisoning",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_post-opproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_psychiatricevaluation",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_psychoticsymptoms",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_rapidheartrate",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_rash",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_rectalbleeding",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_rectalpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_respiratorydistress",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_ribinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_ribpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_seizure-newonset",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_seizure-priorhxof",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_seizures",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_shortnessofbreath",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_shoulderinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_shoulderpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_sicklecellpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_sinusproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_skinirritation",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_skinproblem",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_sorethroat",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_stdcheck",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_strokealert",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_suicidal",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_suture/stapleremoval",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_swallowedforeignbody",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_syncope",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_tachycardia",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_testiclepain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_thumbinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_tickremoval",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_toeinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_toepain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_trauma",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_unresponsive",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_uri",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_urinaryfrequency",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_urinaryretention",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_urinarytractinfection",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_vaginalbleeding",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_vaginaldischarge",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_vaginalpain",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_weakness",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_wheezing",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_withdrawal-alcohol",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_woundcheck",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_woundinfection",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_woundre-evaluation",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_wristinjury",
+        "dtype": "object"
+      },
+      {
+        "feature": "cc_wristpain",
+        "dtype": "object"
+      }
+    ]
+  },
+  "target": {
+    "name": "esi",
+    "classes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "type": "multiclass classification"
+  },
+  "split": {
+    "train_percentage": 80,
+    "test_percentage": 20,
+    "strategy": "stratified",
+    "random_state": 42
+  },
+  "source_files": {
+    "original": "5v_cleandf.rdata",
+    "training": "dataset\\train.csv",
+    "testing": "dataset\\test.csv",
+    "discarded": "dataset\\discarded.csv"
+  }
+}

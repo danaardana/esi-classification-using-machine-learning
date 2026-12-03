@@ -1,0 +1,88 @@
+@startuml
+title Gambaran Umum Sistem Klasifikasi 5 Tingkat ESI
+
+start
+:Memuat dataset awal;
+:Memeriksa label target ESI;
+if (Label ESI valid 1-5?) then (Ya)
+  :Mempertahankan data valid;
+else (Tidak)
+  :Memisahkan data dengan label hilang atau tidak valid;
+endif
+
+:Stratified train-test split;
+note right
+80% data training
+20% data testing
+random_state = 42
+end note
+:Menetapkan data training dan data testing;
+
+fork
+  partition "Eksperimen Class Weight (All CC)" {
+    :Menggunakan fitur demografi dan seluruh fitur CC;
+    :Menyiapkan 5 skenario class weight;
+    note right
+    balanced
+    weight_1.2
+    weight_1.5
+    weight_1.7
+    weight_2.0
+    end note
+    :Melatih LR, RF, dan XGBoost
+untuk setiap skenario weight;
+    :Menyimpan model dan metadata;
+  }
+fork again
+  partition "Eksperimen Representasi CC" {
+    :Menentukan representasi fitur CC;
+    fork
+      :All CC;
+      :Menggunakan seluruh fitur CC;
+    fork again
+      :Top-K CC;
+      :Memilih 20 CC teratas berdasarkan
+frekuensi data training;
+      note right
+      cc_other dikecualikan
+      end note
+    fork again
+      :Common CC;
+      :Memilih CC dengan persentase kemunculan
+minimal sebesar rata-rata;
+      note right
+      cc_other dikecualikan
+      end note
+    end fork
+    :Menggunakan class weight 1.2;
+    :Melatih LR, RF, dan XGBoost
+untuk setiap representasi CC;
+    :Menyimpan model dan hasil eksperimen;
+  }
+end fork
+
+:Memuat model dan data testing;
+:Melakukan prediksi kelas ESI pada data testing;
+:Menghitung metrik evaluasi untuk setiap model dan skenario;
+
+fork
+  partition "Analisis Pengaruh Class Weight" {
+    :Membandingkan 5 skenario class weight;
+    :Menganalisis kinerja LR, RF, dan XGBoost
+pada setiap skenario weight;
+  }
+fork again
+  partition "Analisis Representasi CC" {
+    :Membandingkan All CC, Top-K CC, dan Common CC;
+    note right
+    Perbandingan menggunakan
+    skenario weight_1.2
+    end note
+    :Menganalisis kinerja LR, RF, dan XGBoost
+pada setiap representasi CC;
+  }
+end fork
+
+:Menyimpan dan merangkum hasil perbandingan;
+stop
+@enduml

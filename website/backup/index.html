@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ESI Dashboard | Dataset EDA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --c1: #78B9B5;
+            --c2: #0F828C;
+            --c3: #065084;
+            --c4: #320A6B;
+            --ink: #263238;
+            --muted: #6c757d
+        }
+
+        body {
+            background: #f6f8fb;
+            color: var(--ink)
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--c4), var(--c3))
+        }
+
+        .navbar-custom .nav-link,
+        .navbar-custom .navbar-brand {
+            color: #fff
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #dff7f5
+        }
+
+        .navbar-custom .nav-link.active {
+            font-weight: 700
+        }
+
+        .card {
+            border: 0;
+            border-radius: 14px
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #fff, #eef7f7)
+        }
+
+        .small-muted {
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .metric-box {
+            height: 100%;
+            padding: 17px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 2px 10px #172b4d0b
+        }
+
+        .metric-label {
+            color: var(--muted);
+            font-size: .88rem
+        }
+
+        .metric-value {
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-weight: 750;
+            color: var(--c3);
+            line-height: 1.4;
+            overflow-wrap: anywhere
+        }
+
+        .chart-wrap {
+            position: relative;
+            min-height: 290px
+        }
+
+        .section-title {
+            font-weight: 700
+        }
+
+        .badge-soft {
+            background: #e6f4f3;
+            color: #086a72
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, var(--c3), var(--c2));
+            color: #fff
+        }
+
+        .loading {
+            padding: 32px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .analysis-note {
+            background: #f3f7fb;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: .9rem
+        }
+
+        .progress {
+            height: 9px;
+            background: #e9eef3
+        }
+
+        .progress-bar {
+            background: var(--c2)
+        }
+    </style>
+</head>
+
+<body class="compact">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">ESI Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Buka navigasi">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link active" href="index.html">Dashboard</a>
+                    <a class="nav-link" href="class_weight.html">Class Weight</a>
+                    <a class="nav-link" href="evaluation.html">Evaluation</a>
+                    <a class="nav-link" href="evaluation_comparison.html">Evaluation Comparison</a>
+                    <a class="nav-link" href="roc_curve.html">ROC Curve</a>
+                    <a class="nav-link" href="chief_complaint.html">Chief Complaint</a>
+                    <a class="nav-link" href="triage_analysis.html">Triage Analysis</a>
+                    <a class="nav-link" href="documentation.html">Documentation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <section class="card hero shadow-sm mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                    <div>
+                        <span class="badge rounded-pill badge-soft mb-2">DATASET EDA</span>
+                        <h1 class="h2 mb-2">Exploratory Data Analysis</h1>
+                        <p class="text-muted mb-0">Eksplorasi dataset untuk klasifikasi lima tingkat Emergency Severity Index (ESI).</p>
+                    </div>
+                    <div class="text-end">
+                        <div class="small-muted">Sumber analisis</div><strong id="sourceName">analysis_results/dashboard_data.json</strong>
+                        <div id="generatedAt" class="small-muted mt-1"></div>
+                    </div>
+                </div>
+                <div id="loadStatus" class="analysis-note mt-3">Memuat ringkasan dataset...</div>
+            </div>
+        </section>
+
+        <section class="row g-3 mb-4" id="overviewCards">
+            <div class="col-6 col-lg-3">
+                <div class="metric-box">
+                    <div class="metric-label">Total data original</div>
+                    <div class="metric-value" id="totalRows">—</div>
+                    <div class="small-muted">Seluruh baris sumber</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="metric-box">
+                    <div class="metric-label">Data valid ESI 1–5</div>
+                    <div class="metric-value" id="validRows">—</div>
+                    <div class="small-muted">Target valid untuk klasifikasi</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="metric-box">
+                    <div class="metric-label">Jumlah fitur</div>
+                    <div class="metric-value" id="featureTotal">—</div>
+                    <div class="small-muted">Kolom pada dataset original</div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="metric-box">
+                    <div class="metric-label">Nilai kosong</div>
+                    <div class="metric-value" id="missingCells">—</div>
+                    <div class="small-muted" id="missingPercent">Semua kolom</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row g-3 mb-4">
+            <div class="col-lg-7">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <h2 class="h5 section-title mb-1">Distribusi ESI</h2>
+                                <div class="small-muted">Jumlah dan persentase setiap kelas pada data valid</div>
+                            </div><span class="badge text-bg-light">ESI 1–5</span>
+                        </div>
+                        <div class="chart-wrap mt-3"><canvas id="esiBarChart" aria-label="Grafik batang distribusi ESI"></canvas></div>
+                        <div class="table-responsive mt-3">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Kelas</th>
+                                        <th>Jumlah</th>
+                                        <th>Persentase</th>
+                                        <th>Proporsi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="esiTable">
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted">Menunggu data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 section-title mb-1">Dominasi & ketidakseimbangan kelas</h2>
+                        <p class="small-muted">Ringkasan berdasarkan jumlah sampel ESI</p>
+                        <div class="row g-3 mt-1">
+                            <div class="col-6">
+                                <div class="metric-box">
+                                    <div class="metric-label">Kelas dominan</div>
+                                    <div class="metric-value" id="majorityClass">—</div>
+                                    <div class="small-muted" id="majorityCount">—</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-box">
+                                    <div class="metric-label">Kelas minoritas</div>
+                                    <div class="metric-value" id="minorityClass">—</div>
+                                    <div class="small-muted" id="minorityCount">—</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between"><span class="small-muted">Rasio mayoritas : minoritas</span><strong id="imbalanceRatio">—</strong></div>
+                            <div class="analysis-note mt-2" id="imbalanceText">Ringkasan interpretasi akan ditampilkan setelah JSON terbaca.</div>
+                        </div>
+                        <hr>
+                        <div class="small-muted">Data yang tidak masuk analisis target valid</div>
+                        <div class="metric-value fs-4" id="discardedRows">—</div>
+                        <div class="small-muted" id="discardedDetail">Baris dengan target ESI kosong, tidak valid, atau di luar kelas 1–5.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row g-3 mb-4">
+            <div class="col-lg-7">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 section-title mb-1">Perbandingan distribusi ESI</h2>
+                        <div class="small-muted">Line chart jumlah pasien per kelas untuk data valid, training, dan testing</div>
+                        <div class="chart-wrap mt-3"><canvas id="esiLineChart" aria-label="Line chart distribusi ESI"></canvas></div>
+                        <div class="analysis-note mt-2"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 section-title mb-1">Komposisi data</h2>
+                        <div class="small-muted">Ukuran dataset setelah proses split, jika tersedia</div>
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-1"><span>Training</span><strong id="trainCount">—</strong></div>
+                            <div class="progress">
+                                <div class="progress-bar" id="trainBar" style="width:0%"></div>
+                            </div>
+                            <div class="small-muted mt-1" id="trainRatio">—</div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-1"><span>Testing</span><strong id="testCount">—</strong></div>
+                            <div class="progress">
+                                <div class="progress-bar" id="testBar" style="width:0%"></div>
+                            </div>
+                            <div class="small-muted mt-1" id="testRatio">—</div>
+                        </div>
+                        <hr>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="metric-box">
+                                    <div class="metric-label">Duplikasi baris</div>
+                                    <div class="metric-value fs-4" id="duplicates">—</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric-box">
+                                    <div class="metric-label">Fitur konstan</div>
+                                    <div class="metric-value fs-4" id="constantFeatures">—</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row g-3 mb-4">
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 section-title mb-1">Distribusi umur</h2>
+                        <div class="small-muted" id="ageSummary">Statistik umur akan muncul jika kolom umur tersedia.</div>
+                        <div class="chart-wrap mt-3"><canvas id="ageChart" aria-label="Histogram umur"></canvas></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 section-title mb-1">Distribusi gender</h2>
+                        <div class="small-muted" id="genderSummary">Distribusi gender akan muncul jika kolom tersedia.</div>
+                        <div class="chart-wrap mt-3"><canvas id="genderChart" aria-label="Grafik distribusi gender"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="row g-3 mb-4">
+            <div class="col-lg-7">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 section-title mb-1">Fitur dengan missing values terbanyak</h2>
+                        <div class="small-muted">Maksimal 20 fitur dengan nilai kosong terbanyak</div>
+                        <div class="table-responsive mt-3">
+                            <table class="table table-sm align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>Fitur</th>
+                                        <th>Missing</th>
+                                        <th>Persentase</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="missingTable">
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted">Menunggu data...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body p-4">
+                        <h2 class="h5 section-title mb-1">Ringkasan kualitas data</h2>
+                        <div class="small-muted">Pemeriksaan dasar dataset original</div>
+                        <div class="table-responsive mt-3">
+                            <table class="table table-sm">
+                                <tbody>
+                                    <tr>
+                                        <th>Fitur numerik</th>
+                                        <td class="text-end" id="numericFeatures">—</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Fitur kategorikal/lainnya</th>
+                                        <td class="text-end" id="otherFeatures">—</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Fitur dengan missing</th>
+                                        <td class="text-end" id="featuresWithMissing">—</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Missing pada target ESI</th>
+                                        <td class="text-end" id="missingEsi">—</td>
+                                    </tr>
+                                    <tr>
+                                        <th>Missing pada umur</th>
+                                        <td class="text-end" id="missingAge">—</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <h3 class="h6 mt-3">Fitur konstan (maks. 30)</h3>
+                        <div id="constantFeatureList" class="small-muted">—</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card shadow-sm mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <div>
+                        <h2 class="h5 section-title mb-1">Informasi sumber data</h2>
+                        <div class="small-muted">File yang digunakan oleh script analisis</div>
+                    </div><button class="btn btn-outline-primary btn-sm" onclick="loadDashboard()">Muat ulang JSON</button>
+                </div>
+                <div class="table-responsive mt-3">
+                    <table class="table table-sm mb-0">
+                        <tbody id="sourceTable">
+                            <tr>
+                                <td>Memuat...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <footer class="text-center small-muted pb-3">ESI Dataset EDA · Dashboard membaca <code>analysis_results/dashboard_data.json</code></footer>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const JSON_PATH = '../analysis_results/dashboard_data.json';
+        const charts = {};
+        const fmt = n => n === null || n === undefined || Number.isNaN(Number(n)) ? '—' : Number(n).toLocaleString('id-ID');
+        const pct = n => n === null || n === undefined ? '—' : `${Number(n).toLocaleString('id-ID',{maximumFractionDigits:2,minimumFractionDigits:0})}%`;
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value ?? '—';
+        }
+
+        function makeChart(id, config) {
+            if (charts[id]) charts[id].destroy();
+            const canvas = document.getElementById(id);
+            if (canvas) charts[id] = new Chart(canvas, config);
+        }
+
+        function baseOptions(yTitle = 'Jumlah') {
+            return {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: yTitle
+                        },
+                        ticks: {
+                            callback: v => Number(v).toLocaleString('id-ID')
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            };
+        }
+
+        function renderDashboard(data) {
+            const d = data.dataset || {},
+                m = data.missing || {},
+                q = data.quality || {},
+                f = data.features || {},
+                dist = (data.esi_distribution || {}).original_valid || {},
+                balance = data.class_balance || {};
+            const classes = [1, 2, 3, 4, 5],
+                labels = classes.map(c => `ESI ${c}`),
+                counts = classes.map(c => Number(dist[String(c)]?.count || 0)),
+                percentages = classes.map(c => Number(dist[String(c)]?.percentage || 0));
+            setText('totalRows', fmt(d.original_total));
+            setText('validRows', fmt(d.valid_esi_total));
+            setText('featureTotal', fmt(d.feature_total));
+            setText('missingCells', fmt(m.total_cells));
+            setText('missingPercent', `${pct(m.total_cells_percentage)} dari seluruh sel`);
+            setText('majorityClass', balance.majority_class ? `ESI ${balance.majority_class}` : '—');
+            setText('majorityCount', `${fmt(balance.majority_count)} pasien`);
+            setText('minorityClass', balance.minority_class ? `ESI ${balance.minority_class}` : '—');
+            setText('minorityCount', `${fmt(balance.minority_count)} pasien`);
+            setText('imbalanceRatio', balance.majority_minority_ratio ? `${Number(balance.majority_minority_ratio).toLocaleString('id-ID')} : 1` : '—');
+            const ratio = Number(balance.majority_minority_ratio);
+            setText('imbalanceText', ratio ? (ratio >= 10 ? `Kelas mayoritas memiliki sekitar ${ratio.toLocaleString('id-ID')} kali jumlah sampel kelas minoritas. Ketidakseimbangan ini perlu dipertimbangkan saat mengevaluasi model.` : ratio >= 3 ? `Terdapat ketidakseimbangan kelas dengan rasio mayoritas/minoritas ${ratio.toLocaleString('id-ID')}:1.` : 'Distribusi kelas relatif lebih merata dibandingkan rasio yang tinggi. Tetap periksa metrik per kelas.') : 'Rasio belum dapat dihitung.');
+            setText('discardedRows', fmt(d.discarded_total));
+            setText('trainCount', fmt(d.training_total));
+            setText('testCount', fmt(d.testing_total));
+            setText('trainRatio', d.train_ratio != null ? `${pct(d.train_ratio)} dari data valid` : 'Tidak tersedia');
+            setText('testRatio', d.test_ratio != null ? `${pct(d.test_ratio)} dari data valid` : 'Tidak tersedia');
+            document.getElementById('trainBar').style.width = `${Math.max(0,Math.min(100,Number(d.train_ratio||0)))}%`;
+            document.getElementById('testBar').style.width = `${Math.max(0,Math.min(100,Number(d.test_ratio||0)))}%`;
+            setText('duplicates', fmt(q.duplicate_rows ?? d.duplicate_rows));
+            setText('constantFeatures', fmt(q.constant));
+            setText('numericFeatures', fmt(q.numeric));
+            setText('otherFeatures', fmt(q.categorical_or_other));
+            setText('featuresWithMissing', fmt(m.features_with_missing));
+            setText('missingEsi', fmt(m.esi));
+            setText('missingAge', fmt(m.age));
+            const esiTable = document.getElementById('esiTable');
+            esiTable.innerHTML = classes.map((c, i) => `<tr><td><strong>ESI ${c}</strong></td><td>${fmt(counts[i])}</td><td>${pct(percentages[i])}</td><td><div class="progress"><div class="progress-bar" style="width:${Math.max(0,Math.min(100,percentages[i]))}%"></div></div></td></tr>`).join('');
+            makeChart('esiBarChart', {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Jumlah pasien',
+                        data: counts,
+                        backgroundColor: ['#320A6B', '#065084', '#0F828C', '#78B9B5', '#9cc6e8'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    ...baseOptions('Jumlah pasien'),
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                afterLabel: ctx => `${pct(percentages[ctx.dataIndex])} dari data valid`
+                            }
+                        }
+                    }
+                }
+            });
+            const train = (data.esi_distribution || {}).training || {},
+                test = (data.esi_distribution || {}).testing || {};
+            makeChart('esiLineChart', {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Data valid',
+                        data: classes.map(c => dist[String(c)]?.count || 0),
+                        borderColor: '#065084',
+                        backgroundColor: '#065084',
+                        tension: .25,
+                        pointRadius: 4
+                    }, {
+                        label: 'Training',
+                        data: classes.map(c => train[String(c)]?.count || 0),
+                        borderColor: '#0F828C',
+                        backgroundColor: '#0F828C',
+                        tension: .25,
+                        pointRadius: 4
+                    }, {
+                        label: 'Testing',
+                        data: classes.map(c => test[String(c)]?.count || 0),
+                        borderColor: '#9b78bd',
+                        backgroundColor: '#9b78bd',
+                        tension: .25,
+                        pointRadius: 4
+                    }]
+                },
+                options: baseOptions('Jumlah pasien')
+            });
+            const demo = data.demographics || {},
+                age = demo.age;
+            if (age) {
+                setText('ageSummary', `Kolom: ${age.column} · N valid: ${fmt(age.count)} · Missing: ${fmt(age.missing)} · Rata-rata: ${age.mean} · Median: ${age.median} · Rentang: ${age.min}–${age.max}`);
+                const hist = demo.age_histogram || [];
+                makeChart('ageChart', {
+                    type: 'bar',
+                    data: {
+                        labels: hist.map(x => x.range),
+                        datasets: [{
+                            label: 'Jumlah pasien',
+                            data: hist.map(x => x.count),
+                            backgroundColor: '#0F828C',
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        ...baseOptions('Jumlah pasien'),
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            } else {
+                setText('ageSummary', 'Kolom umur tidak tersedia atau tidak memiliki nilai numerik.');
+                makeChart('ageChart', {
+                    type: 'bar',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Jumlah pasien',
+                            data: []
+                        }]
+                    },
+                    options: baseOptions()
+                });
+            }
+            const gd = demo.gender_distribution || [];
+            setText('genderSummary', demo.gender_column ? `Kolom: ${demo.gender_column} · ${gd.length} kategori termasuk nilai kosong bila ada` : 'Kolom gender/sex tidak tersedia.');
+            makeChart('genderChart', {
+                type: 'doughnut',
+                data: {
+                    labels: gd.map(x => x.label),
+                    datasets: [{
+                        label: 'Jumlah pasien',
+                        data: gd.map(x => x.count),
+                        backgroundColor: ['#320A6B', '#065084', '#0F828C', '#78B9B5', '#9b78bd', '#e8b86d', '#d97b66']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.label}: ${fmt(ctx.raw)} (${pct(gd[ctx.dataIndex]?.percentage)})`
+                            }
+                        }
+                    }
+                }
+            });
+            const miss = m.by_feature || [];
+            document.getElementById('missingTable').innerHTML = miss.length ? miss.map(x => `<tr><td>${escapeHtml(x.feature)}</td><td>${fmt(x.count)}</td><td>${pct(x.percentage)}</td></tr>`).join('') : '<tr><td colspan="3" class="text-center text-muted">Tidak ditemukan missing values.</td></tr>';
+            const constants = q.constant_features || [];
+            document.getElementById('constantFeatureList').textContent = constants.length ? constants.join(', ') : 'Tidak ada fitur konstan yang terdeteksi.';
+            const sf = data.source_files || {};
+            const rows = [
+                ['Dataset original', sf.original],
+                ['Training set', sf.training],
+                ['Testing set', sf.testing],
+                ['Data discarded', sf.discarded]
+            ];
+            document.getElementById('sourceTable').innerHTML = rows.map(([label, value]) => `<tr><th>${label}</th><td>${value?escapeHtml(value):'Tidak tersedia'}</td></tr>`).join('');
+            setText('loadStatus', `JSON berhasil dimuat. Analisis menggunakan ${fmt(d.valid_esi_total)} baris dengan target ESI valid (kelas 1–5). Analisis Chief Complaint tersedia pada menu terpisah.`);
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            } [ch]));
+        }
+        async function loadDashboard() {
+            setText('loadStatus', `Memuat ${JSON_PATH}...`);
+            try {
+                const response = await fetch(`${JSON_PATH}?_=${Date.now()}`, {
+                    cache: 'no-store'
+                });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const data = await response.json();
+                renderDashboard(data);
+            } catch (error) {
+                setText('loadStatus', `Gagal membaca ${JSON_PATH}. Jalankan dashboard melalui local web server (bukan membuka index.html langsung dengan file://), lalu pastikan script 00_dataset.py sudah menghasilkan JSON. Detail: ${error.message}`);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', loadDashboard);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,69 @@
+
+@startuml
+title Flowchart Preprocessing
+
+start
+
+:Terima matriks fitur X\nhasil Feature Selection and Extraction;
+
+:Tentukan kelompok fitur\nNumerik dan Kategorikal;
+
+fork
+  :Preprocessing fitur numerik;
+
+  :Imputasi nilai missing\nSimpleImputer(strategy="median");
+
+  note right
+  Nilai yang hilang diganti
+  dengan median fitur dari
+  data training.
+  end note
+
+  :Standardisasi fitur numerik\nStandardScaler();
+
+  note right
+  z = (x - mean) / std
+
+  mean dan std dipelajari
+  dari data training.
+  end note
+
+fork again
+  :Preprocessing fitur kategorikal;
+
+  :Imputasi nilai missing\nSimpleImputer(strategy="most_frequent");
+
+  note right
+  Nilai yang hilang diganti
+  dengan kategori yang paling
+  sering muncul pada data training.
+  end note
+
+  :Konversi kategori menjadi fitur numerik\nOneHotEncoder(handle_unknown="ignore");
+
+  note right
+  Kategori direpresentasikan
+  sebagai indikator 0 dan 1.
+
+  Kategori baru pada data test
+  tidak menyebabkan error.
+  end note
+
+end fork
+
+:Gabungkan hasil transformasi\nColumnTransformer(remainder="drop");
+
+:Integrasikan preprocessing\nke dalam Pipeline;
+
+note right
+Parameter preprocessing dipelajari
+dari data training.
+
+Parameter yang sama digunakan
+untuk mentransformasikan data test.
+end note
+
+:Keluaran: matriks fitur\nhasil preprocessing;
+
+stop
+@enduml

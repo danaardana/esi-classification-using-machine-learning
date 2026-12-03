@@ -1,0 +1,45 @@
+@startuml
+title Flowchart Splitting Dataset
+
+start
+
+:Dataset valid hasil\nvalidasi target ESI;
+
+:Hitung distribusi ESI\npada dataset valid;
+
+:Stratified split dataset;
+
+:80% Training Set\n20% Testing Set;
+
+note right
+Stratify berdasarkan
+target ESI (1–5)
+Random state = 42
+Shuffle = True
+end note
+
+:Reset index\nTraining Set;
+
+:Reset index\nTesting Set;
+
+if (Jumlah baris\nTrain + Test = Dataset valid?) then (Ya)
+    :Siapkan folder output;
+else (Tidak)
+    :Tampilkan RuntimeError;
+    stop
+endif
+
+:Simpan Training Set\n→ train.csv;
+
+:Simpan Testing Set\n→ test.csv;
+
+:Simpan data tidak valid\n→ discarded.csv;
+
+:Hitung distribusi ESI\nTraining Set;
+
+:Hitung distribusi ESI\nTesting Set;
+
+:Tampilkan hasil splitting;
+
+stop
+@enduml

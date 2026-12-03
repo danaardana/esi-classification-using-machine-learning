@@ -1,0 +1,1045 @@
+/* =========================================================
+   ESI Dashboard - Shared Styles
+   Reusable stylesheet for all dashboard pages
+   ========================================================= */
+
+:root {
+    --c1: #78B9B5;
+    --c2: #0F828C;
+    --c3: #065084;
+    --c4: #320A6B;
+
+    --bg: #f6f8fb;
+    --card-bg: #ffffff;
+    --text: #212529;
+    --muted: #6c757d;
+    --border: #dee2e6;
+
+    --success-bg: #d1fae5;
+    --info-bg: #e8f4f6;
+    --warning-bg: #fff7df;
+    --danger-bg: #fde8e8;
+}
+
+/* ---------- Base ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--c3);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--c2);
+}
+
+.container {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.page-content {
+    padding: 28px 0 48px;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar-custom {
+    background: linear-gradient(135deg, var(--c4), var(--c3));
+    color: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-inner {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-brand {
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.navbar-brand:hover {
+    color: #fff;
+}
+
+.navbar-menu {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.9rem;
+    transition: 0.15s ease;
+}
+
+.nav-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.nav-link.active {
+    color: var(--c4);
+    background: #fff;
+}
+
+/* ---------- Page Header ---------- */
+
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-title {
+    margin: 0 0 6px;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 700;
+    color: var(--c4);
+}
+
+.page-subtitle {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    background: var(--card-bg);
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(15, 80, 132, 0.07);
+    margin-bottom: 20px;
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card-title {
+    margin: 0 0 16px;
+    color: var(--c3);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.card-subtitle {
+    margin: -8px 0 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.card-header {
+    padding: 20px 22px 0;
+}
+
+.card-header .card-title {
+    margin: 0;
+}
+
+/* ---------- Grid ---------- */
+
+.grid {
+    display: grid;
+    gap: 18px;
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* ---------- Metric Cards ---------- */
+
+.metric-card {
+    background: var(--card-bg);
+    border: none;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(15, 80, 132, 0.07);
+}
+
+.metric-label {
+    margin-bottom: 6px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.metric-value {
+    color: var(--c3);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.metric-description {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+/* ---------- Section ---------- */
+
+.section {
+    margin-bottom: 28px;
+}
+
+.section-title {
+    margin: 0 0 14px;
+    color: var(--c3);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.section-description {
+    margin: -6px 0 16px;
+    color: var(--muted);
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 9px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.table th,
+.table td {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table th {
+    background: linear-gradient(135deg, var(--c3), var(--c2));
+    color: #fff;
+    font-weight: 600;
+}
+
+.table td:first-child {
+    text-align: left;
+}
+
+.table tbody tr:hover {
+    background: #eef2ff;
+}
+
+.table .highlight {
+    background: linear-gradient(135deg, var(--success-bg), var(--c1));
+    font-weight: 700;
+}
+
+.table .muted {
+    color: var(--muted);
+}
+
+/* ---------- Badges ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.badge-primary {
+    background: var(--info-bg);
+    color: var(--c3);
+}
+
+.badge-success {
+    background: var(--success-bg);
+    color: #166534;
+}
+
+.badge-warning {
+    background: var(--warning-bg);
+    color: #92400e;
+}
+
+.badge-danger {
+    background: var(--danger-bg);
+    color: #991b1b;
+}
+
+/* ---------- Feature / Info List ---------- */
+
+.info-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.info-list li {
+    padding: 9px 0;
+    border-bottom: 1px solid #edf0f2;
+}
+
+.info-list li:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.info-value {
+    margin-top: 2px;
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* ---------- Formula ---------- */
+
+.formula-box {
+    margin: 12px 0;
+    padding: 16px;
+    overflow-x: auto;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--c2);
+    border-radius: 8px;
+    text-align: center;
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.formula-name {
+    margin-bottom: 7px;
+    color: var(--c3);
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    font-weight: 700;
+}
+
+/* ---------- Confusion Matrix ---------- */
+
+.matrix-wrapper {
+    overflow-x: auto;
+}
+
+.confusion-matrix {
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+.confusion-matrix th,
+.confusion-matrix td {
+    width: 58px;
+    height: 48px;
+    padding: 7px;
+    border: 1px solid #fff;
+    text-align: center;
+    font-weight: 600;
+}
+
+.confusion-matrix th {
+    background: var(--c3);
+    color: #fff;
+}
+
+.confusion-matrix .axis-label {
+    background: var(--c4);
+    color: #fff;
+}
+
+.matrix-value {
+    background: #e8f4f6;
+    color: var(--c3);
+}
+
+.matrix-value.level-1 {
+    background: #d8eeee;
+}
+
+.matrix-value.level-2 {
+    background: #b7dedb;
+}
+
+.matrix-value.level-3 {
+    background: #78B9B5;
+    color: #fff;
+}
+
+.matrix-value.level-4 {
+    background: var(--c2);
+    color: #fff;
+}
+
+.matrix-value.level-5 {
+    background: var(--c3);
+    color: #fff;
+}
+
+/* ---------- Chart / Visualization Placeholder ---------- */
+
+.chart-container {
+    width: 100%;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    background: #fafcfd;
+}
+
+/* ---------- Code / Documentation ---------- */
+
+.code-block {
+    margin: 12px 0;
+    padding: 16px;
+    overflow-x: auto;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.88rem;
+}
+
+.documentation {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 2px 10px rgba(15, 80, 132, 0.07);
+}
+
+.documentation h1,
+.documentation h2,
+.documentation h3 {
+    color: var(--c3);
+}
+
+.documentation h2 {
+    margin-top: 28px;
+}
+
+.documentation table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.documentation table th,
+.documentation table td {
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+}
+
+.documentation table th {
+    background: var(--c3);
+    color: #fff;
+}
+
+/* ---------- Status ---------- */
+
+.status {
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--info-bg);
+    color: var(--c3);
+    font-size: 0.9rem;
+}
+
+.status.success {
+    background: var(--success-bg);
+    color: #166534;
+}
+
+.status.warning {
+    background: var(--warning-bg);
+    color: #92400e;
+}
+
+.status.error {
+    background: var(--danger-bg);
+    color: #991b1b;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 7px 14px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: 0.15s ease;
+}
+
+.btn-primary {
+    background: var(--c3);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: var(--c4);
+    color: #fff;
+}
+
+.btn-outline {
+    border-color: var(--c3);
+    background: #fff;
+    color: var(--c3);
+}
+
+.btn-outline:hover {
+    background: var(--c3);
+    color: #fff;
+}
+
+/* ---------- Form Controls ---------- */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.form-control,
+.form-select {
+    width: 100%;
+    min-height: 40px;
+    padding: 7px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--text);
+    font: inherit;
+}
+
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+    border-color: var(--c2);
+    box-shadow: 0 0 0 3px rgba(15, 130, 140, 0.12);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navbar-inner {
+        padding: 10px 0;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .navbar-menu {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .container {
+        width: min(100% - 20px, 1180px);
+    }
+
+    .page-content {
+        padding-top: 20px;
+    }
+
+    .card-body {
+        padding: 16px;
+    }
+
+    .grid-2,
+    .grid-3,
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar-menu {
+        gap: 5px;
+    }
+
+    .nav-link {
+        padding: 6px 9px;
+        font-size: 0.82rem;
+    }
+
+    .metric-value {
+        font-size: 1.45rem;
+    }
+
+    .confusion-matrix th,
+    .confusion-matrix td {
+        width: 48px;
+        height: 42px;
+        padding: 5px;
+        font-size: 0.85rem;
+    }
+}
+
+/* =========================================================
+   EVALUATION PAGE
+   Tambahan CSS untuk evaluation.html
+   ========================================================= */
+
+/* ---------- Evaluation Status ---------- */
+
+.status {
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    background: #f3f6f8;
+    color: #065084;
+    border: 1px solid #d8e3e8;
+    font-size: 0.9rem;
+}
+
+.status.success {
+    background: #eef8f6;
+    color: #0F828C;
+    border-color: #b9dfda;
+}
+
+.status.error {
+    background: #fff3f3;
+    color: #9b2c2c;
+    border-color: #efcaca;
+}
+
+
+/* ---------- Metric Cards ---------- */
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.metric-card {
+    background: #ffffff;
+    border: 1px solid #dfe7eb;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(6, 80, 132, 0.06);
+}
+
+.metric-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #065084;
+    margin-bottom: 1rem;
+}
+
+.metric-model-values {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.metric-model-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid #edf1f3;
+    font-size: 0.85rem;
+}
+
+.metric-model-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.metric-model-row span {
+    color: #5d6b73;
+}
+
+.metric-model-row strong {
+    color: #0F828C;
+    font-size: 0.95rem;
+}
+
+
+/* ---------- Evaluation Tables ---------- */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+.table-wrapper table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+    padding: 0.8rem 0.9rem;
+    text-align: center;
+    border-bottom: 1px solid #e4eaed;
+    white-space: nowrap;
+}
+
+.table-wrapper th {
+    background: #f3f7f8;
+    color: #065084;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.table-wrapper td {
+    color: #3f4d54;
+    font-size: 0.88rem;
+}
+
+.table-wrapper tbody tr:hover {
+    background: #f8fbfb;
+}
+
+.table-wrapper td:first-child,
+.table-wrapper th:first-child {
+    text-align: left;
+}
+
+
+/* ---------- Confusion Matrix ---------- */
+
+.matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.matrix-card {
+    background: #ffffff;
+    border: 1px solid #dfe7eb;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(6, 80, 132, 0.06);
+    overflow-x: auto;
+}
+
+.matrix-card h3 {
+    margin: 0 0 1rem;
+    color: #065084;
+    font-size: 1rem;
+}
+
+.matrix-axis-label {
+    text-align: center;
+    color: #5d6b73;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.confusion-matrix {
+    width: 100%;
+    min-width: 300px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.confusion-matrix th,
+.confusion-matrix td {
+    border: 1px solid #dfe7eb;
+    padding: 0.7rem 0.35rem;
+    text-align: center;
+    font-size: 0.82rem;
+}
+
+.confusion-matrix thead th {
+    background: #f3f7f8;
+    color: #065084;
+    font-weight: 700;
+}
+
+.confusion-matrix tbody th {
+    background: #f8fafb;
+    color: #065084;
+    font-weight: 700;
+}
+
+.confusion-matrix td {
+    color: #3f4d54;
+    font-weight: 600;
+}
+
+
+/* ---------- Classification Report ---------- */
+
+#classification-reports {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+}
+
+.report-card {
+    background: #ffffff;
+    border: 1px solid #dfe7eb;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 8px rgba(6, 80, 132, 0.06);
+}
+
+.report-card h3 {
+    margin: 0 0 0.5rem;
+    color: #065084;
+    font-size: 1rem;
+}
+
+.report-card .table-wrapper {
+    margin-top: 0.75rem;
+}
+
+
+/* ---------- Evaluation Information ---------- */
+
+.info-card {
+    background: #ffffff;
+    border: 1px solid #dfe7eb;
+    border-left: 4px solid #0F828C;
+    border-radius: 10px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 8px rgba(6, 80, 132, 0.05);
+}
+
+.info-card h2 {
+    margin-top: 0;
+    color: #065084;
+}
+
+.info-list {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.info-list li {
+    margin-bottom: 0.7rem;
+    color: #4d5b62;
+    line-height: 1.6;
+}
+
+.info-list strong {
+    color: #065084;
+}
+
+
+/* ---------- Evaluation Section ---------- */
+
+.section-heading {
+    margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+    margin-bottom: 0.35rem;
+}
+
+.section-heading p {
+    margin-top: 0;
+    color: #68767d;
+    font-size: 0.9rem;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .matrix-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .matrix-card {
+        max-width: 100%;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .metric-card {
+        padding: 1rem;
+    }
+
+    .matrix-card,
+    .report-card,
+    .info-card {
+        padding: 1rem;
+    }
+
+    .table-wrapper th,
+    .table-wrapper td {
+        padding: 0.65rem;
+    }
+
+    .confusion-matrix th,
+    .confusion-matrix td {
+        padding: 0.55rem 0.25rem;
+        font-size: 0.75rem;
+    }
+}
+
+/* ---------- Chief Complaint Page ---------- */
+
+.cc-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 18px;
+}
+
+.cc-summary .info-item {
+    padding: 1rem 1.1rem;
+    background: #f8fbfb;
+    border: 1px solid #e2eaed;
+    border-radius: 9px;
+}
+
+.cc-summary .info-label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.cc-summary .info-value {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 1.05rem;
+    color: var(--c3);
+}
+
+.cc-table-wrapper {
+    width: 100%;
+    overflow-x: visible;
+}
+
+.cc-table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.cc-table th,
+.cc-table td {
+    padding: 0.85rem 1rem;
+}
+
+.cc-table th:first-child,
+.cc-table td:first-child {
+    width: 90px;
+    text-align: center;
+}
+
+.cc-table th:nth-child(2),
+.cc-table td:nth-child(2) {
+    text-align: left;
+}
+
+.cc-table th:last-child,
+.cc-table td:last-child {
+    width: 150px;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .cc-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .cc-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .cc-table {
+        min-width: 600px;
+        table-layout: auto;
+    }
+}

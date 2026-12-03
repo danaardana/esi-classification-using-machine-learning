@@ -1,0 +1,15 @@
+
+# Dataset directories
+/dataset/
+**/dataset/
+
+# RData
+5v_cleandf.rdata
+*.rdata
+*.RData
+
+# Compressed files
+*.zip
+
+# Machine Learning Models
+*.joblib

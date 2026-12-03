@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Weight - ESI Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --c1: #78B9B5;
+            --c2: #0F828C;
+            --c3: #065084;
+            --c4: #320A6B;
+            --best: #d1fae5;
+            --best-border: #78B9B5;
+        }
+
+        body {
+            background: #f6f8fb;
+            color: #243447;
+        }
+
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--c4), var(--c3));
+        }
+
+        .navbar-custom .navbar-brand {
+            color: #fff;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, .88);
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .section-card {
+            box-shadow: 0 .15rem .8rem rgba(31, 45, 61, .07);
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, var(--c3), var(--c2));
+            color: #fff;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table th,
+        .table td {
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background: #eef2ff;
+        }
+
+        .best-value {
+            background: linear-gradient(135deg, var(--best), var(--c1)) !important;
+            font-weight: 700;
+            box-shadow: inset 0 0 0 1px rgba(6, 80, 132, .12);
+        }
+
+        .best-value::after {
+            content: " ★";
+            font-size: .72em;
+        }
+
+        .best-legend {
+            font-size: .86rem;
+            color: #5d6875;
+        }
+
+        .legend-swatch {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            border-radius: 3px;
+            background: linear-gradient(135deg, var(--best), var(--c1));
+            vertical-align: -2px;
+            margin-right: 5px;
+        }
+
+        .metric-table .metric-name {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .matrix-table th,
+        .matrix-table td {
+            text-align: center;
+        }
+
+        .matrix-table .axis {
+            background: #f0f3f7;
+            color: #43505d;
+        }
+
+        .matrix-best {
+            background: linear-gradient(135deg, var(--best), var(--c1)) !important;
+            font-weight: 700;
+            box-shadow: inset 0 0 0 1px rgba(6, 80, 132, .12);
+        }
+
+        .matrix-best::after {
+            content: " ★";
+            font-size: .65em;
+        }
+
+        .matrix-diagonal {
+            font-weight: 700;
+        }
+
+        .badge-scenario {
+            background: #eef2ff;
+            color: var(--c3);
+            font-weight: 600;
+        }
+
+        .status-box {
+            border-radius: 10px;
+            padding: .7rem 1rem;
+        }
+
+        .view-btn.active {
+            background: var(--c3);
+            border-color: var(--c3);
+            color: #fff;
+        }
+
+        .scenario-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .scenario-index {
+            font-size: .78rem;
+            color: #fff;
+            background: var(--c4);
+            border-radius: 50%;
+            width: 27px;
+            height: 27px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+        }
+
+        .small-note {
+            font-size: .86rem;
+            color: #66717d;
+        }
+
+        .compact-only {
+            display: none;
+        }
+
+        body.compact .detail-section {
+            display: none !important;
+        }
+
+        body.compact .scenario-card .card-body {
+            padding: 1rem;
+        }
+
+        body.compact .table th,
+        body.compact .table td {
+            padding: .48rem .55rem;
+            font-size: .9rem;
+        }
+
+        body.compact .comparison-table th,
+        body.compact .comparison-table td {
+            font-size: .86rem;
+        }
+
+        @media (max-width: 992px) {
+            .table-responsive {
+                border-radius: 8px;
+            }
+
+            .navbar-custom .navbar-nav {
+                padding-bottom: .5rem;
+            }
+        }
+        .weight-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .weight-card {
+            border: 1px solid #e2eaed;
+            border-radius: 10px;
+            padding: 14px;
+            background: #f8fbfb
+        }
+
+        .weight-card .label {
+            font-size: .78rem;
+            color: #6c757d
+        }
+
+        .weight-card .value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--c3);
+            margin-top: 3px
+        }
+
+        .scenario-badge {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: #e8f4f6;
+            color: var(--c3);
+            font-size: .78rem;
+            font-weight: 700
+        }
+
+        .best {
+            background: linear-gradient(135deg, #d1fae5, #78b9b5) !important;
+            font-weight: 700
+        }
+
+        .note {
+            font-size: .86rem;
+            color: #66717d
+        }
+
+        .table-wrapper {
+            overflow-x: auto
+        }
+
+        .comparison-table {
+            min-width: 1080px
+        }
+
+        .weight-table {
+            min-width: 720px
+        }
+
+        .weight-table th,
+        .weight-table td,
+        .comparison-table th,
+        .comparison-table td {
+            text-align: center;
+            vertical-align: middle
+        }
+
+        .weight-table td:first-child,
+        .comparison-table td:first-child {
+            text-align: left
+        }
+
+        .status {
+            margin: 0 0 20px
+        }
+
+        @media(max-width:900px) {
+            .weight-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+        }
+
+        @media(max-width:600px) {
+            .weight-grid {
+                grid-template-columns: 1fr
+            }
+        }
+        .model-card {
+            margin-bottom: 1.25rem;
+        }
+
+        .model-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0 0 1rem;
+        }
+        
+    </style>
+</head>
+
+<body class="compact">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">ESI Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Buka navigasi">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Dashboard</a>
+                    <a class="nav-link active" href="class_weight.html">Class Weight</a>
+                    <a class="nav-link" href="evaluation.html">Evaluation</a>
+                    <a class="nav-link" href="evaluation_comparison.html">Evaluation Comparison</a>
+                    <a class="nav-link" href="roc_curve.html">ROC Curve</a>
+                    <a class="nav-link" href="chief_complaint.html">Chief Complaint</a>
+                    <a class="nav-link" href="triage_analysis.html">Triage Analysis</a>
+                    <a class="nav-link" href="documentation.html">Docs</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container page-content">
+        <header class="page-header">
+            <h1 class="page-title">Class Weight Analysis</h1>
+            <p class="page-subtitle">
+                Perbandingan skenario class weight pada klasifikasi ESI 1–5 menggunakan tiga model.
+            </p>
+        </header>
+
+        <div id="status" class="status">Loading class weight results...</div>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Class Weight Scenarios</h2>
+                <p class="section-description">
+                    Perbedaan bobot kelas yang digunakan pada masing-masing skenario.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-wrapper">
+                        <table class="table weight-table text-center">
+                            <thead>
+                                <tr>
+                                    <th>Scenario</th>
+                                    <th>ESI 1</th>
+                                    <th>ESI 2</th>
+                                    <th>ESI 3</th>
+                                    <th>ESI 4</th>
+                                    <th>ESI 5</th>
+                                    <th>Model Training</th>
+                                </tr>
+                            </thead>
+                            <tbody id="weightBody"></tbody>
+                        </table>
+                    </div>
+                    <p class="note mt-3 mb-0">
+                        Balanced menggunakan pembobotan kelas otomatis. Skenario weight_1.2 sampai
+                        weight_2.0 memberikan bobot lebih besar pada ESI 1 dan ESI 5.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Performance by Model</h2>
+                <p class="section-description">
+                    Hasil evaluasi dipisahkan berdasarkan model agar perbandingan antar-skenario class weight lebih mudah dibaca.
+                </p>
+            </div>
+
+            <div id="modelTables"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">ESI Classification Dashboard</div>
+    </footer>
+
+    <script>
+        const MODELS = [
+            ["logistic_regression", "Logistic Regression"],
+            ["random_forest", "Random Forest"],
+            ["xgboost", "XGBoost"]
+        ];
+
+        const SCENARIOS = [{
+                key: "balanced",
+                label: "Balanced",
+                weights: ["Balanced", "Balanced", "Balanced", "Balanced", "Balanced"],
+                aliases: ["balanced"]
+            },
+            {
+                key: "weight_1.2",
+                label: "Weight 1.2",
+                weights: [1.2, 1.0, 1.0, 1.0, 1.2],
+                aliases: ["weight_1.2", "s1"]
+            },
+            {
+                key: "weight_1.5",
+                label: "Weight 1.5",
+                weights: [1.5, 1.0, 1.0, 1.0, 1.5],
+                aliases: ["weight_1.5", "s2"]
+            },
+            {
+                key: "weight_1.7",
+                label: "Weight 1.7",
+                weights: [1.7, 1.0, 1.0, 1.0, 1.7],
+                aliases: ["weight_1.7", "s3"]
+            },
+            {
+                key: "weight_2.0",
+                label: "Weight 2.0",
+                weights: [2.0, 1.0, 1.0, 1.0, 2.0],
+                aliases: ["weight_2.0", "s4"]
+            }
+        ];
+
+        const METRICS = [
+            ["accuracy", "Accuracy"],
+            ["balanced_accuracy", "Balanced Accuracy"],
+            ["precision_macro", "Precision Macro"],
+            ["recall_macro", "Recall Macro"],
+            ["f1_macro", "F1 Macro"],
+            ["auroc_ovr_macro", "AUROC Macro"]
+        ];
+
+        function modelLabel(model) {
+            return MODELS.find(x => x[0] === model)?.[1] || model;
+        }
+
+        function formatMetric(value) {
+            const n = Number(value);
+            return Number.isFinite(n) ? n.toFixed(4) : "—";
+        }
+
+        function isBest(value, best) {
+            const n = Number(value);
+            return Number.isFinite(n) && best !== null && Math.abs(n - best) < 1e-12;
+        }
+
+        async function fetchJson(path) {
+            const response = await fetch(path, {
+                cache: "no-store"
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}: ${path}`);
+            return response.json();
+        }
+
+        async function fetchFirstJson(paths) {
+            let lastError;
+            for (const path of paths) {
+                try {
+                    return await fetchJson(path);
+                } catch (error) {
+                    lastError = error;
+                }
+            }
+            throw lastError || new Error("JSON tidak ditemukan");
+        }
+
+        async function loadScenarioResults() {
+            const results = [];
+            const failed = [];
+
+            for (const scenario of SCENARIOS) {
+                for (const [model] of MODELS) {
+                    const paths = [];
+
+                    // Mendukung struktur folder weight_1.2 dan alias s1-s4
+                    // agar halaman tetap dapat membaca hasil dari versi script yang berbeda.
+                    for (const alias of scenario.aliases) {
+                        paths.push(`../evaluation_results/${alias}/${model}/metrics.json`);
+                        paths.push(`evaluation_results/${alias}/${model}/metrics.json`);
+                    }
+
+                    try {
+                        const data = await fetchFirstJson(paths);
+                        results.push({
+                            scenario: scenario.key,
+                            model,
+                            metrics: data.metrics || data
+                        });
+                    } catch (error) {
+                        failed.push(`${scenario.label} / ${modelLabel(model)}`);
+                    }
+                }
+            }
+
+            return {
+                results,
+                failed
+            };
+        }
+
+        function renderWeightTable() {
+            const body = document.getElementById("weightBody");
+
+            body.innerHTML = SCENARIOS.map(scenario => `
+    <tr>
+      <td><span class="scenario-badge">${scenario.label}</span></td>
+      ${scenario.weights.map(weight => `<td>${weight}</td>`).join("")}
+      <td>3 model</td>
+    </tr>
+  `).join("");
+        }
+
+        function renderComparison(results) {
+            const container = document.getElementById("modelTables");
+
+            container.innerHTML = MODELS.map(([model, label]) => {
+                const modelResults = results.filter(item => item.model === model);
+
+                const best = {};
+                for (const [metricKey] of METRICS) {
+                    const values = modelResults
+                        .map(item => Number(item.metrics?.[metricKey]))
+                        .filter(Number.isFinite);
+                    best[metricKey] = values.length ? Math.max(...values) : null;
+                }
+
+                const rows = SCENARIOS.map(scenario => {
+                    const item = modelResults.find(result => result.scenario === scenario.key);
+                    const metrics = item?.metrics || {};
+
+                    return `
+        <tr>
+          <td><strong>${scenario.label}</strong></td>
+          ${METRICS.map(([key]) => {
+            const value = metrics[key];
+            const highlight = isBest(value, best[key]) ? "best" : "";
+            return `<td class="${highlight}">${formatMetric(value)}</td>`;
+          }).join("")}
+        </tr>
+      `;
+                }).join("");
+
+                return `
+      <div class="card model-card">
+        <div class="card-body">
+          <h3 class="model-title">${label}</h3>
+          <div class="table-wrapper">
+            <table class="table comparison-table text-center">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  ${METRICS.map(([, metricLabel]) => `<th>${metricLabel}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+            }).join("");
+        }
+
+        async function initialize() {
+            const status = document.getElementById("status");
+            renderWeightTable();
+
+            try {
+                const {
+                    results,
+                    failed
+                } = await loadScenarioResults();
+                renderComparison(results);
+
+                if (!results.length) {
+                    status.className = "status error";
+                    status.textContent = "Belum ada hasil evaluasi class weight yang dapat dimuat.";
+                    return;
+                }
+
+                if (failed.length) {
+                    status.className = "status warning";
+                    status.textContent =
+                        `Sebagian hasil berhasil dimuat. Belum tersedia: ${failed.join(", ")}`;
+                } else {
+                    status.className = "status success";
+                    status.textContent =
+                        "Seluruh 5 skenario class weight × 3 model berhasil dimuat.";
+                }
+            } catch (error) {
+                console.error(error);
+                status.className = "status error";
+                status.textContent = "Gagal memuat hasil class weight: " + error.message;
+            }
+        }
+
+        initialize();
+    </script>
+</body>
+
+</html>

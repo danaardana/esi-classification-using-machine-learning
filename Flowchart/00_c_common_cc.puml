@@ -1,0 +1,31 @@
+
+@startuml
+title Flowchart Skenario Common CC
+
+start
+
+:Hitung persentase kemunculan setiap CC;
+
+note right
+P(ci) = f(ci) / N * 100%
+end note
+
+:Hitung rata-rata persentase\nkemunculan seluruh CC;
+
+note right
+T = mean(P(ci))
+end note
+
+:Bandingkan persentase setiap CC\ndengan threshold T;
+
+if (P(ci) >= T?) then (Ya)
+  :Masukkan CC ke daftar Common CC;
+else (Tidak)
+  :Tidak memasukkan CC\nke daftar Common CC;
+endif
+
+:Ulangi untuk seluruh CC;
+:Gunakan daftar Common CC\nsebagai fitur pada skenario model;
+
+stop
+@enduml

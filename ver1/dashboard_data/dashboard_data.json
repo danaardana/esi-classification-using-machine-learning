@@ -1,0 +1,118 @@
+{
+  "dataset": {
+    "original_total": 560486,
+    "valid_esi_total": 558029,
+    "discarded_total": 2457,
+    "training_total": 446423,
+    "testing_total": 111606,
+    "train_test_total": 558029,
+    "train_ratio": 80.0,
+    "test_ratio": 20.0
+  },
+  "missing": {
+    "esi": 2457,
+    "age": 11
+  },
+  "esi_distribution": {
+    "original_valid": {
+      "1": {
+        "count": 5271,
+        "percentage": 0.9446
+      },
+      "2": {
+        "count": 163534,
+        "percentage": 29.3056
+      },
+      "3": {
+        "count": 236229,
+        "percentage": 42.3327
+      },
+      "4": {
+        "count": 125003,
+        "percentage": 22.4008
+      },
+      "5": {
+        "count": 27992,
+        "percentage": 5.0162
+      }
+    },
+    "training": {
+      "1": {
+        "count": 4217,
+        "percentage": 0.9446
+      },
+      "2": {
+        "count": 130827,
+        "percentage": 29.3056
+      },
+      "3": {
+        "count": 188983,
+        "percentage": 42.3327
+      },
+      "4": {
+        "count": 100002,
+        "percentage": 22.4007
+      },
+      "5": {
+        "count": 22394,
+        "percentage": 5.0163
+      }
+    },
+    "testing": {
+      "1": {
+        "count": 1054,
+        "percentage": 0.9444
+      },
+      "2": {
+        "count": 32707,
+        "percentage": 29.3058
+      },
+      "3": {
+        "count": 47246,
+        "percentage": 42.3328
+      },
+      "4": {
+        "count": 25001,
+        "percentage": 22.4011
+      },
+      "5": {
+        "count": 5598,
+        "percentage": 5.0159
+      }
+    }
+  },
+  "features": {
+    "gender_or_sex": "gender",
+    "age": "age",
+    "chief_complaint_prefix": "cc_*",
+    "chief_complaint_count": 200
+  },
+  "target": {
+    "name": "esi",
+    "classes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "type": "multiclass classification"
+  },
+  "split": {
+    "train_percentage": 80,
+    "test_percentage": 20,
+    "strategy": "stratified",
+    "random_state": 42
+  },
+  "models": [
+    "Logistic Regression",
+    "Random Forest",
+    "XGBoost"
+  ],
+  "source_files": {
+    "original": "5v_cleandf.rdata",
+    "training": "dataset\\train.csv",
+    "testing": "dataset\\test.csv",
+    "discarded": "dataset\\discarded.csv"
+  }
+}

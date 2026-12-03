@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Triage Analysis - ESI Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+
+
+</head>
+
+<body class="page-triage-analysis">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">ESI Dashboard</a>
+            <button aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Dashboard</a>
+                    <a class="nav-link" href="class_weight.html">Class Weight</a>
+                    <a class="nav-link" href="evaluation.html">Evaluation</a>
+                    <a class="nav-link" href="evaluation_comparison.html">Evaluation Comparison</a>
+                    <a class="nav-link" href="roc_curve.html">ROC Curve</a>
+                    <a class="nav-link" href="chief_complaint.html">Chief Complaint</a>
+                    <a aria-current="page" class="nav-link active" href="triage_analysis.html">Triage Analysis</a>
+                    <a class="nav-link" href="documentation.html">Documentation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="container page-content">
+        <header class="page-header">
+            <h1 class="page-title">Triage Analysis</h1>
+            <p class="page-subtitle">Analisis undertriage dan overtriage untuk All CC, Top-K CC, dan Common CC.</p>
+        </header>
+        <div class="status" id="page-status">Memuat hasil analisis triage...</div>
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Triage Error Comparison</h2>
+                <p class="section-description">Perbandingan 9 kombinasi skenario dan model. All CC menggunakan class weight 1.2 sebagai representasi baseline seluruh ESI.</p>
+            </div>
+            <div class="triage-toolbar">
+                <button class="active" id="summaryBtn" onclick="setSummaryMode('summary')">Ringkas</button>
+                <button id="scenarioBtn" onclick="setSummaryMode('scenario')">Per Skenario</button>
+                <span class="compact-note">Ringkas menampilkan satu tabel. Per Skenario memisahkan hasil menjadi tiga tabel compact.</span>
+            </div>
+            <div id="summary-view">
+                <div class="table-wrapper">
+                    <table class="table triage-table">
+                        <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th>Model</th>
+                                <th>Test Rows</th>
+                                <th>Correct</th>
+                                <th>Undertriage</th>
+                                <th>Undertriage Rate</th>
+                                <th>Overtriage</th>
+                                <th>Overtriage Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summary-body">
+                            <tr>
+                                <td colspan="8">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="accordion" id="scenario-view"></div>
+            <div class="best-legend"><span class="best-swatch"></span> Nilai terbaik sesuai aturan kolom: Correct = maksimum; Undertriage/Overtriage count dan rate = minimum. Ties juga ditandai.</div>
+        </section>
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Distribution by Actual ESI</h2>
+                <p class="section-description">Detail ditampilkan compact per skenario. Actual Rows tidak dibandingkan karena merupakan jumlah pasien pada kelas ESI yang sama.</p>
+            </div>
+            <div class="accordion" id="detail-container"></div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">ESI Classification Dashboard</div>
+    </footer>
+    <script>
+        const MODELS = [
+            ["logistic_regression", "Logistic Regression"],
+            ["random_forest", "Random Forest"],
+            ["xgboost", "XGBoost"]
+        ];
+        const SCENARIOS = [
+            ["all_cc", "All CC", 1],
+            ["top_k", "Top-K CC", 2],
+            ["common_cc", "Common CC", 3]
+        ];
+        const ESI_LEVELS = [1, 2, 3, 4, 5];
+        let ALL_RESULTS = [];
+
+        function number(v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : null
+        }
+
+        function percent(v) {
+            const n = number(v);
+            return n === null ? "—" : `${(n*100).toFixed(2)}%`
+        }
+
+        function formatNumber(v) {
+            const n = number(v);
+            return n === null ? "—" : n.toLocaleString("en-US")
+        }
+
+        function modelLabel(k) {
+            return MODELS.find(([id]) => id === k)?.[1] || k
+        }
+
+        function scenarioLabel(k) {
+            return SCENARIOS.find(([id]) => id === k)?.[1] || k
+        }
+
+        function isBest(value, best) {
+            return value !== null && best !== null && Math.abs(value - best) < 1e-12
+        }
+
+        function triageFromConfusionMatrix(matrix) {
+            if (!Array.isArray(matrix) || matrix.length !== 5) return null;
+            const byActual = {};
+            let underCount = 0,
+                overCount = 0,
+                correctCount = 0,
+                total = 0;
+            matrix.forEach((row, ai) => {
+                const actual = ai + 1,
+                    actualRows = row.reduce((s, v) => s + Number(v || 0), 0);
+                let under = 0,
+                    over = 0,
+                    correct = 0;
+                row.forEach((v, pi) => {
+                    const predicted = pi + 1,
+                        count = Number(v || 0);
+                    total += count;
+                    if (predicted > actual) under += count;
+                    else if (predicted < actual) over += count;
+                    else correct += count
+                });
+                underCount += under;
+                overCount += over;
+                correctCount += correct;
+                byActual[String(actual)] = {
+                    actual_rows: actualRows,
+                    under_count: under,
+                    under_rate: actualRows ? under / actualRows : 0,
+                    over_count: over,
+                    over_rate: actualRows ? over / actualRows : 0
+                };
+            });
+            return {
+                total_rows: total,
+                correct_predictions: correctCount,
+                undertriage: {
+                    count: underCount,
+                    rate: total ? underCount / total : 0,
+                    by_actual_esi: Object.fromEntries(ESI_LEVELS.map(l => [String(l), {
+                        actual_rows: byActual[l].actual_rows,
+                        count: byActual[l].under_count,
+                        rate: byActual[l].under_rate
+                    }]))
+                },
+                overtriage: {
+                    count: overCount,
+                    rate: total ? overCount / total : 0,
+                    by_actual_esi: Object.fromEntries(ESI_LEVELS.map(l => [String(l), {
+                        actual_rows: byActual[l].actual_rows,
+                        count: byActual[l].over_count,
+                        rate: byActual[l].over_rate
+                    }]))
+                }
+            };
+        }
+
+        function normalizeResult(data, scenario, model) {
+            const metrics = data.metrics || data;
+            let triage = data.triage_errors || null;
+            if (!triage && Array.isArray(data.confusion_matrix || metrics.confusion_matrix)) triage = triageFromConfusionMatrix(data.confusion_matrix || metrics.confusion_matrix);
+            return {
+                ...data,
+                scenario,
+                model,
+                metrics,
+                triage_errors: triage,
+                test_rows: data.test_rows ?? data.rows_evaluated ?? metrics.test_rows ?? null
+            };
+        }
+        async function fetchJson(path) {
+            const r = await fetch(path, {
+                cache: "no-store"
+            });
+            if (!r.ok) throw new Error(`HTTP ${r.status}: ${path}`);
+            return r.json()
+        }
+        async function fetchFirstJson(paths) {
+            let last = null;
+            for (const p of paths) {
+                try {
+                    return {
+                        data: await fetchJson(p),
+                        path: p
+                    }
+                } catch (e) {
+                    last = e
+                }
+            }
+            throw last || new Error("JSON tidak ditemukan")
+        }
+        async function loadResults() {
+            const results = [],
+                failed = [];
+            for (const [scenario, sname] of SCENARIOS) {
+                for (const [model, mname] of MODELS) {
+                    const paths = scenario === "all_cc" ? [`../evaluation_results/weight_1.2/${model}/metrics.json`, `evaluation_results/weight_1.2/${model}/metrics.json`] : [`../analysis_results/${scenario}/${model}/metrics.json`, `analysis_results/${scenario}/${model}/metrics.json`];
+                    try {
+                        const {
+                            data
+                        } = await fetchFirstJson(paths);
+                        results.push(normalizeResult(data, scenario, model))
+                    } catch (e) {
+                        failed.push(`${sname}/${mname}`);
+                        console.error("Gagal memuat", paths, e)
+                    }
+                }
+            }
+            return {
+                results,
+                failed
+            };
+        }
+
+        function getSummaryBest(results, key, mode) {
+            const vals = results.map(r => {
+                const e = r.triage_errors || {};
+                let v = null;
+                if (key === "correct") v = number(e.correct_predictions);
+                if (key === "under_count") v = number(e.undertriage?.count);
+                if (key === "under_rate") v = number(e.undertriage?.rate);
+                if (key === "over_count") v = number(e.overtriage?.count);
+                if (key === "over_rate") v = number(e.overtriage?.rate);
+                return v;
+            }).filter(v => v !== null);
+            if (!vals.length) return null;
+            return mode === "max" ? Math.max(...vals) : Math.min(...vals);
+        }
+
+        function summaryRow(result, bests) {
+            const e = result.triage_errors || {},
+                u = e.undertriage || {},
+                o = e.overtriage || {};
+            const vals = {
+                correct: number(e.correct_predictions),
+                under_count: number(u.count),
+                under_rate: number(u.rate),
+                over_count: number(o.count),
+                over_rate: number(o.rate)
+            };
+            const cls = k => isBest(vals[k], bests[k]) ? "best-value" : "";
+            return `<tr><td class="scenario-label">${scenarioLabel(result.scenario)}</td><td>${modelLabel(result.model)}</td><td>${formatNumber(result.test_rows)}</td>
+        <td class="${cls('correct')}">${formatNumber(vals.correct)}</td><td class="${cls('under_count')}">${formatNumber(vals.under_count)}</td><td class="${cls('under_rate')}">${percent(vals.under_rate)}</td>
+        <td class="${cls('over_count')}">${formatNumber(vals.over_count)}</td><td class="${cls('over_rate')}">${percent(vals.over_rate)}</td></tr>`;
+        }
+
+        function renderSummary(results) {
+            const body = document.getElementById("summary-body");
+            const bests = {
+                correct: getSummaryBest(results, "correct", "max"),
+                under_count: getSummaryBest(results, "under_count", "min"),
+                under_rate: getSummaryBest(results, "under_rate", "min"),
+                over_count: getSummaryBest(results, "over_count", "min"),
+                over_rate: getSummaryBest(results, "over_rate", "min")
+            };
+            body.innerHTML = results.map(r => summaryRow(r, bests)).join("") || `<tr><td colspan="8">Tidak ada data triage.</td></tr>`;
+        }
+
+        function renderScenarioTables(results) {
+            const root = document.getElementById("scenario-view");
+            root.innerHTML = "";
+            for (const [scenario, sname, num] of SCENARIOS) {
+                const rows = results.filter(r => r.scenario === scenario);
+                if (!rows.length) continue;
+                const bests = {
+                    correct: getSummaryBest(rows, "correct", "max"),
+                    under_count: getSummaryBest(rows, "under_count", "min"),
+                    under_rate: getSummaryBest(rows, "under_rate", "min"),
+                    over_count: getSummaryBest(rows, "over_count", "min"),
+                    over_rate: getSummaryBest(rows, "over_rate", "min")
+                };
+                root.innerHTML += `<div class="accordion-item ${num===1?'open':''}"><button class="accordion-header" onclick="toggleAccordion(this)"><span><span class="accordion-title">${num}. ${sname}</span><br><span class="accordion-meta">${rows.length} model results</span></span><span class="accordion-icon">⌄</span></button><div class="accordion-panel"><div class="table-wrapper"><table class="table triage-table"><thead><tr><th>Model</th><th>Test Rows</th><th>Correct</th><th>Undertriage</th><th>Under Rate</th><th>Overtriage</th><th>Over Rate</th></tr></thead><tbody>${rows.map(r=>summaryRow(r,bests).replace(`<td class="scenario-label">${sname}</td>`,'')).join('')}</tbody></table></div></div></div>`;
+            }
+        }
+
+        function detailRow(results, level) {
+            const vals = results.map(r => {
+                const e = r.triage_errors || {},
+                    u = e.undertriage?.by_actual_esi?.[String(level)] || {},
+                    o = e.overtriage?.by_actual_esi?.[String(level)] || {};
+                return {
+                    result: r,
+                    underCount: number(u.count),
+                    underRate: number(u.rate),
+                    overCount: number(o.count),
+                    overRate: number(o.rate),
+                    actualRows: number(u.actual_rows)
+                }
+            });
+            const bu = Math.min(...vals.filter(x => x.underRate !== null).map(x => x.underRate));
+            const bo = Math.min(...vals.filter(x => x.overRate !== null).map(x => x.overRate));
+            return vals.map(x => `<tr><td>${modelLabel(x.result.model)}</td><td>${formatNumber(x.actualRows)}</td><td>${formatNumber(x.underCount)}</td><td class="${isBest(x.underRate,bu)?'best-value':''}">${percent(x.underRate)}</td><td>${formatNumber(x.overCount)}</td><td class="${isBest(x.overRate,bo)?'best-value':''}">${percent(x.overRate)}</td></tr>`).join("");
+        }
+
+        function createDetailScenario(results, scenario, sname, num) {
+            return `<div class="accordion-item ${num===1?'open':''}"><button class="accordion-header" onclick="toggleAccordion(this)"><span><span class="accordion-title">${num}. ${sname}</span><br><span class="accordion-meta">Under/overtriage rate per actual ESI</span></span><span class="accordion-icon">⌄</span></button><div class="accordion-panel"><p class="matrix-note">Untuk setiap Actual ESI, rate terendah di antara model diberi highlight. Actual Rows dan count tidak diberi label best karena bergantung pada distribusi kelas dan bukan ukuran performa rate.</p><div class="table-wrapper"><table class="table triage-table"><thead><tr><th>Model</th><th>Actual Rows</th><th>Undertriage</th><th>Under Rate</th><th>Overtriage</th><th>Over Rate</th></tr></thead><tbody>${ESI_LEVELS.map(level=>`<tr><td colspan="6" class="triage-actual-row">Actual ESI ${level}</td></tr>${detailRow(results,level)}`).join('')}</tbody></table></div></div></div>`;
+        }
+
+        function renderDetails(results) {
+            const root = document.getElementById("detail-container");
+            root.innerHTML = "";
+            for (const [scenario, sname, num] of SCENARIOS) {
+                const rows = results.filter(r => r.scenario === scenario && r.triage_errors);
+                if (rows.length) root.innerHTML += createDetailScenario(rows, scenario, sname, num)
+            }
+        }
+
+        function toggleAccordion(button) {
+            button.parentElement.classList.toggle('open')
+        }
+
+        function setSummaryMode(mode) {
+            document.getElementById('summary-view').style.display = mode === 'summary' ? 'block' : 'none';
+            document.getElementById('scenario-view').style.display = mode === 'scenario' ? 'flex' : 'none';
+            document.getElementById('summaryBtn').classList.toggle('active', mode === 'summary');
+            document.getElementById('scenarioBtn').classList.toggle('active', mode === 'scenario');
+        }
+
+        function render(results, failed) {
+            const status = document.getElementById("page-status");
+            if (!results.length) {
+                status.className = "status error";
+                status.innerHTML = '<strong>Hasil belum dapat dimuat.</strong><br>Pastikan halaman dibuka melalui web server (misalnya VS Code Live Server), bukan langsung dengan <code>file://</code>.';
+                return
+            }
+            status.className = failed.length ? "status warning" : "status success";
+            status.textContent = failed.length ? `Sebagian hasil berhasil dimuat. Belum tersedia: ${failed.join(", ")}` : "Seluruh hasil triage All CC (Weight 1.2), Top-K CC, dan Common CC berhasil dimuat.";
+            renderSummary(results);
+            renderScenarioTables(results);
+            renderDetails(results);
+        }
+        loadResults().then(({
+            results,
+            failed
+        }) => {
+            ALL_RESULTS = results;
+            render(results, failed)
+        }).catch(error => {
+            console.error(error);
+            const s = document.getElementById('page-status');
+            s.className = 'status error';
+            s.textContent = 'Terjadi kesalahan saat membaca hasil analisis.'
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

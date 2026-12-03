@@ -1,0 +1,19 @@
+{
+  "analysis": "Distribusi seluruh CC tanpa pembagian skenario.",
+  "target": "esi",
+  "cc_count": 199,
+  "train_rows_valid_esi": 446423,
+  "test_rows_valid_esi": 111606,
+  "combined_rows_valid_esi": 558029,
+  "esi_totals": {
+    "1": 5271,
+    "2": 163534,
+    "3": 236229,
+    "4": 125003,
+    "5": 27992
+  },
+  "outputs": {
+    "csv": "analysis_results\\representation_distribution_summary\\all_cc_distribution.csv",
+    "json": "analysis_results\\representation_distribution_summary\\all_cc_distribution.json"
+  }
+}

@@ -1,0 +1,291 @@
+{
+  "scenario": "common_cc",
+  "model": "random_forest",
+  "test_rows": 111606,
+  "target": "esi",
+  "labels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "features": [
+    "age",
+    "gender",
+    "cc_abdominalpain",
+    "cc_abnormallab",
+    "cc_abscess",
+    "cc_alcoholintoxication",
+    "cc_allergicreaction",
+    "cc_alteredmentalstatus",
+    "cc_armpain",
+    "cc_assaultvictim",
+    "cc_backpain",
+    "cc_breathingdifficulty",
+    "cc_chestpain",
+    "cc_coldlikesymptoms",
+    "cc_cough",
+    "cc_dentalpain",
+    "cc_diarrhea",
+    "cc_dizziness",
+    "cc_dyspnea",
+    "cc_earpain",
+    "cc_emesis",
+    "cc_fall",
+    "cc_fall>65",
+    "cc_fatigue",
+    "cc_femaleguproblem",
+    "cc_fever-9weeksto74years",
+    "cc_flankpain",
+    "cc_footpain",
+    "cc_headache-newonsetornewsymptoms",
+    "cc_hippain",
+    "cc_hypertension",
+    "cc_kneepain",
+    "cc_laceration",
+    "cc_legpain",
+    "cc_legswelling",
+    "cc_medicalproblem",
+    "cc_motorvehiclecrash",
+    "cc_nausea",
+    "cc_neckpain",
+    "cc_neurologicproblem",
+    "cc_palpitations",
+    "cc_psychiatricevaluation",
+    "cc_rash",
+    "cc_seizure-priorhxof",
+    "cc_shortnessofbreath",
+    "cc_shoulderpain",
+    "cc_sorethroat",
+    "cc_suicidal",
+    "cc_syncope",
+    "cc_vaginalbleeding",
+    "cc_weakness"
+  ],
+  "metrics": {
+    "accuracy": 0.4353708581975879,
+    "balanced_accuracy": 0.4804858424962021,
+    "precision_macro": 0.42369125907202126,
+    "recall_macro": 0.4804858424962021,
+    "f1_macro": 0.36149198190014625,
+    "auroc_ovr_macro": 0.7806635303223409,
+    "confusion_matrix": [
+      [
+        589,
+        167,
+        45,
+        46,
+        207
+      ],
+      [
+        7409,
+        14612,
+        5480,
+        1207,
+        3999
+      ],
+      [
+        7448,
+        6643,
+        20675,
+        5115,
+        7365
+      ],
+      [
+        3818,
+        532,
+        1910,
+        9463,
+        9278
+      ],
+      [
+        1009,
+        69,
+        301,
+        968,
+        3251
+      ]
+    ],
+    "classification_report": {
+      "1": {
+        "precision": 0.029053420805998126,
+        "recall": 0.5588235294117647,
+        "f1-score": 0.055235147934543066,
+        "support": 1054.0
+      },
+      "2": {
+        "precision": 0.663488171457113,
+        "recall": 0.44675451738160027,
+        "f1-score": 0.5339667458432305,
+        "support": 32707.0
+      },
+      "3": {
+        "precision": 0.7277110978142269,
+        "recall": 0.43760318333827203,
+        "f1-score": 0.5465455939305022,
+        "support": 47246.0
+      },
+      "4": {
+        "precision": 0.5633073397226025,
+        "recall": 0.3785048598056078,
+        "f1-score": 0.4527751196172249,
+        "support": 25001.0
+      },
+      "5": {
+        "precision": 0.13489626556016598,
+        "recall": 0.5807431225437656,
+        "f1-score": 0.21893730217523066,
+        "support": 5598.0
+      },
+      "accuracy": 0.4353708581975879,
+      "macro avg": {
+        "precision": 0.42369125907202126,
+        "recall": 0.4804858424962021,
+        "f1-score": 0.36149198190014625,
+        "support": 111606.0
+      },
+      "weighted avg": {
+        "precision": 0.6357289442477904,
+        "recall": 0.4353708581975879,
+        "f1-score": 0.5007813479220224,
+        "support": 111606.0
+      }
+    }
+  },
+  "triage_errors": {
+    "undertriage": {
+      "count": 32909,
+      "rate": 0.29486765944483273,
+      "by_actual_esi": {
+        "1": {
+          "count": 465,
+          "rate": 0.4411764705882353,
+          "actual_rows": 1054
+        },
+        "2": {
+          "count": 10686,
+          "rate": 0.3267190509676828,
+          "actual_rows": 32707
+        },
+        "3": {
+          "count": 12480,
+          "rate": 0.26414934597637896,
+          "actual_rows": 47246
+        },
+        "4": {
+          "count": 9278,
+          "rate": 0.37110515579376824,
+          "actual_rows": 25001
+        },
+        "5": {
+          "count": 0,
+          "rate": 0.0,
+          "actual_rows": 5598
+        }
+      }
+    },
+    "overtriage": {
+      "count": 30107,
+      "rate": 0.26976148235757935,
+      "by_actual_esi": {
+        "1": {
+          "count": 0,
+          "rate": 0.0,
+          "actual_rows": 1054
+        },
+        "2": {
+          "count": 7409,
+          "rate": 0.22652643165071698,
+          "actual_rows": 32707
+        },
+        "3": {
+          "count": 14091,
+          "rate": 0.298247470685349,
+          "actual_rows": 47246
+        },
+        "4": {
+          "count": 6260,
+          "rate": 0.250389984400624,
+          "actual_rows": 25001
+        },
+        "5": {
+          "count": 2347,
+          "rate": 0.41925687745623436,
+          "actual_rows": 5598
+        }
+      }
+    },
+    "correct_predictions": 48590,
+    "error_count": 63016,
+    "error_rate": 0.5646291418024121,
+    "total_rows": 111606
+  },
+  "training": {
+    "numeric_features": [
+      "age",
+      "cc_abdominalpain",
+      "cc_abnormallab",
+      "cc_abscess",
+      "cc_alcoholintoxication",
+      "cc_allergicreaction",
+      "cc_alteredmentalstatus",
+      "cc_armpain",
+      "cc_assaultvictim",
+      "cc_backpain",
+      "cc_breathingdifficulty",
+      "cc_chestpain",
+      "cc_coldlikesymptoms",
+      "cc_cough",
+      "cc_dentalpain",
+      "cc_diarrhea",
+      "cc_dizziness",
+      "cc_dyspnea",
+      "cc_earpain",
+      "cc_emesis",
+      "cc_fall",
+      "cc_fall>65",
+      "cc_fatigue",
+      "cc_femaleguproblem",
+      "cc_fever-9weeksto74years",
+      "cc_flankpain",
+      "cc_footpain",
+      "cc_headache-newonsetornewsymptoms",
+      "cc_hippain",
+      "cc_hypertension",
+      "cc_kneepain",
+      "cc_laceration",
+      "cc_legpain",
+      "cc_legswelling",
+      "cc_medicalproblem",
+      "cc_motorvehiclecrash",
+      "cc_nausea",
+      "cc_neckpain",
+      "cc_neurologicproblem",
+      "cc_palpitations",
+      "cc_psychiatricevaluation",
+      "cc_rash",
+      "cc_seizure-priorhxof",
+      "cc_shortnessofbreath",
+      "cc_shoulderpain",
+      "cc_sorethroat",
+      "cc_suicidal",
+      "cc_syncope",
+      "cc_vaginalbleeding",
+      "cc_weakness"
+    ],
+    "categorical_features": [
+      "gender"
+    ],
+    "train_rows": 446423,
+    "class_distribution": {
+      "1": 4217,
+      "2": 130827,
+      "3": 188983,
+      "4": 100002,
+      "5": 22394
+    },
+    "xgb_balanced_sample_weight": false
+  },
+  "baseline_model_reference": "model\\random_forest"
+}

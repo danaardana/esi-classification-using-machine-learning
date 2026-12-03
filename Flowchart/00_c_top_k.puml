@@ -1,0 +1,24 @@
+
+@startuml
+title Flowchart Skenario Top-K CC
+
+start
+
+:Hitung frekuensi kemunculan setiap CC;
+
+:Urutkan CC berdasarkan frekuensi\ntertinggi ke terendah;
+
+:Ambil nilai K dari parameter program;
+
+if (K > 0?) then (Ya)
+  :Pilih maksimal K CC dengan\nperingkat frekuensi tertinggi;
+  :Hasilkan daftar Top-K CC terpilih;
+else (Tidak)
+  :Hentikan program dengan ValueError;
+  stop
+endif
+
+:Gunakan daftar Top-K CC sebagai\nfitur pada skenario model;
+
+stop
+@enduml

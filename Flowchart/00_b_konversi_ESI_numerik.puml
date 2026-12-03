@@ -1,0 +1,40 @@
+@startuml
+title Flowchart Konversi Data Chief Complaint
+
+start
+
+:Load dataset hasil preprocessing;
+
+:Identifikasi kolom Chief Complaint
+dengan prefix "cc_";
+
+:Ambil kolom ESI
+sebagai label;
+
+:Ambil kolom CC
+dalam format wide;
+
+note right
+Setiap baris = satu pasien
+Setiap kolom cc_* = satu jenis CC
+Nilai 1 = CC aktif
+Nilai 0 = CC tidak aktif
+end note
+
+:Konversi data CC
+dari wide format
+ke long format
+menggunakan melt();
+
+:Gabungkan informasi
+ESI, nama CC, dan nilai CC;
+
+:Filter data CC aktif
+(value = 1);
+
+:Hitung distribusi
+CC pada setiap level ESI;
+
+stop
+
+@enduml

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>ESI Dashboard — Documentation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+
+
+</head>
+
+<body class="page-documentation">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">ESI Dashboard</a>
+            <button aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Dashboard</a>
+                    <a class="nav-link" href="class_weight.html">Class Weight</a>
+                    <a class="nav-link" href="evaluation.html">Evaluation</a>
+                    <a class="nav-link" href="evaluation_comparison.html">Evaluation Comparison</a>
+                    <a class="nav-link" href="roc_curve.html">ROC Curve</a>
+                    <a class="nav-link" href="chief_complaint.html">Chief Complaint</a>
+                    <a class="nav-link" href="triage_analysis.html">Triage Analysis</a>
+                    <a aria-current="page" class="nav-link active" href="documentation.html">Documentation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="container py-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap">
+                    <div>
+                        <h3 class="mb-1">Documentation</h3>
+                        <p class="text-muted mb-0">
+                            Dokumentasi pipeline klasifikasi ESI dan analisis representasi Chief Complaint.
+                        </p>
+                    </div>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button class="btn btn-primary" id="compactBtn">Ringkas</button>
+                        <button class="btn btn-outline-primary" id="detailBtn">Detail</button>
+                    </div>
+                </div>
+                <hr />
+                <div class="pipeline">
+                    <div class="pipeline-step">EDA Dataset</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">Split Dataset</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">Scenario: Class Weight</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">Training</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">Evaluation</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">ScenarioCC : Representation</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step"> Training</div>
+                    <div class="pipeline-arrow">→</div>
+                    <div class="pipeline-step">Evaluation</div>
+                </div>
+            </div>
+        </div>
+        <div id="compactView">
+            <div class="row g-3 mb-4">
+                <div class="col-md-6 col-xl-4">
+                    <div class="card shadow-sm doc-card h-100" data-file="00_dataset.md">
+                        <div class="card-body">
+                            <span class="stage-badge">EDA</span>
+                            <h5 class="mt-3">Dataset EDA Dashboard</h5>
+                            <p class="small-muted mb-2">Ringkasan distribusi ESI, kualitas dataset, ketidakseimbangan kelas, dan demografi untuk dashboard.</p>
+                            <code>00_dataset.md</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card shadow-sm doc-card h-100" data-file="00_split_dataset.md">
+                        <div class="card-body">
+                            <span class="stage-badge">00</span>
+                            <h5 class="mt-3">Split Dataset</h5>
+                            <p class="small-muted mb-2">Pembagian dataset training dan testing.</p>
+                            <code>00_split_dataset.md</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card shadow-sm doc-card h-100" data-file="01_training_models.md">
+                        <div class="card-body">
+                            <span class="stage-badge">01</span>
+                            <h5 class="mt-3">Class Weight Training</h5>
+                            <p class="small-muted mb-2">Training LR, RF, dan XGBoost pada lima skenario class weight.</p>
+                            <code>01_training_models.md</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card shadow-sm doc-card h-100" data-file="02_evaluating_models.md">
+                        <div class="card-body">
+                            <span class="stage-badge">02</span>
+                            <h5 class="mt-3">Class Weight Evaluation</h5>
+                            <p class="small-muted mb-2">Evaluasi lima skenario class weight pada held-out test set.</p>
+                            <code>02_evaluating_models.md</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card shadow-sm doc-card h-100" data-file="03_top_k.md">
+                        <div class="card-body">
+                            <span class="stage-badge">03</span>
+                            <h5 class="mt-3">Top-K CC</h5>
+                            <p class="small-muted mb-2">Feature representation menggunakan K Chief Complaint dengan frekuensi tertinggi.</p>
+                            <code>03_top_k.md</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card shadow-sm doc-card h-100" data-file="04_common.md">
+                        <div class="card-body">
+                            <span class="stage-badge">04</span>
+                            <h5 class="mt-3">Common CC</h5>
+                            <p class="small-muted mb-2">Feature representation berdasarkan threshold occurrence rata-rata.</p>
+                            <code>04_common.md</code>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card shadow-sm doc-card h-100" data-file="05_analysis.md">
+                        <div class="card-body">
+                            <span class="stage-badge">05</span>
+                            <h5 class="mt-3">Final Analysis</h5>
+                            <p class="small-muted mb-2">Perbandingan All CC, Top-K CC, dan Common CC menggunakan Weight 1.2.</p>
+                            <code>05_analysis.md</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5>Struktur Eksperimen</h5>
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-4">
+                            <div class="p-3 rounded bg-light h-100">
+                                <strong>All CC — Weight 1.2</strong>
+                                <div class="small-muted mt-1">Baseline dari hasil evaluasi class weight yang dipilih sebagai representasi All CC.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 rounded bg-light h-100">
+                                <strong>Top-K CC — Weight 1.2</strong>
+                                <div class="small-muted mt-1">K Chief Complaint dengan frekuensi tertinggi pada data training.</div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 rounded bg-light h-100">
+                                <strong>Common CC — Weight 1.2</strong>
+                                <div class="small-muted mt-1">Chief Complaint yang memenuhi threshold occurrence rata-rata.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hidden" id="detailView">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h5>Dokumentasi Tahapan</h5>
+                    <div class="accordion mt-3" id="docAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-target="#docEDA" data-bs-toggle="collapse">
+                                    EDA — Dataset Dashboard (`00_dataset.py`)
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" data-bs-parent="#docAccordion" id="docEDA">
+                                <div class="accordion-body">
+                                    Menganalisis dataset original untuk merangkum distribusi ESI 1–5, kelas dominan dan minoritas, ketidakseimbangan kelas, missing values, duplikasi, fitur konstan, tipe fitur, serta statistik umur dan gender/sex jika tersedia. Jika CSV hasil split tersedia, script juga merangkum distribusi ESI pada training dan testing. Hasil disimpan ke <code>analysis_results/dashboard_data.json</code> untuk dibaca oleh <code>index.html</code>. Script ini tidak melakukan split, preprocessing, feature selection, atau training model.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-target="#doc00" data-bs-toggle="collapse">
+                                    00 — Split Dataset
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" data-bs-parent="#docAccordion" id="doc00">
+                                <div class="accordion-body">
+                                    Membagi data menjadi training dan testing sebelum proses training dan analisis.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-target="#doc01" data-bs-toggle="collapse">
+                                    01 — Class Weight Training
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" data-bs-parent="#docAccordion" id="doc01">
+                                <div class="accordion-body">
+                                    Melatih Logistic Regression, Random Forest, dan XGBoost pada lima skenario class weight: balanced, Weight 1.2, Weight 1.5, Weight 1.7, dan Weight 2.0.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-target="#doc02" data-bs-toggle="collapse">
+                                    02 — Class Weight Evaluation
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" data-bs-parent="#docAccordion" id="doc02">
+                                <div class="accordion-body">
+                                    Mengevaluasi seluruh skenario class weight pada held-out test set untuk menentukan skenario yang digunakan pada analisis lanjutan.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-target="#doc03" data-bs-toggle="collapse">
+                                    03 — Top-K CC
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" data-bs-parent="#docAccordion" id="doc03">
+                                <div class="accordion-body">
+                                    Memilih K Chief Complaint dengan frekuensi tertinggi pada training data, kemudian melatih dan mengevaluasi LR, RF, dan XGBoost menggunakan Weight 1.2.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-target="#doc04" data-bs-toggle="collapse">
+                                    04 — Common CC
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" data-bs-parent="#docAccordion" id="doc04">
+                                <div class="accordion-body">
+                                    Memilih Common CC berdasarkan occurrence yang memenuhi threshold rata-rata, kemudian melatih dan mengevaluasi tiga model menggunakan Weight 1.2.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" data-bs-target="#doc05" data-bs-toggle="collapse">
+                                    05 — Final Analysis
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" data-bs-parent="#docAccordion" id="doc05">
+                                <div class="accordion-body">
+                                    Membandingkan 9 kombinasi All CC, Top-K CC, dan Common CC dengan tiga model. All CC menggunakan Weight 1.2 sebagai baseline representatif.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card shadow-sm hidden" id="readerCard">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center gap-2 flex-wrap mb-3">
+                    <div>
+                        <h5 class="mb-1" id="readerTitle">Dokumentasi</h5>
+                        <div class="small-muted" id="readerStatus"></div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary" id="closeReader">Tutup</button>
+                </div>
+                <div class="markdown-body" id="readerContent"></div>
+            </div>
+        </div>
+        <div class="small-muted mt-3" id="status"></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        const DOC_BASE = "../README/";
+        const FILES = {
+            "00_dataset.md": "EDA — Dataset Dashboard",
+            "00_split_dataset.md": "00 — Split Dataset",
+            "01_training_models.md": "01 — Class Weight Training",
+            "02_evaluating_models.md": "02 — Class Weight Evaluation",
+            "03_top_k.md": "03 — Top-K CC",
+            "04_common.md": "04 — Common CC",
+            "05_analysis.md": "05 — Final Analysis"
+        };
+
+        const compactView = document.getElementById("compactView");
+        const detailView = document.getElementById("detailView");
+        const readerCard = document.getElementById("readerCard");
+
+        function setMode(mode) {
+            const compact = mode === "compact";
+            compactView.classList.toggle("hidden", !compact);
+            detailView.classList.toggle("hidden", compact);
+
+            document.getElementById("compactBtn").className =
+                compact ? "btn btn-primary" : "btn btn-outline-primary";
+            document.getElementById("detailBtn").className =
+                compact ? "btn btn-outline-primary" : "btn btn-primary";
+        }
+
+        document.getElementById("compactBtn").onclick = () => setMode("compact");
+        document.getElementById("detailBtn").onclick = () => setMode("detail");
+
+        function escapeHtml(text) {
+            return text.replace(/[&<>"']/g, c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            } [c]));
+        }
+
+        async function openDoc(file) {
+            const title = FILES[file] || file;
+            document.getElementById("readerTitle").textContent = title;
+            document.getElementById("readerStatus").textContent = file;
+            document.getElementById("readerContent").innerHTML =
+                '<div class="text-muted">Memuat dokumentasi...</div>';
+            readerCard.classList.remove("hidden");
+
+            try {
+                const response = await fetch(DOC_BASE + file);
+                if (!response.ok) throw new Error("HTTP " + response.status);
+                const md = await response.text();
+
+                if (window.marked) {
+                    document.getElementById("readerContent").innerHTML = marked.parse(md);
+                } else {
+                    document.getElementById("readerContent").innerHTML =
+                        "<pre>" + escapeHtml(md) + "</pre>";
+                }
+
+                history.replaceState(null, "", "?file=" + encodeURIComponent(file));
+                readerCard.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+            } catch (err) {
+                document.getElementById("readerContent").innerHTML =
+                    `<div class="alert alert-warning">
+        Dokumentasi <strong>${escapeHtml(file)}</strong> tidak dapat dimuat.
+        Pastikan folder <code>README/</code> berada satu level di atas folder
+        <code>website/</code> dan jalankan melalui Live Server.
+      </div>`;
+                document.getElementById("status").textContent = "Gagal memuat " + file;
+            }
+        }
+
+        document.querySelectorAll(".doc-card").forEach(card => {
+            card.addEventListener("click", () => openDoc(card.dataset.file));
+        });
+
+        document.getElementById("closeReader").onclick = () => {
+            readerCard.classList.add("hidden");
+            history.replaceState(null, "", "documentation.html");
+        };
+
+        const params = new URLSearchParams(location.search);
+        const requested = params.get("file");
+
+        if (requested && FILES[requested]) {
+            openDoc(requested);
+        } else {
+            setMode("compact");
+        }
+    </script>
+</body>
+
+</html>

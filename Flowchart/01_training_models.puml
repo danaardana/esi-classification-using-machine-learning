@@ -1,0 +1,129 @@
+@startuml
+title Flowchart Training Model All ESI
+
+start
+
+:Load dataset/train.csv;
+
+if (File tersedia?) then (Ya)
+    :Baca training dataset;
+else (Tidak)
+    :Tampilkan FileNotFoundError;
+    stop
+endif
+
+if (Kolom target "esi" tersedia?) then (Ya)
+    :Konversi ESI menjadi numerik;
+else (Tidak)
+    :Tampilkan ValueError;
+    stop
+endif
+
+:Filter ESI valid\nkelas 1–5;
+
+if (Dataset training kosong?) then (Ya)
+    :Tampilkan ValueError;
+    stop
+else (Tidak)
+endif
+
+:Set target y = ESI;
+
+:Feature Selection;
+
+:Ambil fitur demographic\n(gender / sex);
+
+:Ambil fitur age\n(age / in_years);
+
+:Ambil seluruh fitur\nChief Complaint (cc_*);
+
+:Exclude fitur setelah triase\nmedication, laboratory,\ndisposition, outcome, waiting time, dll.;
+
+if (Fitur ditemukan?) then (Ya)
+    :Bentuk X dari selected features;
+else (Tidak)
+    :Tampilkan ValueError;
+    stop
+endif
+
+:Basic Cleaning;
+
+:Ubah inf / -inf\nmenjadi missing value;
+
+:Identifikasi kolom\nyang seluruhnya missing;
+
+if (Ada kolom seluruhnya missing?) then (Ya)
+    :Hapus kolom tersebut;
+else (Tidak)
+endif
+
+if (Masih ada fitur?) then (Ya)
+    :Pisahkan fitur numerik\ndan kategorikal;
+else (Tidak)
+    :Tampilkan ValueError;
+    stop
+endif
+
+:Bangun preprocessing pipeline;
+
+partition "Numerical Features" {
+    :Imputation median;
+    :StandardScaler;
+}
+
+partition "Categorical Features" {
+    :Imputation most frequent;
+    :OneHotEncoder\nhandle_unknown = ignore;
+}
+
+:Gabungkan preprocessing\nmenggunakan ColumnTransformer;
+
+partition "Training 15 Konfigurasi" {
+
+    :Pilih skenario class weighting;
+
+    note right
+    5 skenario:
+    balanced
+    weight 1.2
+    weight 1.5
+    weight 1.7
+    weight 2.0
+    end note
+
+    :Pilih model;
+
+    if (Logistic Regression?) then (Ya)
+        :Bangun Logistic Regression;
+        :Gunakan class_weight;
+        :Pipeline preprocessing\n+ Logistic Regression;
+        :Fit pipeline;
+    elseif (Random Forest?) then (Ya)
+        :Bangun Random Forest;
+        :Gunakan class_weight;
+        :Pipeline preprocessing\n+ Random Forest;
+        :Fit pipeline;
+    else (XGBoost)
+        :Bangun XGBoost;
+        :Encode ESI 1–5\nmenjadi label 0–4;
+        :Hitung sample weight;
+        :Pipeline preprocessing\n+ XGBoost;
+        :Fit pipeline dengan\nsample_weight;
+    endif
+
+    :Simpan model.joblib;
+
+    :Simpan metadata.json;
+
+    if (Semua model dan\nskenario selesai?) then (Tidak)
+        :Kembali ke pemilihan\nmodel / skenario;
+    else (Ya)
+    endif
+}
+
+:Training selesai;
+
+:Total 15 konfigurasi model\n5 skenario × 3 model;
+
+stop
+@enduml

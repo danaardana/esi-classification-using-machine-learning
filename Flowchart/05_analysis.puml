@@ -1,0 +1,169 @@
+@startuml
+title Flowchart Analisis Perbandingan Representasi Chief Complaint
+
+start
+
+:Parse command-line arguments;
+
+:Load hasil All CC
+dari evaluation_results;
+
+:Load hasil Top-K CC
+dari analysis_results;
+
+:Load hasil Common CC
+dari analysis_results;
+
+partition "All CC" {
+
+    repeat
+
+        :Pilih model;
+
+        note right
+        Logistic Regression
+        Random Forest
+        XGBoost
+        end note
+
+        :Load metrics.json
+All CC weight_1.2;
+
+        :Validasi scenario
+weight_1.2;
+
+        :Load metadata.json;
+
+        :Ambil feature count
+dan selected features;
+
+        :Simpan hasil
+All CC;
+
+    repeat while (Masih ada model?) is (Ya) not (Tidak)
+
+    :Simpan reference.json
+untuk All CC;
+}
+
+partition "Top-K CC" {
+
+    repeat
+
+        :Pilih model;
+
+        :Load metrics.json
+Top-K CC;
+
+        :Ambil test rows,
+feature count,
+metrics, dan triage errors;
+
+        :Ambil class weight
+dan selected features;
+
+        :Simpan hasil
+Top-K CC;
+
+    repeat while (Masih ada model?) is (Ya) not (Tidak)
+
+}
+
+partition "Common CC" {
+
+    repeat
+
+        :Pilih model;
+
+        :Load metrics.json
+Common CC;
+
+        :Ambil test rows,
+feature count,
+metrics, dan triage errors;
+
+        :Ambil class weight
+dan selected features;
+
+        :Simpan hasil
+Common CC;
+
+    repeat while (Masih ada model?) is (Ya) not (Tidak)
+
+}
+
+:Gabungkan hasil
+All CC + Top-K CC + Common CC;
+
+:Validasi jumlah hasil;
+
+if (Jumlah hasil = 9?) then (Ya)
+
+    note right
+    3 representasi ×
+    3 model = 9 hasil
+    end note
+
+    :Bangun tabel comparison;
+
+    partition "Metrik Perbandingan" {
+
+        :Accuracy;
+
+        :Balanced Accuracy;
+
+        :Precision Macro;
+
+        :Recall Macro;
+
+        :F1-Score Macro;
+
+        :AUROC Macro;
+
+        :Undertriage Count;
+
+        :Undertriage Rate;
+
+        :Overtriage Count;
+
+        :Overtriage Rate;
+    }
+
+    :Urutkan berdasarkan
+scenario;
+
+    note right
+    All CC
+    ↓
+    Top-K CC
+    ↓
+    Common CC
+    end note
+
+    :Urutkan model;
+
+    note right
+    Logistic Regression
+    ↓
+    Random Forest
+    ↓
+    XGBoost
+    end note
+
+    :Simpan comparison.csv;
+
+    :Tampilkan ringkasan
+hasil analisis;
+
+else (Tidak)
+
+    :Raise RuntimeError
+hasil tidak lengkap;
+
+    stop
+
+endif
+
+stop
+
+@enduml

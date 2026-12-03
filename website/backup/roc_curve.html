@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ESI Dashboard — ROC Curve</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">    
+    <style>
+        /* Navbar disamakan dengan evaluation.html, termasuk tampilan menu aktif. */
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--c4), var(--c3));
+        }
+
+        .navbar-custom .navbar-brand {
+            color: #fff;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, .88);
+            background: transparent;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #fff;
+            background: transparent;
+            font-weight: 600;
+        }
+
+        .roc-card {
+            border: 0;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .06);
+        }
+
+        .control-card {
+            border: 1px solid #e8edf3;
+            border-radius: 12px;
+        }
+
+        .model-check {
+            min-width: 180px;
+        }
+
+        #rocChart {
+            min-height: 560px;
+        }
+
+        .auc-pill {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .status-box {
+            border-radius: 10px;
+            padding: .75rem 1rem;
+        }
+
+        .empty-state {
+            padding: 3rem 1rem;
+            text-align: center;
+            color: #6c757d;
+        }
+
+        code {
+            font-size: .9em;
+        }
+    </style>
+</head>
+
+<body class="compact">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">ESI Dashboard</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Buka navigasi">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Dashboard</a>
+                    <a class="nav-link" href="class_weight.html">Class Weight</a>
+                    <a class="nav-link" href="evaluation.html">Evaluation</a>
+                    <a class="nav-link" href="evaluation_comparison.html">Evaluation Comparison</a>
+                    <a class="nav-link active" href="roc_curve.html">ROC Curve</a>
+                    <a class="nav-link" href="chief_complaint.html">Chief Complaint</a>
+                    <a class="nav-link" href="triage_analysis.html">Triage Analysis</a>
+                    <a class="nav-link" href="documentation.html">Documentation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <div class="mb-3">
+            <h1 class="fw-bold mb-1">ROC Curve</h1>
+            <div class="text-secondary">
+                Kurva ROC One-vs-Rest untuk klasifikasi ESI 1–5 berdasarkan probabilitas prediksi model.
+            </div>
+        </div>
+
+        <div id="status" class="status-box bg-light text-secondary mb-4">
+            Loading ROC data...
+        </div>
+
+        <section class="card roc-card mb-4">
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label for="scenarioSelect" class="form-label fw-semibold">Scenario</label>
+                        <select id="scenarioSelect" class="form-select">
+                            <option value="all_cc">All CC</option>
+                            <option value="top_k">Top-K CC</option>
+                            <option value="common_cc">Common CC</option>
+                        </select>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="form-label fw-semibold">Model</div>
+                        <div id="modelChecks" class="d-flex flex-wrap gap-2"></div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="form-label fw-semibold">Tampilan kurva</div>
+                        <div class="d-flex flex-wrap gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="showMacro" checked>
+                                <label class="form-check-label" for="showMacro">Macro average</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="showEsi">
+                                <label class="form-check-label" for="showEsi">Kurva ESI 1–5</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card roc-card mb-4">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-1">Multiclass ROC — One-vs-Rest</h5>
+                        <div class="small text-secondary">
+                            Setiap garis menunjukkan kemampuan model membedakan satu level ESI dari empat level lainnya.
+                        </div>
+                    </div>
+                    <span id="macroAuc" class="badge text-bg-primary auc-pill">Macro AUROC: —</span>
+                </div>
+                <div id="rocChart"></div>
+            </div>
+        </section>
+
+        <section class="card roc-card mb-4">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">AUROC per ESI Class</h5>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover text-center align-middle">
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>ESI 1</th>
+                                <th>ESI 2</th>
+                                <th>ESI 3</th>
+                                <th>ESI 4</th>
+                                <th>ESI 5</th>
+                                <th>Macro AUROC</th>
+                            </tr>
+                        </thead>
+                        <tbody id="aucTableBody">
+                            <tr>
+                                <td colspan="7">Loading data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card roc-card mb-4">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Interpretation</h5>
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <tbody>
+                            <tr>
+                                <th style="width:220px">Target</th>
+                                <td>ESI 1–5</td>
+                            </tr>
+                            <tr>
+                                <th>ROC approach</th>
+                                <td>One-vs-Rest (OvR)</td>
+                            </tr>
+                            <tr>
+                                <th>Macro AUROC</th>
+                                <td>Rata-rata AUROC dari lima klasifikasi OvR, satu untuk setiap level ESI.</td>
+                            </tr>
+                            <tr>
+                                <th>Diagonal</th>
+                                <td>Garis referensi performa acak (AUC = 0.50).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <div id="dataHelp" class="alert alert-warning d-none">
+            <strong>Data ROC belum tersedia.</strong><br>
+            Halaman ini membaca data ROC dari <code>metrics.json</code> pada masing-masing
+            scenario dan model. Data kurva disimpan pada bagian <code>metrics.roc_curve</code>.
+        </div>
+    </main>
+
+    <footer class="py-3 text-center text-secondary">ESI Classification Dashboard</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script>
+        const MODELS = [
+            ["logistic_regression", "Logistic Regression"],
+            ["random_forest", "Random Forest"],
+            ["xgboost", "XGBoost"]
+        ];
+
+        const SCENARIOS = {
+            all_cc: "All CC",
+            top_k: "Top-K CC",
+            common_cc: "Common CC"
+        };
+
+        let rocData = null;
+        let selectedModels = new Set(MODELS.map(x => x[0]));
+
+        // Lokasi metrics.json mengikuti struktur output evaluator.
+        // All CC menggunakan hasil evaluasi utama, sedangkan Top-K dan Common CC
+        // menggunakan hasil evaluasi pada analysis_results.
+        // Kandidat path dibuat agar halaman tetap dapat dipakai bila folder
+        // halaman HTML berada satu level di bawah folder hasil evaluasi.
+        // Path pertama adalah struktur utama yang diharapkan.
+        const METRICS_PATHS = {
+            all_cc: (model) => [
+                `../evaluation_results/weight_1.2/${model}/metrics.json`
+            ],
+            top_k: (model) => [
+                `../analysis_results/top_k/${model}/metrics.json`
+            ],
+            common_cc: (model) => [
+                `../analysis_results/common_cc/${model}/metrics.json`
+            ]
+        };
+
+        function esc(value) {
+            return String(value ?? "").replace(/[&<>"']/g, c => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[c]));
+        }
+
+        function fmt(v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n.toFixed(4) : "—";
+        }
+
+        function modelLabel(id) {
+            return MODELS.find(x => x[0] === id)?.[1] || id;
+        }
+
+        function makeModelChecks() {
+            const el = document.getElementById("modelChecks");
+            el.innerHTML = MODELS.map(([id, label]) => `
+    <div class="form-check model-check">
+      <input class="form-check-input model-toggle" type="checkbox" value="${id}" id="model_${id}" checked>
+      <label class="form-check-label" for="model_${id}">${esc(label)}</label>
+    </div>
+  `).join("");
+
+            el.querySelectorAll(".model-toggle").forEach(cb => {
+                cb.addEventListener("change", () => {
+                    if (cb.checked) selectedModels.add(cb.value);
+                    else selectedModels.delete(cb.value);
+                    render();
+                });
+            });
+        }
+
+        function getScenarioData() {
+            const scenario = document.getElementById("scenarioSelect").value;
+            return rocData?.[scenario] || {};
+        }
+
+        function getModelData(scenarioData, model) {
+            return scenarioData[model] || null;
+        }
+
+        function getRocCurves(modelData) {
+            // metrics.json -> metrics -> roc_curve -> { "1": {...}, ..., "5": {...} }
+            if (!modelData) return null;
+            return modelData.roc_curve || modelData.curves || null;
+        }
+
+        // Macro ROC dihitung langsung di HTML dari lima kurva ESI.
+        // Tidak mengubah script evaluator maupun metrics.json.
+        function getMacroRoc(curves) {
+            if (!curves) return null;
+
+            const esiCurves = [1, 2, 3, 4, 5].map(esi => {
+                const c = curves[String(esi)] || curves[esi];
+                if (!c || !Array.isArray(c.fpr) || !Array.isArray(c.tpr)) return null;
+                const points = c.fpr.map((fpr, i) => ({
+                    fpr: Number(fpr),
+                    tpr: Number(c.tpr[i])
+                })).filter(p => Number.isFinite(p.fpr) && Number.isFinite(p.tpr))
+                  .sort((a, b) => a.fpr - b.fpr);
+                return points.length ? points : null;
+            });
+
+            if (esiCurves.some(c => !c)) return null;
+
+            // Semua kurva diinterpolasikan ke grid FPR yang sama, lalu TPR dirata-ratakan.
+            const grid = Array.from({ length: 101 }, (_, i) => i / 100);
+
+            function interp(points, x) {
+                if (x <= points[0].fpr) return points[0].tpr;
+                const last = points[points.length - 1];
+                if (x >= last.fpr) return last.tpr;
+
+                for (let i = 1; i < points.length; i++) {
+                    const a = points[i - 1];
+                    const b = points[i];
+                    if (x <= b.fpr) {
+                        const dx = b.fpr - a.fpr;
+                        if (dx === 0) return Math.max(a.tpr, b.tpr);
+                        const w = (x - a.fpr) / dx;
+                        return a.tpr + w * (b.tpr - a.tpr);
+                    }
+                }
+                return last.tpr;
+            }
+
+            const tpr = grid.map(x => {
+                const values = esiCurves.map(c => interp(c, x));
+                return values.reduce((a, b) => a + b, 0) / values.length;
+            });
+
+            // Macro AUROC = rata-rata AUROC ESI 1–5.
+            const classAucs = [1, 2, 3, 4, 5]
+                .map(esi => Number((curves[String(esi)] || curves[esi])?.auc))
+                .filter(Number.isFinite);
+            const meanAuc = classAucs.length === 5
+                ? classAucs.reduce((a, b) => a + b, 0) / 5
+                : NaN;
+
+            return { fpr: grid, tpr, auc: meanAuc };
+        }
+
+        function renderChart() {
+            const scenarioData = getScenarioData();
+            const traces = [];
+            const showMacro = document.getElementById("showMacro")?.checked ?? true;
+            const showEsi = document.getElementById("showEsi")?.checked ?? false;
+
+            traces.push({
+                x: [0, 1],
+                y: [0, 1],
+                mode: "lines",
+                name: "Random (AUC = 0.50)",
+                line: { dash: "dash" },
+                hoverinfo: "skip"
+            });
+
+            for (const model of MODELS.map(x => x[0]).filter(x => selectedModels.has(x))) {
+                const md = getModelData(scenarioData, model);
+                const curves = getRocCurves(md);
+                if (!curves) continue;
+
+                if (showMacro) {
+                    const macro = getMacroRoc(curves);
+                    if (macro) {
+                        traces.push({
+                            x: macro.fpr,
+                            y: macro.tpr,
+                            mode: "lines",
+                            line: { width: 4 },
+                            name: `${modelLabel(model)} — Macro (AUC ${fmt(macro.auc)})`,
+                            hovertemplate: "FPR: %{x:.3f}<br>TPR: %{y:.3f}<extra></extra>"
+                        });
+                    }
+                }
+
+                if (showEsi) {
+                    for (const esi of [1, 2, 3, 4, 5]) {
+                        const c = curves[String(esi)] || curves[esi];
+                        if (!c || !Array.isArray(c.fpr) || !Array.isArray(c.tpr)) continue;
+                        traces.push({
+                            x: c.fpr,
+                            y: c.tpr,
+                            mode: "lines",
+                            name: `${modelLabel(model)} — ESI ${esi} (AUC ${fmt(c.auc)})`,
+                            hovertemplate: "FPR: %{x:.3f}<br>TPR: %{y:.3f}<extra></extra>"
+                        });
+                    }
+                }
+            }
+
+            if (traces.length === 1) {
+                Plotly.react("rocChart", [], {
+                    title: { text: "Tidak ada data kurva ROC untuk scenario ini" },
+                    xaxis: { title: "False Positive Rate", range: [0, 1] },
+                    yaxis: { title: "True Positive Rate", range: [0, 1] }
+                }, { responsive: true, displaylogo: false });
+                return;
+            }
+
+            Plotly.react("rocChart", traces, {
+                margin: { l: 70, r: 30, t: 30, b: 65 },
+                hovermode: "closest",
+                legend: { orientation: "v" },
+                xaxis: { title: "False Positive Rate", range: [0, 1], zeroline: false },
+                yaxis: { title: "True Positive Rate", range: [0, 1], zeroline: false, scaleanchor: "x", scaleratio: 1 }
+            }, { responsive: true, displaylogo: false });
+        }
+
+        function renderTable() {
+            const scenarioData = getScenarioData();
+            const body = document.getElementById("aucTableBody");
+            const rows = [];
+
+            for (const model of MODELS.map(x => x[0]).filter(x => selectedModels.has(x))) {
+                const md = getModelData(scenarioData, model);
+                const curves = getRocCurves(md);
+                if (!md) continue;
+
+                const cells = [1, 2, 3, 4, 5].map(esi => {
+                    const c = curves?.[String(esi)] || curves?.[esi];
+                    return `<td>${fmt(c?.auc)}</td>`;
+                }).join("");
+
+                rows.push(`<tr>
+      <td class="fw-semibold">${esc(modelLabel(model))}</td>
+      ${cells}
+      <td class="fw-semibold">${fmt(md.auroc_ovr_macro ?? md.macro_auc)}</td>
+    </tr>`);
+            }
+
+            body.innerHTML = rows.length ? rows.join("") :
+                `<tr><td colspan="7">Pilih minimal satu model.</td></tr>`;
+
+            const macroParts = [...selectedModels].map(model => {
+                const md = getModelData(scenarioData, model);
+                const macro = getMacroRoc(getRocCurves(md));
+                return macro ? `${modelLabel(model)}: ${fmt(macro.auc)}` : null;
+            }).filter(Boolean);
+            document.getElementById("macroAuc").textContent = macroParts.length
+                ? `Macro AUROC — ${macroParts.join(" | ")}`
+                : "Macro AUROC: —";
+        }
+
+        function render() {
+            renderChart();
+            renderTable();
+        }
+
+        async function fetchFirstAvailable(paths) {
+            let lastError = null;
+
+            for (const path of paths) {
+                try {
+                    const response = await fetch(path, { cache: "no-store" });
+
+                    if (!response.ok) {
+                        lastError = new Error(`HTTP ${response.status}: ${path}`);
+                        continue;
+                    }
+
+                    const json = await response.json();
+                    return { path, json };
+                } catch (err) {
+                    lastError = err;
+                }
+            }
+
+            throw lastError || new Error("File metrics.json tidak ditemukan.");
+        }
+
+        async function loadScenarioMetrics(scenario) {
+            const results = [];
+            const errors = [];
+
+            for (const [model] of MODELS) {
+                try {
+                    const result = await fetchFirstAvailable(METRICS_PATHS[scenario](model));
+
+                    // Evaluator dapat menyimpan hasil langsung pada root JSON
+                    // atau di dalam object "metrics". Keduanya didukung.
+                    results.push([model, result.json.metrics || result.json]);
+                } catch (err) {
+                    errors.push(`${model}: ${err.message}`);
+                }
+            }
+
+            return {
+                data: Object.fromEntries(results),
+                errors
+            };
+        }
+
+        async function loadData() {
+            const status = document.getElementById("status");
+
+            try {
+                const scenarios = Object.keys(METRICS_PATHS);
+
+                // Muat metrics.json untuk ketiga scenario dan ketiga model.
+                // Dengan demikian dropdown scenario tidak perlu melakukan fetch
+                // ulang setiap kali pengguna berpindah scenario.
+                const loaded = await Promise.all(
+                    scenarios.map(async scenario => {
+                        const result = await loadScenarioMetrics(scenario);
+                        return [scenario, result];
+                    })
+                );
+
+                // Hanya data metrics yang disimpan ke rocData.
+                // Error per file tetap dikumpulkan agar file yang hilang dapat
+                // ditampilkan secara spesifik, bukan hanya "Data ROC belum lengkap".
+                rocData = Object.fromEntries(
+                    loaded.map(([scenario, result]) => [scenario, result.data])
+                );
+
+                const errors = loaded.flatMap(([scenario, result]) =>
+                    result.errors.map(err => `${SCENARIOS[scenario]} — ${err}`)
+                );
+
+                if (errors.length === 0) {
+                    status.className = "status-box alert alert-success mb-4";
+                    status.textContent = "Data ROC berhasil dimuat dari metrics.json.";
+                    document.getElementById("dataHelp").classList.add("d-none");
+                } else {
+                    status.className = "status-box alert alert-warning mb-4";
+                    status.innerHTML =
+                        "<strong>Sebagian data ROC belum dapat dimuat.</strong><br>" +
+                        errors.map(esc).join("<br>");
+                    document.getElementById("dataHelp").classList.remove("d-none");
+                }
+
+                render();
+            } catch (err) {
+                console.error(err);
+
+                status.className = "status-box alert alert-warning mb-4";
+                status.innerHTML =
+                    "Data ROC belum lengkap. Pastikan seluruh <code>metrics.json</code> " +
+                    "untuk All CC, Top-K CC, dan Common CC tersedia pada folder output evaluator.";
+                document.getElementById("dataHelp").classList.remove("d-none");
+
+                Plotly.react("rocChart", [], {
+                    title: {
+                        text: "Data ROC belum tersedia"
+                    },
+                    xaxis: {
+                        title: "False Positive Rate",
+                        range: [0, 1]
+                    },
+                    yaxis: {
+                        title: "True Positive Rate",
+                        range: [0, 1]
+                    }
+                }, {
+                    responsive: true,
+                    displaylogo: false
+                });
+
+                document.getElementById("aucTableBody").innerHTML =
+                    `<tr><td colspan="7">metrics.json belum tersedia atau belum berisi data ROC.</td></tr>`;
+            }
+        }
+
+        document.getElementById("scenarioSelect").addEventListener("change", render);
+        document.getElementById("showMacro").addEventListener("change", render);
+        document.getElementById("showEsi").addEventListener("change", render);
+        makeModelChecks();
+        loadData();
+    </script>
+</body>
+
+</html>

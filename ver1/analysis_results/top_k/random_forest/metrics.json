@@ -1,0 +1,233 @@
+{
+  "scenario": "top_k",
+  "model": "random_forest",
+  "test_rows": 111606,
+  "target": "esi",
+  "labels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "features": [
+    "age",
+    "gender",
+    "cc_abdominalpain",
+    "cc_chestpain",
+    "cc_shortnessofbreath",
+    "cc_backpain",
+    "cc_fall",
+    "cc_alcoholintoxication",
+    "cc_motorvehiclecrash",
+    "cc_dizziness",
+    "cc_cough",
+    "cc_emesis",
+    "cc_legpain",
+    "cc_flankpain",
+    "cc_headache-newonsetornewsymptoms",
+    "cc_alteredmentalstatus",
+    "cc_suicidal",
+    "cc_sorethroat",
+    "cc_fall>65",
+    "cc_weakness",
+    "cc_psychiatricevaluation",
+    "cc_kneepain"
+  ],
+  "metrics": {
+    "accuracy": 0.3607332939089296,
+    "balanced_accuracy": 0.4398501461833447,
+    "precision_macro": 0.42219170585283805,
+    "recall_macro": 0.4398501461833447,
+    "f1_macro": 0.3116340652404602,
+    "auroc_ovr_macro": 0.7509102187953159,
+    "confusion_matrix": [
+      [
+        571,
+        122,
+        31,
+        54,
+        276
+      ],
+      [
+        8795,
+        12269,
+        4059,
+        1108,
+        6476
+      ],
+      [
+        9371,
+        4886,
+        17079,
+        3909,
+        12001
+      ],
+      [
+        3961,
+        370,
+        1332,
+        6682,
+        12656
+      ],
+      [
+        997,
+        27,
+        206,
+        709,
+        3659
+      ]
+    ],
+    "classification_report": {
+      "1": {
+        "precision": 0.02409791095167757,
+        "recall": 0.5417457305502846,
+        "f1-score": 0.04614327851630369,
+        "support": 1054.0
+      },
+      "2": {
+        "precision": 0.694183546452416,
+        "recall": 0.37511847616718136,
+        "f1-score": 0.487048688989897,
+        "support": 32707.0
+      },
+      "3": {
+        "precision": 0.7521469150482231,
+        "recall": 0.36149091986623205,
+        "f1-score": 0.48829928666390293,
+        "support": 47246.0
+      },
+      "4": {
+        "precision": 0.5361900176536671,
+        "recall": 0.26726930922763087,
+        "f1-score": 0.3567253022982676,
+        "support": 25001.0
+      },
+      "5": {
+        "precision": 0.10434013915820692,
+        "recall": 0.6536262951053948,
+        "f1-score": 0.17995376973393007,
+        "support": 5598.0
+      },
+      "accuracy": 0.3607332939089296,
+      "macro avg": {
+        "precision": 0.42219170585283805,
+        "recall": 0.4398501461833447,
+        "f1-score": 0.3116340652404602,
+        "support": 111606.0
+      },
+      "weighted avg": {
+        "precision": 0.647414801450617,
+        "recall": 0.3607332939089296,
+        "f1-score": 0.438816865310118,
+        "support": 111606.0
+      }
+    }
+  },
+  "triage_errors": {
+    "undertriage": {
+      "count": 40692,
+      "rate": 0.3646040535455083,
+      "by_actual_esi": {
+        "1": {
+          "count": 483,
+          "rate": 0.45825426944971537,
+          "actual_rows": 1054
+        },
+        "2": {
+          "count": 11643,
+          "rate": 0.3559788424496285,
+          "actual_rows": 32707
+        },
+        "3": {
+          "count": 15910,
+          "rate": 0.3367480844939254,
+          "actual_rows": 47246
+        },
+        "4": {
+          "count": 12656,
+          "rate": 0.5062197512099516,
+          "actual_rows": 25001
+        },
+        "5": {
+          "count": 0,
+          "rate": 0.0,
+          "actual_rows": 5598
+        }
+      }
+    },
+    "overtriage": {
+      "count": 30654,
+      "rate": 0.27466265254556205,
+      "by_actual_esi": {
+        "1": {
+          "count": 0,
+          "rate": 0.0,
+          "actual_rows": 1054
+        },
+        "2": {
+          "count": 8795,
+          "rate": 0.2689026813831901,
+          "actual_rows": 32707
+        },
+        "3": {
+          "count": 14257,
+          "rate": 0.30176099563984254,
+          "actual_rows": 47246
+        },
+        "4": {
+          "count": 5663,
+          "rate": 0.2265109395624175,
+          "actual_rows": 25001
+        },
+        "5": {
+          "count": 1939,
+          "rate": 0.3463737048946052,
+          "actual_rows": 5598
+        }
+      }
+    },
+    "correct_predictions": 40260,
+    "error_count": 71346,
+    "error_rate": 0.6392667060910704,
+    "total_rows": 111606
+  },
+  "training": {
+    "numeric_features": [
+      "age",
+      "cc_abdominalpain",
+      "cc_chestpain",
+      "cc_shortnessofbreath",
+      "cc_backpain",
+      "cc_fall",
+      "cc_alcoholintoxication",
+      "cc_motorvehiclecrash",
+      "cc_dizziness",
+      "cc_cough",
+      "cc_emesis",
+      "cc_legpain",
+      "cc_flankpain",
+      "cc_headache-newonsetornewsymptoms",
+      "cc_alteredmentalstatus",
+      "cc_suicidal",
+      "cc_sorethroat",
+      "cc_fall>65",
+      "cc_weakness",
+      "cc_psychiatricevaluation",
+      "cc_kneepain"
+    ],
+    "categorical_features": [
+      "gender"
+    ],
+    "train_rows": 446423,
+    "class_distribution": {
+      "1": 4217,
+      "2": 130827,
+      "3": 188983,
+      "4": 100002,
+      "5": 22394
+    },
+    "xgb_balanced_sample_weight": false
+  },
+  "baseline_model_reference": "model\\random_forest"
+}

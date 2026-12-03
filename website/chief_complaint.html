@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Chief Complaint - ESI Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+    <style>
+        /* Empat kartu ringkasan ditampilkan sejajar pada layar lebar. */
+        #top-k-summary,
+        #common-cc-summary {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            align-items: stretch;
+        }
+
+        #top-k-summary > .cc-summary-card,
+        #common-cc-summary > .cc-summary-card {
+            min-width: 0;
+            height: 100%;
+        }
+
+        @media (max-width: 991.98px) {
+            #top-k-summary,
+            #common-cc-summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            #top-k-summary,
+            #common-cc-summary {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    </style>
+
+
+</head>
+
+<body class="page-chief-complaint">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">ESI Dashboard</a>
+            <button aria-controls="mainNav" aria-expanded="false" aria-label="Buka navigasi" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Dashboard</a>
+                    <a class="nav-link" href="class_weight.html">Class Weight</a>
+                    <a class="nav-link" href="evaluation.html">Evaluation</a>
+                    <a class="nav-link" href="evaluation_comparison.html">Evaluation Comparison</a>
+                    <a class="nav-link" href="roc_curve.html">ROC Curve</a>
+                    <a aria-current="page" class="nav-link active" href="chief_complaint.html">Chief Complaint</a>
+                    <a class="nav-link" href="triage_analysis.html">Triage Analysis</a>
+                    <a class="nav-link" href="documentation.html">Documentation</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <main class="container page-content" id="page">
+        <header class="page-header">
+            <h1 class="page-title">Chief Complaint Analysis</h1>
+            <p class="page-subtitle">Comparison of chief complaint feature representations used for ESI classification.</p>
+        </header>
+        <section class="section">
+            <div class="cc-toolbar">
+                <button class="active" id="compactBtn" onclick="setView('compact')">Ringkas</button>
+                <button id="detailBtn" onclick="setView('detail')">Detail</button>
+            </div>
+            <div class="status" id="analysis-status">Loading chief complaint analysis...</div>
+        </section>
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Scenario Comparison</h2>
+                <p class="section-description">Perbandingan jumlah fitur CC terpilih dan total fitur model, termasuk age dan gender.</p>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-wrapper">
+                        <table class="table text-center" id="scenario-table">
+                            <thead>
+                                <tr>
+                                    <th>Scenario</th>
+                                    <th>CC Selected</th><th>Total Model Features</th>
+                                    <th>Selection / Representation</th>
+                                    <th>Threshold</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="cc-note">Highlight hanya digunakan untuk nilai yang memang dapat dibandingkan sebagai metrik pada tabel ini. Threshold bukan metrik performa.</div>
+                </div>
+            </div>
+        </section>
+        <section class="section detail-block">
+            <div class="section-header">
+                <h2 class="section-title">Feature Details</h2>
+                <p class="section-description">Daftar fitur yang digunakan pada Top-K dan Common CC.</p>
+            </div>
+            <details open="">
+                <summary>Top-K Chief Complaints</summary>
+                <div class="inside">
+                    <div class="cc-grid" id="top-k-summary"></div>
+                    <div class="table-wrapper">
+                        <table class="table cc-table text-center" id="top-k-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Chief Complaint</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+            <details>
+                <summary>Common Chief Complaints</summary>
+                <div class="inside">
+                    <div class="cc-grid" id="common-cc-summary"></div>
+                    <div class="table-wrapper">
+                        <table class="table cc-table text-center" id="common-cc-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Chief Complaint</th>
+                                    <th>Occurrence</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+        </section>
+        <section class="section compact-only">
+            <div class="section-header">
+                <h2 class="section-title">Selected Feature Sets</h2>
+                <p class="section-description">Buka mode Detail untuk melihat daftar lengkap fitur.</p>
+            </div>
+            <div class="cc-grid">
+                <div class="cc-summary-card">
+                    <div class="label">All CC</div>
+                    <div class="value" id="compact-all">-</div>
+                    <div class="cc-note">Seluruh fitur <code>cc_*</code> pada baseline.</div>
+                </div>
+                <div class="cc-summary-card">
+                    <div class="label">Top-K CC</div>
+                    <div class="value" id="compact-topk">-</div>
+                    <div class="cc-note">Fitur explicit CC dengan frekuensi tertinggi.</div>
+                </div>
+                <div class="cc-summary-card">
+                    <div class="label">Common CC</div>
+                    <div class="value" id="compact-common">-</div>
+                    <div class="cc-note">Fitur CC dengan occurrence percentage ≥ threshold.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">ESI Classification Dashboard</div>
+    </footer>
+    <script>
+        const PATHS = {
+            topK: ["../analysis_results/top_k/feature_selection.json", "analysis_results/top_k/feature_selection.json"],
+            commonCC: ["../analysis_results/common_cc/feature_selection.json", "analysis_results/common_cc/feature_selection.json"],
+            baseline: ["../model/weight_1.2/logistic_regression/metadata.json", "model/weight_1.2/logistic_regression/metadata.json"]
+        };
+        let DATA = {};
+        async function loadJSON(paths) {
+            let last = null;
+            for (const path of paths) {
+                try {
+                    const r = await fetch(path);
+                    if (r.ok) return await r.json();
+                    last = new Error(`${path}: ${r.status}`)
+                } catch (e) {
+                    last = e
+                }
+            }
+            throw last || new Error("file tidak ditemukan");
+        }
+
+        function num(v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : null
+        }
+
+        function pct(v) {
+            // Nilai JSON sudah dalam skala persen; jangan dikalikan 100.
+            const n = num(v);
+            return n === null ? "-" : `${n.toFixed(2)}%`;
+        }
+
+        function formatCC(value) {
+            return String(value ?? "").replace(/^cc_/, "").replace(/_/g, " ")
+                .replace(/>/g, " > ").replace(/\\s+/g, " ").trim()
+                .replace(/\\b\\w/g, c => c.toUpperCase());
+        }
+
+        function addSummary(id, items) {
+            document.getElementById(id).innerHTML = items.map(x => `<div class="cc-summary-card"><div class="label">${x.label}</div><div class="value">${x.value}</div></div>`).join('')
+        }
+
+        function featureCountFromMeta(meta) {
+            const candidates = [meta?.training?.feature_count, meta?.feature_count, meta?.n_features, meta?.features_count];
+            for (const x of candidates) {
+                if (Number.isFinite(Number(x))) return Number(x)
+            }
+            const f = meta?.features;
+            return Array.isArray(f) ? f.length : null;
+        }
+
+        function renderScenario(top, common, meta) {
+            const topSelected = Array.isArray(top.selected_cc) ? top.selected_cc : [];
+            const commonSelected = Array.isArray(common.selected_cc) ? common.selected_cc : [];
+            const allModelFeatures = featureCountFromMeta(meta);
+            const demographicCount = 2; // age dan gender
+            const allCCCount = allModelFeatures === null ? null : Math.max(0, allModelFeatures - demographicCount);
+            const topModelCount = topSelected.length + demographicCount;
+            const commonModelCount = commonSelected.length + demographicCount;
+
+            document.getElementById('scenario-table').querySelector('tbody').innerHTML = `
+              <tr><td><strong>1. All CC</strong></td><td>${allCCCount ?? '-'}</td><td>${allModelFeatures ?? '-'}</td><td>Seluruh fitur CC</td><td>-</td></tr>
+              <tr><td><strong>2. Top-K CC</strong></td><td>${topSelected.length}</td><td>${topModelCount}</td><td>${top.top_k ?? top.k ?? topSelected.length} CC dengan frekuensi tertinggi</td><td>-</td></tr>
+              <tr><td><strong>3. Common CC</strong></td><td>${commonSelected.length}</td><td>${commonModelCount}</td><td>Occurrence percentage ≥ threshold</td><td>${pct(common.threshold_percentage)}</td></tr>`;
+
+            document.getElementById('compact-all').textContent = allCCCount ?? '-';
+            document.getElementById('compact-topk').textContent = topSelected.length;
+            document.getElementById('compact-common').textContent = commonSelected.length;
+
+            addSummary('top-k-summary', [
+                { label: 'Selected CC', value: topSelected.length },
+                { label: 'Total model features', value: topModelCount },
+                { label: 'Selection method', value: 'Top-K frequency' },
+                { label: 'K', value: top.top_k ?? top.k ?? topSelected.length }
+            ]);
+            addSummary('common-cc-summary', [
+                { label: 'Selected CC', value: commonSelected.length },
+                { label: 'Total model features', value: commonModelCount },
+                { label: 'Selection method', value: 'Occurrence percentage' },
+                { label: 'Threshold', value: pct(common.threshold_percentage) }
+            ]);
+
+            document.querySelector('#top-k-table tbody').innerHTML = topSelected.map((f, i) =>
+                `<tr><td>${i + 1}</td><td>${formatCC(f)}</td></tr>`).join('');
+
+            const occ = common.cc_occurrence_percentage || {};
+            const sortedCommon = [...commonSelected].sort((a, b) =>
+                (num(occ[b]) ?? -Infinity) - (num(occ[a]) ?? -Infinity));
+            const vals = sortedCommon.map(f => num(occ[f])).filter(v => v !== null);
+            const best = vals.length ? Math.max(...vals) : null;
+            document.querySelector('#common-cc-table tbody').innerHTML = sortedCommon.map((f, i) => {
+                const v = num(occ[f]);
+                const cls = v !== null && best !== null && Math.abs(v - best) < 1e-12 ? 'best' : '';
+                return `<tr><td>${i + 1}</td><td>${formatCC(f)}</td><td class="${cls}">${pct(v)}</td></tr>`;
+            }).join('');
+        }
+
+        function setView(mode) {
+            document.getElementById('page').classList.toggle('compact-only', mode === 'compact');
+            document.getElementById('compactBtn').classList.toggle('active', mode === 'compact');
+            document.getElementById('detailBtn').classList.toggle('active', mode === 'detail')
+        }
+        async function initialize() {
+            const s = document.getElementById('analysis-status');
+            try {
+                const [top, common, meta] = await Promise.all([loadJSON(PATHS.topK), loadJSON(PATHS.commonCC), loadJSON(PATHS.baseline)]);
+                DATA = {
+                    top,
+                    common,
+                    meta
+                };
+                renderScenario(top, common, meta);
+                s.className = 'status success';
+                s.textContent = 'Chief complaint analysis loaded successfully.'
+            } catch (e) {
+                console.error(e);
+                s.className = 'status error';
+                s.textContent = 'Failed to load chief complaint analysis: ' + e.message
+            }
+        }
+        initialize();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chief Complaint - ESI Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cc-toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px
+        }
+
+        .cc-toolbar button {
+            border: 1px solid #d7dee8;
+            background: #fff;
+            border-radius: 8px;
+            padding: 7px 12px;
+            cursor: pointer
+        }
+
+        .cc-toolbar button.active {
+            background: #0f828c;
+            color: #fff;
+            border-color: #0f828c
+        }
+
+        .cc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px
+        }
+
+        .cc-summary-card {
+            border: 1px solid #e5e9ef;
+            border-radius: 12px;
+            padding: 16px;
+            background: #fff
+        }
+
+        .cc-summary-card .label {
+            font-size: .84rem;
+            color: #6b7280
+        }
+
+        .cc-summary-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 4px
+        }
+
+        .best {
+            background: linear-gradient(135deg, #d1fae5, #78b9b5) !important;
+            font-weight: 700
+        }
+
+        .cc-note {
+            font-size: .88rem;
+            color: #667085;
+            margin-top: 8px
+        }
+
+        .compact-only .detail-block {
+            display: none
+        }
+
+        .detail-block {
+            margin-top: 14px
+        }
+
+        details {
+            border: 1px solid #e5e9ef;
+            border-radius: 10px;
+            background: #fff;
+            margin-bottom: 10px
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 12px 14px;
+            font-weight: 600
+        }
+
+        details .inside {
+            padding: 0 14px 14px
+        }
+
+        .table-wrapper {
+            overflow: auto
+        }
+
+        .table td,
+        .table th {
+            vertical-align: middle
+        }
+
+        @media(max-width:800px) {
+            .cc-grid {
+                grid-template-columns: 1fr
+            }
+
+            .table {
+                font-size: .88rem
+            }
+        }
+
+        /* Navbar disamakan dengan evaluation.html. */
+        .navbar-custom .navbar-brand {
+            color: #fff;
+        }
+
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, .88);
+            background: transparent;
+        }
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #fff;
+            background: transparent;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar-custom">
+        <div class="container navbar-inner">
+            <a class="navbar-brand" href="index.html">ESI Dashboard</a>
+            <div class="navbar-menu">
+                <a class="nav-link" href="index.html">Dashboard</a>
+                <a class="nav-link" href="class_weight.html">Class Weight</a>
+                <a class="nav-link" href="evaluation.html">Evaluation</a>
+                <a class="nav-link" href="evaluation_comparison.html">Evaluation Comparison</a>
+                <a class="nav-link" href="roc_curve.html">ROC Curve</a>
+                <a class="nav-link active" href="chief_complaint.html">Chief Complaint</a>
+                <a class="nav-link" href="triage_analysis.html">Triage Analysis</a>
+                <a class="nav-link" href="documentation.html">Documentation</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container page-content" id="page">
+        <header class="page-header">
+            <h1 class="page-title">Chief Complaint Analysis</h1>
+            <p class="page-subtitle">Comparison of chief complaint feature representations used for ESI classification.</p>
+        </header>
+
+        <section class="section">
+            <div class="cc-toolbar">
+                <button id="compactBtn" class="active" onclick="setView('compact')">Ringkas</button>
+                <button id="detailBtn" onclick="setView('detail')">Detail</button>
+            </div>
+            <div id="analysis-status" class="status">Loading chief complaint analysis...</div>
+        </section>
+
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">Scenario Comparison</h2>
+                <p class="section-description">Ringkasan jumlah fitur Chief Complaint pada tiga representasi.</p>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-wrapper">
+                        <table class="table text-center" id="scenario-table">
+                            <thead>
+                                <tr>
+                                    <th>Scenario</th>
+                                    <th>Feature Count</th>
+                                    <th>Selection / Representation</th>
+                                    <th>Threshold</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="cc-note">Highlight hanya digunakan untuk nilai yang memang dapat dibandingkan sebagai metrik pada tabel ini. Threshold bukan metrik performa.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section detail-block">
+            <div class="section-header">
+                <h2 class="section-title">Feature Details</h2>
+                <p class="section-description">Daftar fitur yang digunakan pada Top-K dan Common CC.</p>
+            </div>
+            <details open>
+                <summary>Top-K Chief Complaints</summary>
+                <div class="inside">
+                    <div id="top-k-summary" class="cc-grid"></div>
+                    <div class="table-wrapper">
+                        <table class="table cc-table text-center" id="top-k-table">
+                            <thead>
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Chief Complaint</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+            <details>
+                <summary>Common Chief Complaints</summary>
+                <div class="inside">
+                    <div id="common-cc-summary" class="cc-grid"></div>
+                    <div class="table-wrapper">
+                        <table class="table cc-table text-center" id="common-cc-table">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Chief Complaint</th>
+                                    <th>Occurrence</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <section class="section compact-only">
+            <div class="section-header">
+                <h2 class="section-title">Selected Feature Sets</h2>
+                <p class="section-description">Buka mode Detail untuk melihat daftar lengkap fitur.</p>
+            </div>
+            <div class="cc-grid">
+                <div class="cc-summary-card">
+                    <div class="label">All CC</div>
+                    <div class="value" id="compact-all">-</div>
+                    <div class="cc-note">Seluruh fitur <code>cc_*</code> pada baseline.</div>
+                </div>
+                <div class="cc-summary-card">
+                    <div class="label">Top-K CC</div>
+                    <div class="value" id="compact-topk">-</div>
+                    <div class="cc-note">Fitur explicit CC dengan frekuensi tertinggi.</div>
+                </div>
+                <div class="cc-summary-card">
+                    <div class="label">Common CC</div>
+                    <div class="value" id="compact-common">-</div>
+                    <div class="cc-note">Fitur dengan occurrence memenuhi threshold.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">ESI Classification Dashboard</div>
+    </footer>
+
+    <script>
+        const PATHS = {
+            topK: ["../analysis_results/top_k/feature_selection.json", "analysis_results/top_k/feature_selection.json"],
+            commonCC: ["../analysis_results/common_cc/feature_selection.json", "analysis_results/common_cc/feature_selection.json"],
+            baseline: ["../model/weight_1.2/logistic_regression/metadata.json", "model/weight_1.2/logistic_regression/metadata.json"]
+        };
+        let DATA = {};
+        async function loadJSON(paths) {
+            let last = null;
+            for (const path of paths) {
+                try {
+                    const r = await fetch(path);
+                    if (r.ok) return await r.json();
+                    last = new Error(`${path}: ${r.status}`)
+                } catch (e) {
+                    last = e
+                }
+            }
+            throw last || new Error("file tidak ditemukan");
+        }
+
+        function num(v) {
+            const n = Number(v);
+            return Number.isFinite(n) ? n : null
+        }
+
+        function pct(v) {
+            const n = num(v);
+            return n === null ? "-" : `${(n<=1?n*100:n).toFixed(2)}%`
+        }
+
+        function addSummary(id, items) {
+            document.getElementById(id).innerHTML = items.map(x => `<div class="cc-summary-card"><div class="label">${x.label}</div><div class="value">${x.value}</div></div>`).join('')
+        }
+
+        function featureCountFromMeta(meta) {
+            const candidates = [meta?.training?.feature_count, meta?.feature_count, meta?.n_features, meta?.features_count];
+            for (const x of candidates) {
+                if (Number.isFinite(Number(x))) return Number(x)
+            }
+            const f = meta?.features;
+            return Array.isArray(f) ? f.length : null;
+        }
+
+        function renderScenario(top, common, meta) {
+            const topSelected = Array.isArray(top.selected_cc) ? top.selected_cc : [];
+            const commonSelected = Array.isArray(common.selected_cc) ? common.selected_cc : [];
+            const all = featureCountFromMeta(meta);
+            document.getElementById('scenario-table').querySelector('tbody').innerHTML = `
+  <tr><td><strong>1. All CC</strong></td><td>${all??'-'}</td><td>Seluruh CC</td><td>-</td></tr>
+  <tr><td><strong>2. Top-K CC</strong></td><td>${topSelected.length}</td><td>Top-K</td><td>-</td></tr>
+  <tr><td><strong>3. Common CC</strong></td><td>${commonSelected.length}</td><td>Occurrence percentage</td><td>${pct(common.threshold_percentage)}</td></tr>`;
+            document.getElementById('compact-all').textContent = all ?? '-';
+            document.getElementById('compact-topk').textContent = topSelected.length;
+            document.getElementById('compact-common').textContent = commonSelected.length;
+            addSummary('top-k-summary', [{
+                label: 'Selected features',
+                value: topSelected.length
+            }, {
+                label: 'Selection method',
+                value: 'Top-K'
+            }, {
+                label: 'K',
+                value: top.top_k ?? topSelected.length
+            }]);
+            addSummary('common-cc-summary', [{
+                label: 'Selected features',
+                value: commonSelected.length
+            }, {
+                label: 'Selection method',
+                value: 'Occurrence percentage'
+            }, {
+                label: 'Threshold',
+                value: pct(common.threshold_percentage)
+            }]);
+            document.querySelector('#top-k-table tbody').innerHTML = topSelected.map((f, i) => `<tr><td>${i+1}</td><td>${f}</td></tr>`).join('');
+            const occ = common.cc_occurrence_percentage || {};
+            const vals = commonSelected.map(f => num(occ[f])).filter(v => v !== null);
+            const best = vals.length ? Math.max(...vals) : null;
+            document.querySelector('#common-cc-table tbody').innerHTML = commonSelected.map((f, i) => {
+                const v = num(occ[f]);
+                const cls = v !== null && best !== null && Math.abs(v - best) < 1e-12 ? 'best' : '';
+                return `<tr><td>${i+1}</td><td>${f}</td><td class="${cls}">${pct(v)}</td></tr>`
+            }).join('');
+        }
+
+        function setView(mode) {
+            document.getElementById('page').classList.toggle('compact-only', mode === 'compact');
+            document.getElementById('compactBtn').classList.toggle('active', mode === 'compact');
+            document.getElementById('detailBtn').classList.toggle('active', mode === 'detail')
+        }
+        async function initialize() {
+            const s = document.getElementById('analysis-status');
+            try {
+                const [top, common, meta] = await Promise.all([loadJSON(PATHS.topK), loadJSON(PATHS.commonCC), loadJSON(PATHS.baseline)]);
+                DATA = {
+                    top,
+                    common,
+                    meta
+                };
+                renderScenario(top, common, meta);
+                s.className = 'status success';
+                s.textContent = 'Chief complaint analysis loaded successfully.'
+            } catch (e) {
+                console.error(e);
+                s.className = 'status error';
+                s.textContent = 'Failed to load chief complaint analysis: ' + e.message
+            }
+        }
+        initialize();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,91 @@
+{
+  "created_at": "2026-09-29T08:01:52.982012+00:00",
+  "script": "03_analysis.py",
+  "scenario": "top_k",
+  "model": "xgboost",
+  "target": {
+    "name": "esi",
+    "classes": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "feature_policy": {
+    "selected_feature_count": 22,
+    "selected_features": [
+      "age",
+      "gender",
+      "cc_abdominalpain",
+      "cc_chestpain",
+      "cc_shortnessofbreath",
+      "cc_backpain",
+      "cc_fall",
+      "cc_alcoholintoxication",
+      "cc_motorvehiclecrash",
+      "cc_dizziness",
+      "cc_cough",
+      "cc_emesis",
+      "cc_legpain",
+      "cc_flankpain",
+      "cc_headache-newonsetornewsymptoms",
+      "cc_alteredmentalstatus",
+      "cc_suicidal",
+      "cc_sorethroat",
+      "cc_fall>65",
+      "cc_weakness",
+      "cc_psychiatricevaluation",
+      "cc_kneepain"
+    ]
+  },
+  "training": {
+    "numeric_features": [
+      "age",
+      "cc_abdominalpain",
+      "cc_chestpain",
+      "cc_shortnessofbreath",
+      "cc_backpain",
+      "cc_fall",
+      "cc_alcoholintoxication",
+      "cc_motorvehiclecrash",
+      "cc_dizziness",
+      "cc_cough",
+      "cc_emesis",
+      "cc_legpain",
+      "cc_flankpain",
+      "cc_headache-newonsetornewsymptoms",
+      "cc_alteredmentalstatus",
+      "cc_suicidal",
+      "cc_sorethroat",
+      "cc_fall>65",
+      "cc_weakness",
+      "cc_psychiatricevaluation",
+      "cc_kneepain"
+    ],
+    "categorical_features": [
+      "gender"
+    ],
+    "train_rows": 446423,
+    "class_distribution": {
+      "1": 4217,
+      "2": 130827,
+      "3": 188983,
+      "4": 100002,
+      "5": 22394
+    },
+    "xgb_balanced_sample_weight": true
+  },
+  "baseline_model_reference": "model\\xgboost",
+  "evaluation_policy": {
+    "test_dataset": "dataset/test.csv",
+    "threshold_esi5": false,
+    "smote": false,
+    "oversampling": false
+  },
+  "outputs": {
+    "model_path": "model\\top_k\\xgboost\\model.joblib",
+    "metrics_path": "analysis_results\\top_k\\xgboost\\metrics.json"
+  }
+}

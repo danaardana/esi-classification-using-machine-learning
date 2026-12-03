@@ -1,0 +1,73 @@
+@startuml
+title Flowchart Feature Selection and Extraction
+
+start
+
+:Load dataset/train.csv\n(pd.read_csv);
+
+:Ambil target ESI dari kolom "esi"\n(pd.to_numeric; errors="coerce");
+
+:Filter baris dengan ESI valid 1-5\n(df["esi"].isin([1,2,3,4,5]));
+
+if (Masih ada baris?) then (Ya)
+  :Pisahkan target y = ESI dari dataset;
+else (Tidak)
+  :Hentikan proses\n(ValueError);
+  stop
+endif
+
+:Seleksi fitur awal\nselect_features(df);
+
+note right
+Nama kolom dinormalisasi:
+column.lower().strip()
+
+Fitur yang dipilih:
+- gender / sex
+- age / in_years
+- semua kolom berawalan cc_
+
+Target "esi" tidak masuk ke fitur input.
+Kolom yang mengandung istilah eksklusi,
+seperti post_, after_, meds_, lab_,
+disposition, outcome, wait_time, ed_los,
+dan diagnosis final, dikecualikan.
+end note
+
+:Bangun matriks X dari fitur terpilih\n(df[selected_features].copy());
+
+:Ganti +inf dan -inf menjadi NaN\nX.replace([np.inf, -np.inf], np.nan);
+
+:Deteksi kolom yang seluruh nilainya missing\nX[column].isna().all();
+
+if (Ada kolom seluruhnya missing?) then (Ya)
+  :Hapus kolom tersebut\nX.drop(columns=all_nan_columns);
+else (Tidak)
+  :Pertahankan seluruh kolom;
+endif
+
+if (Masih ada fitur?) then (Ya)
+  :Tentukan tipe fitur\nX.select_dtypes(include=[np.number]);
+
+  note right
+  Numerik:
+  kolom bertipe np.number.
+
+  Kategorikal:
+  kolom yang tidak masuk
+  ke daftar numerik.
+
+  Penentuan tipe mengikuti dtype
+  DataFrame, bukan semata-mata
+  makna atau nama fitur.
+  end note
+
+else (Tidak)
+  :Hentikan proses\n(ValueError);
+  stop
+endif
+
+:Dataset fitur siap untuk tahap preprocessing;
+
+stop
+@enduml
